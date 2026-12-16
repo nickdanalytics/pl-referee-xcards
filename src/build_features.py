@@ -48,6 +48,11 @@ COUNT_COLUMNS = ["FTHG", "FTAG", "HTHG", "HTAG", "HS", "AS", "HST", "AST",
                  "HF", "AF", "HC", "AC", "HY", "AY", "HR", "AR"]
 ODDS_COLUMNS = ["B365H", "B365D", "B365A", "BbAvH", "BbAvD", "BbAvA", "AvgH", "AvgD", "AvgA"]
 
+# Alteryx's CSV reader drops spaces at the end of a value (found 2026-12-16: one raw
+# "J Gillett " in 2023/24), so Referee_Raw is compared ignoring outer spaces. The
+# cleaned Referee column is compared exactly.
+COMPARE_IGNORING_OUTER_SPACES = {"Referee_Raw"}
+
 # Columns compared with the Alteryx output (the ones we create or retype)
 COMPARE_COLUMNS = [
     "Season", "MatchDate", "HomeTeam", "AwayTeam", "Referee", "Referee_Raw", "PairKey",
@@ -217,6 +222,8 @@ def compare(pandas_df: pd.DataFrame, alteryx_df: pd.DataFrame, tolerance: float 
             same = ((a - b).abs() <= tolerance) | (a.isna() & b.isna())
         else:
             a, b = a.astype("string"), b.astype("string")
+            if col in COMPARE_IGNORING_OUTER_SPACES:
+                a, b = a.str.strip(), b.str.strip()
             same = (a == b) | (a.isna() & b.isna())  # exact, case-sensitive
         same = same.fillna(False)
         if not same.all():

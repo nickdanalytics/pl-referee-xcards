@@ -18,3 +18,4 @@ A dated record of analysis choices, so anyone (including future me) can see what
 | 2026-12-16 | `Total_Reds` = all reds; second yellows cannot be separated from straight reds in Football-Data. | Needs FBref (Stage 4). |
 | 2026-12-16 | Market-average odds merged into `MktAvgH/D/A` (`BbAv*` up to 2018/19, `Avg*` from 2019/20). | One consistent column for every season. |
 | 2026-12-16 | `matches_features*.csv` (full feature tables) are not committed. | They contain Football-Data's data; a slim derived table can be published later. |
+| 2026-12-16 | Python and Alteryx outputs compared with `src/build_features.py --compare`. Only difference: one raw referee name `"J Gillett "` (trailing space, 2023/24), which Alteryx's CSV reader trims on input. Cleaned `Referee` agrees in both. | Independent rebuild as a check on the ETL; shows why `Trim` is applied before the name map. |

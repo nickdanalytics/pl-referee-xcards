@@ -89,3 +89,14 @@ def test_compare_spots_case_only_difference():
     other["Referee"] = "l Mason"
     problems = compare(base, other.astype(str))
     assert any(p.startswith("Referee:") for p in problems)
+
+
+def test_compare_ignores_outer_spaces_only_in_referee_raw():
+    base = add_discipline_features(_discipline_input(HF="10", AF="10"))
+    base["Referee_Raw"] = "J Gillett "
+    base["Referee"] = "J Gillett"
+    other = base.copy()
+    other["Referee_Raw"] = "J Gillett"      # Alteryx drops the trailing space
+    assert not any(p.startswith("Referee_Raw:") for p in compare(base, other.astype(str)))
+    other["Referee"] = "J Gillett "
+    assert any(p.startswith("Referee:") for p in compare(base, other.astype(str)))

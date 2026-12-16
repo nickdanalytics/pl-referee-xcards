@@ -9,3 +9,4 @@ A dated record of analysis choices, so anyone (including future me) can see what
 | 2026-10-29 | Derby list fixed in `data/reference/derby_lookup.csv` before seeing card data. | Avoids choosing derbies that happen to show big effects. |
 | 2026-10-29 | VAR periods labelled by match date (see README). | COVID restart means VAR and empty stadiums overlap; three periods separate them. |
 | 2026-11-04 | Staged build order; Stage 1 = core bias analysis. | Finish each stage fully before starting the next. |
+| 2026-12-16 | `other_london` derby tier = **every pairing of two London clubs** that played in the PL between 2014/15 and 2025/26 (Arsenal, Brentford, Chelsea, Crystal Palace, Fulham, QPR, Tottenham, West Ham), unless the pairing is already in the `local` tier. 23 pairings. | A rule instead of hand-picking, and it reduces the overlap between `Is_Derby` and `Is_Top6`. Some pairings never met in the PL in this window (e.g. Brentford v QPR); they simply never match. |

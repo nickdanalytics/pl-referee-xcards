@@ -6,9 +6,29 @@ Chelsea,Tottenham,local,London rivalry
 Arsenal,Chelsea,local,London rivalry
 Tottenham,West Ham,local,London rivalry
 Chelsea,West Ham,local,London rivalry
-Brentford,Fulham,other_london,Smaller London derby (run analysis with and without this tier)
-Chelsea,Fulham,other_london,Smaller London derby (run analysis with and without this tier)
-Arsenal,West Ham,other_london,Smaller London derby (run analysis with and without this tier)
+Arsenal,Brentford,other_london,All-London pairing (rule agreed 2026-12-16)
+Arsenal,Crystal Palace,other_london,All-London pairing (rule agreed 2026-12-16)
+Arsenal,Fulham,other_london,All-London pairing (rule agreed 2026-12-16)
+Arsenal,QPR,other_london,All-London pairing (rule agreed 2026-12-16)
+Arsenal,West Ham,other_london,All-London pairing (rule agreed 2026-12-16)
+Brentford,Chelsea,other_london,All-London pairing (rule agreed 2026-12-16)
+Brentford,Crystal Palace,other_london,All-London pairing (rule agreed 2026-12-16)
+Brentford,Fulham,other_london,All-London pairing (rule agreed 2026-12-16)
+Brentford,QPR,other_london,All-London pairing (rule agreed 2026-12-16)
+Brentford,Tottenham,other_london,All-London pairing (rule agreed 2026-12-16)
+Brentford,West Ham,other_london,All-London pairing (rule agreed 2026-12-16)
+Chelsea,Crystal Palace,other_london,All-London pairing (rule agreed 2026-12-16)
+Chelsea,Fulham,other_london,All-London pairing (rule agreed 2026-12-16)
+Chelsea,QPR,other_london,All-London pairing (rule agreed 2026-12-16)
+Crystal Palace,Fulham,other_london,All-London pairing (rule agreed 2026-12-16)
+Crystal Palace,QPR,other_london,All-London pairing (rule agreed 2026-12-16)
+Crystal Palace,Tottenham,other_london,All-London pairing (rule agreed 2026-12-16)
+Crystal Palace,West Ham,other_london,All-London pairing (rule agreed 2026-12-16)
+Fulham,QPR,other_london,All-London pairing (rule agreed 2026-12-16)
+Fulham,Tottenham,other_london,All-London pairing (rule agreed 2026-12-16)
+Fulham,West Ham,other_london,All-London pairing (rule agreed 2026-12-16)
+QPR,Tottenham,other_london,All-London pairing (rule agreed 2026-12-16)
+QPR,West Ham,other_london,All-London pairing (rule agreed 2026-12-16)
 Newcastle,Sunderland,regional,Tyne-Wear derby
 Brighton,Crystal Palace,regional,M23 rivalry
 Aston Villa,West Brom,regional,West Midlands derby

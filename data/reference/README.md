@@ -5,7 +5,7 @@ Small, hand-made lookup tables that the Alteryx workflows and Python scripts joi
 | File | What it is | Join key |
 |---|---|---|
 | `derby_lookup.csv` | Fixtures counted as derbies or rivalries, with a `derby_type` (`local`, `other_london`, `regional`, `historic`). Used to build `Is_Derby`. | Unordered team pair: sort the two team names alphabetically, then match on `team_a` + `team_b`. |
-| `referee_name_map.csv` | Maps every spelling of a referee's name in the raw files (e.g. `M Oliver`, `Michael Oliver`) to one clean name. Filled in during Stage 1 once the CSVs are downloaded. | `raw_name` |
+| `referee_name_map.csv` | Maps referee name spellings in the raw files to one `canonical_name` per person (e.g. `l Mason` -> `L Mason`), plus a `full_name` for dashboards. Only names that need a decision are listed; **any raw name not in the map is used as it is**. `status` is `proposed` until Nick confirms it from the evidence printed by `src/referee_names.py`, then `confirmed`. | `raw_name` (exact, case-sensitive) |
 
 ## Rules for the derby list
 

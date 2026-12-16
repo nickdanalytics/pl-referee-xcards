@@ -1,6 +1,6 @@
 # Core data handling
 pandas>=2.2,<3
-numpy>=1.26,<3
+numpy>=1.26,<2.5  # numpy 2.5 triggers DeprecationWarnings inside pandas 2.x
 requests>=2.31
 
 # Statistics and modelling

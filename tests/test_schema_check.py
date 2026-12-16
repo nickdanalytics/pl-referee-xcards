@@ -104,3 +104,30 @@ def test_cp1252_file_warns_but_reads():
 def test_referee_name_clusters():
     names = {"M Oliver", "Michael Oliver", "A Taylor", "M. Oliver"}
     assert referee_name_clusters(names) == [["M Oliver", "M. Oliver", "Michael Oliver"]]
+
+
+def test_referee_profile_and_overlap(tmp_path):
+    from referee_names import careers_overlap, load_referee_matches, profile_names
+
+    (tmp_path / "E0_1415.csv").write_bytes(
+        make_season(rows=lambda r: [r[0].replace("M Oliver", "O Oliver")] + r[1:]))
+    matches = load_referee_matches(tmp_path)
+    profile = profile_names(matches)
+    assert profile.loc["M Oliver", "matches"] == 379
+    assert profile.loc["O Oliver", "matches"] == 1
+    assert profile.loc["O Oliver", "seasons"] == "14/15"
+    assert careers_overlap(profile.loc["M Oliver"], profile.loc["O Oliver"])
+
+
+def test_referee_name_map_is_well_formed():
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "data" / "reference" / "referee_name_map.csv"
+    m = pd.read_csv(path, dtype=str)
+    assert list(m.columns) == ["raw_name", "canonical_name", "full_name", "status", "note"]
+    assert m["raw_name"].is_unique
+    assert set(m["status"]) <= {"proposed", "confirmed"}
+    # every canonical name must itself be a raw name that maps to itself
+    canon = set(m["canonical_name"])
+    self_mapped = set(m.loc[m["raw_name"] == m["canonical_name"], "raw_name"])
+    assert canon <= self_mapped

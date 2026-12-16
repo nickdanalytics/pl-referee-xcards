@@ -1,17 +1,17 @@
 raw_name,canonical_name,full_name,status,note
-M Oliver,M Oliver,Michael Oliver,proposed,Main spelling
-O Oliver,M Oliver,Michael Oliver,proposed,Likely typo; confirm with referee_names.py (rare spelling on dates M Oliver was active)
-L Mason,L Mason,Lee Mason,proposed,Main spelling
-l Mason,L Mason,Lee Mason,proposed,Lower-case typo of the same name
-C Kavanagh,C Kavanagh,Chris Kavanagh,proposed,Main spelling
-K Kavanagh,C Kavanagh,Chris Kavanagh,proposed,Likely typo (no PL referee K Kavanagh); confirm with evidence
-J Moss,J Moss,Jon Moss,proposed,Main spelling
-A Moss,J Moss,Jon Moss,proposed,Likely typo (no PL referee A Moss); confirm with evidence
-G Scott,G Scott,Graham Scott,proposed,Main spelling
-S Scott,G Scott,Graham Scott,proposed,Likely typo (no PL referee S Scott); confirm with evidence
-A Madley,A Madley,Andy Madley,proposed,Different person from R Madley (brothers); keep separate
-R Madley,R Madley,Bobby Madley,proposed,Different person from A Madley (brothers); keep separate
-J Smith,J Smith,Josh Smith,proposed,Different person from L Smith; keep separate
-L Smith,L Smith,Lewis Smith,proposed,Different person from J Smith; keep separate
-M Jones,M Jones,Mike Jones,proposed,Different person from R Jones; keep separate
-R Jones,R Jones,Robert Jones,proposed,Different person from M Jones; keep separate
+M Oliver,M Oliver,Michael Oliver,confirmed,Main spelling (341 matches)
+O Oliver,M Oliver,Michael Oliver,confirmed,Typo: 1 match (14/04/2025) inside M Oliver's career; no same-day clash; no PL referee O Oliver
+L Mason,L Mason,Lee Mason,confirmed,Main spelling (130 matches)
+l Mason,L Mason,Lee Mason,confirmed,Typo: lower-case initial; 1 match (21/05/2017); no same-day clash
+C Kavanagh,C Kavanagh,Chris Kavanagh,confirmed,Main spelling (193 matches)
+K Kavanagh,C Kavanagh,Chris Kavanagh,confirmed,Typo: 1 match (14/02/2025) inside C Kavanagh's career; no same-day clash; no PL referee K Kavanagh
+J Moss,J Moss,Jon Moss,confirmed,Main spelling (215 matches)
+A Moss,J Moss,Jon Moss,confirmed,Typo: 1 match (16/05/2021) inside J Moss's career; no same-day clash; no PL referee A Moss
+G Scott,G Scott,Graham Scott,confirmed,Main spelling (105 matches)
+S Scott,G Scott,Graham Scott,confirmed,Typo: 1 match (18/01/2020) inside G Scott's career; no same-day clash; no PL referee S Scott
+A Madley,A Madley,Andy Madley,confirmed,Different person from R Madley (brothers); 133 matches 2018/19-2025/26
+R Madley,R Madley,Bobby Madley,confirmed,Different person from A Madley; 87 matches 2014/15-2017/18 then 2022/23-2023/24 (his return to the PL)
+J Smith,J Smith,Josh Smith,confirmed,Different person from L Smith; 8 matches (below N>=30 threshold)
+L Smith,L Smith,Lewis Smith,confirmed,Different person from J Smith; 10 matches (below N>=30 threshold)
+M Jones,M Jones,Mike Jones,confirmed,Different person from R Jones; careers do not overlap (2014/15-2017/18)
+R Jones,R Jones,Robert Jones,confirmed,Different person from M Jones; 110 matches 2019/20-2025/26

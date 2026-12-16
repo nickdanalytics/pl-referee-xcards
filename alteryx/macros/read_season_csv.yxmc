@@ -20,7 +20,7 @@
       <Properties>
         <Configuration>
           <Passwords />
-          <File OutputFileName="FileName" RecordLimit="" SearchSubDirs="False" FileFormat="0">..\..\data\raw\E0_1415.csv\E0_1415.csv</File>
+          <File OutputFileName="FileName" RecordLimit="" SearchSubDirs="False" FileFormat="0">..\..\data\raw\E0_1415.csv</File>
           <FormatSpecificOptions>
             <CodePage>28591</CodePage>
             <Delimeter>,</Delimeter>

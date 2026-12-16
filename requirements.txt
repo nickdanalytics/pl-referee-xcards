@@ -1,0 +1,15 @@
+# Core data handling
+pandas>=2.2,<3
+numpy>=1.26,<3
+requests>=2.31
+
+# Statistics and modelling
+scipy>=1.11
+statsmodels>=0.14
+scikit-learn>=1.4
+
+# Notebooks
+ipykernel>=6.29
+
+# Testing
+pytest>=8.0

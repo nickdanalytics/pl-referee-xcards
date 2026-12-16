@@ -7,13 +7,13 @@
       </GuiSettings>
       <Properties>
         <Configuration>
-          <Directory>Y:\pl-referee-xcards\data\raw</Directory>
+          <Directory>..\..\data\raw</Directory>
           <FileSpec>E0_*.csv</FileSpec>
           <IncludeSubDirs value="False" />
         </Configuration>
         <Annotation DisplayMode="0">
           <Name />
-          <DefaultAnnotationText>dir Y:\pl-referee-xcards\data\raw\E0_*.csv</DefaultAnnotationText>
+          <DefaultAnnotationText>dir ..\..\data\raw\E0_*.csv</DefaultAnnotationText>
           <Left value="False" />
         </Annotation>
       </Properties>
@@ -36,196 +36,8 @@
         <Dependencies>
           <Implicit />
         </Dependencies>
-        <MetaInfo connection="Matches">
-          <RecordInfo>
-            <Field name="Div" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="Date" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="HomeTeam" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AwayTeam" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="FTHG" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="FTAG" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="FTR" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="HTHG" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="HTAG" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="HTR" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="Referee" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="HS" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AS" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="HST" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AST" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="HF" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AF" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="HC" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AC" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="HY" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AY" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="HR" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AR" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="B365H" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="B365D" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="B365A" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BWH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BWD" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BWA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="IWH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="IWD" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="IWA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="LBH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="LBD" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="LBA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="PSH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="PSD" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="PSA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="WHH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="WHD" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="WHA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="SJH" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_1415.csv" type="V_String" />
-            <Field name="SJD" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_1415.csv" type="V_String" />
-            <Field name="SJA" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_1415.csv" type="V_String" />
-            <Field name="VCH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="VCD" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="VCA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="Bb1X2" size="254" source="File: (Multiple Sources)" type="V_String" />
-            <Field name="BbMxH" size="254" source="File: (Multiple Sources)" type="V_String" />
-            <Field name="BbAvH" size="254" source="File: (Multiple Sources)" type="V_String" />
-            <Field name="BbMxD" size="254" source="File: (Multiple Sources)" type="V_String" />
-            <Field name="BbAvD" size="254" source="File: (Multiple Sources)" type="V_String" />
-            <Field name="BbMxA" size="254" source="File: (Multiple Sources)" type="V_String" />
-            <Field name="BbAvA" size="254" source="File: (Multiple Sources)" type="V_String" />
-            <Field name="BbOU" size="254" source="File: (Multiple Sources)" type="V_String" />
-            <Field name="BbMx&gt;2.5" size="254" source="File: (Multiple Sources)" type="V_String" />
-            <Field name="BbAv&gt;2.5" size="254" source="File: (Multiple Sources)" type="V_String" />
-            <Field name="BbMx&lt;2.5" size="254" source="File: (Multiple Sources)" type="V_String" />
-            <Field name="BbAv&lt;2.5" size="254" source="File: (Multiple Sources)" type="V_String" />
-            <Field name="BbAH" size="254" source="File: (Multiple Sources)" type="V_String" />
-            <Field name="BbAHh" size="254" source="File: (Multiple Sources)" type="V_String" />
-            <Field name="BbMxAHH" size="254" source="File: (Multiple Sources)" type="V_String" />
-            <Field name="BbAvAHH" size="254" source="File: (Multiple Sources)" type="V_String" />
-            <Field name="BbMxAHA" size="254" source="File: (Multiple Sources)" type="V_String" />
-            <Field name="BbAvAHA" size="254" source="File: (Multiple Sources)" type="V_String" />
-            <Field name="PSCH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="PSCD" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="PSCA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="FileName" size="254" source="File: FileName" type="V_WString" />
-            <Field name="Time" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="MaxH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="MaxD" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="MaxA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AvgH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AvgD" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AvgA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="B365&gt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="B365&lt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="P&gt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="P&lt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="Max&gt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="Max&lt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="Avg&gt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="Avg&lt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AHh" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="B365AHH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="B365AHA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="PAHH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="PAHA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="MaxAHH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="MaxAHA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AvgAHH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AvgAHA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="B365CH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="B365CD" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="B365CA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BWCH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BWCD" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BWCA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="IWCH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="IWCD" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="IWCA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="WHCH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="WHCD" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="WHCA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="VCCH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="VCCD" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="VCCA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="MaxCH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="MaxCD" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="MaxCA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AvgCH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AvgCD" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AvgCA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="B365C&gt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="B365C&lt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="PC&gt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="PC&lt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="MaxC&gt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="MaxC&lt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AvgC&gt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AvgC&lt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AHCh" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="B365CAHH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="B365CAHA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="PCAHH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="PCAHA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="MaxCAHH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="MaxCAHA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AvgCAHH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="AvgCAHA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BFH" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2425.csv" type="V_WString" />
-            <Field name="BFD" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2425.csv" type="V_WString" />
-            <Field name="BFA" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2425.csv" type="V_WString" />
-            <Field name="1XBH" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2425.csv" type="V_WString" />
-            <Field name="1XBD" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2425.csv" type="V_WString" />
-            <Field name="1XBA" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2425.csv" type="V_WString" />
-            <Field name="BFEH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BFED" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BFEA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BFE&gt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BFE&lt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BFEAHH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BFEAHA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BFCH" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2425.csv" type="V_WString" />
-            <Field name="BFCD" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2425.csv" type="V_WString" />
-            <Field name="BFCA" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2425.csv" type="V_WString" />
-            <Field name="1XBCH" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2425.csv" type="V_WString" />
-            <Field name="1XBCD" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2425.csv" type="V_WString" />
-            <Field name="1XBCA" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2425.csv" type="V_WString" />
-            <Field name="BFECH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BFECD" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BFECA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BFEC&gt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BFEC&lt;2.5" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BFECAHH" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BFECAHA" size="254" source="File: (Multiple Sources)" type="V_WString" />
-            <Field name="BFDH" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="BFDD" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="BFDA" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="BMGMH" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="BMGMD" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="BMGMA" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="BVH" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="BVD" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="BVA" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="CLH" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="CLD" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="CLA" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="BFDCH" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="BFDCD" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="BFDCA" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="BMGMCH" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="BMGMCD" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="BMGMCA" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="BVCH" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="BVCD" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="BVCA" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="CLCH" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="CLCD" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="CLCA" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="LBCH" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="LBCD" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-            <Field name="LBCA" size="254" source="File: Y:\pl-referee-xcards\data\raw\E0_2526.csv" type="V_WString" />
-          </RecordInfo>
-        </MetaInfo>
       </Properties>
-      <EngineSettings Macro="\\mydata\home\pl-referee-xcards\alteryx\macros\read_season_csv.yxmc" />
+      <EngineSettings Macro="..\macros\read_season_csv.yxmc" />
     </Node>
     <Node ToolID="4">
       <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
@@ -273,7 +85,7 @@
       <Properties>
         <Configuration>
           <Passwords />
-          <File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="0">Y:\pl-referee-xcards\data\reference\referee_name_map.csv</File>
+          <File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="0">..\..\data\reference\referee_name_map.csv</File>
           <FormatSpecificOptions>
             <CodePage>28591</CodePage>
             <Delimeter>,</Delimeter>
@@ -293,15 +105,6 @@
         <Dependencies>
           <Implicit />
         </Dependencies>
-        <MetaInfo connection="Output">
-          <RecordInfo>
-            <Field name="raw_name" size="254" source="File: Y:\pl-referee-xcards\data\reference\referee_name_map.csv" type="V_String" />
-            <Field name="canonical_name" size="254" source="File: Y:\pl-referee-xcards\data\reference\referee_name_map.csv" type="V_String" />
-            <Field name="full_name" size="254" source="File: Y:\pl-referee-xcards\data\reference\referee_name_map.csv" type="V_String" />
-            <Field name="status" size="254" source="File: Y:\pl-referee-xcards\data\reference\referee_name_map.csv" type="V_String" />
-            <Field name="note" size="254" source="File: Y:\pl-referee-xcards\data\reference\referee_name_map.csv" type="V_String" />
-          </RecordInfo>
-        </MetaInfo>
       </Properties>
       <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileInput" />
     </Node>
@@ -375,7 +178,7 @@ ELSE [Aw...</DefaultAnnotationText>
       <Properties>
         <Configuration>
           <Passwords />
-          <File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="0">Y:\pl-referee-xcards\data\reference\derby_lookup.csv</File>
+          <File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="0">..\..\data\reference\derby_lookup.csv</File>
           <FormatSpecificOptions>
             <CodePage>28591</CodePage>
             <Delimeter>,</Delimeter>
@@ -395,14 +198,6 @@ ELSE [Aw...</DefaultAnnotationText>
         <Dependencies>
           <Implicit />
         </Dependencies>
-        <MetaInfo connection="Output">
-          <RecordInfo>
-            <Field name="team_a" size="254" source="File: Y:\pl-referee-xcards\data\reference\derby_lookup.csv" type="V_String" />
-            <Field name="team_b" size="254" source="File: Y:\pl-referee-xcards\data\reference\derby_lookup.csv" type="V_String" />
-            <Field name="derby_type" size="254" source="File: Y:\pl-referee-xcards\data\reference\derby_lookup.csv" type="V_String" />
-            <Field name="notes" size="254" source="File: Y:\pl-referee-xcards\data\reference\derby_lookup.csv" type="V_String" />
-          </RecordInfo>
-        </MetaInfo>
       </Properties>
       <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileInput" />
     </Node>
@@ -557,7 +352,7 @@ Total_Cards = [Total_Yellow...</DefaultAnnotationText>
       </GuiSettings>
       <Properties>
         <Configuration>
-          <File MaxRecords="" FileFormat="0">Y:\pl-referee-xcards\data\processed\matches_features.csv</File>
+          <File MaxRecords="" FileFormat="0">..\..\data\processed\matches_features.csv</File>
           <Passwords />
           <Disable>False</Disable>
           <FormatSpecificOptions>

@@ -1,0 +1,72 @@
+# ---------------------------------------------------------------
+# Data: raw downloads are NOT committed (they belong to the sources
+# and can be re-downloaded; see data/raw/README.md)
+# ---------------------------------------------------------------
+data/raw/*
+!data/raw/README.md
+!data/raw/.gitkeep
+# Never commit raw FBref files anywhere in the repo
+**/fbref*/
+**/*fbref*.csv
+**/*fbref*.html
+
+# Large/intermediate processed outputs (keep small final tables only)
+data/processed/*.yxdb
+data/processed/*.parquet
+data/processed/tmp/
+
+# ---------------------------------------------------------------
+# Alteryx
+# ---------------------------------------------------------------
+*.bak
+*.yxdb.tmp
+alteryx/**/Engine_*
+alteryx/**/temp/
+alteryx/**/*.log
+# Alteryx autosave / recovery files
+*_AutoSave*
+*.yxwz.bak
+
+# ---------------------------------------------------------------
+# Tableau (keep packaged .twbx out; publish to Tableau Public)
+# ---------------------------------------------------------------
+*.twbx
+*.hyper
+*.tde
+tableau/**/~*
+Tableau_*/
+
+# ---------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets
+.env
+.env.*
+*.pem
+*credentials*.json
+
+# ---------------------------------------------------------------
+# OS / editor junk
+# ---------------------------------------------------------------
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+.vscode/*
+!.vscode/extensions.json
+.idea/

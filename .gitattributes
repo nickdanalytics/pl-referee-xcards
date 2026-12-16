@@ -1,0 +1,11 @@
+# Keep line endings consistent between the Windows lab PCs and Codespaces
+* text=auto
+*.py   text eol=lf
+*.md   text eol=lf
+*.csv  text eol=lf
+*.yxmd text eol=crlf
+*.yxmc text eol=crlf
+*.yxwz text eol=crlf
+*.yxdb binary
+*.twbx binary
+*.png  binary

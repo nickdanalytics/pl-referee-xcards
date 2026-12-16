@@ -1,0 +1,519 @@
+<?xml version="1.0"?>
+<AlteryxDocument yxmdVer="2025.2" RunE2="T">
+  <Nodes>
+    <Node ToolID="1">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Directory.Directory">
+        <Position x="42" y="102" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Directory>..\..\data\raw</Directory>
+          <FileSpec>E0_*.csv</FileSpec>
+          <IncludeSubDirs value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>dir ..\..\data\raw\E0_*.csv</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDirectory" />
+    </Node>
+    <Node ToolID="2">
+      <GuiSettings>
+        <Position x="174" y="102" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Value name="ControlParams"><![CDATA[Control Parameter (3)=FullPath
+]]></Value>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+        <Dependencies>
+          <Implicit />
+        </Dependencies>
+      </Properties>
+      <EngineSettings Macro="..\macros\read_season_csv.yxmc" />
+    </Node>
+    <Node ToolID="4">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="270" y="102" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Expression>!IsEmpty([HomeTeam])</Expression>
+          <Mode>Custom</Mode>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>!IsEmpty([HomeTeam])</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="5">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="390" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="&quot;20&quot; + Substring([FileName], 3, 2) + &quot;/&quot; + Substring([FileName], 5, 2)" field="Season" size="7" type="V_String" enabled="true" />
+            <FormulaField expression="IF REGEX_Match([Date], &quot;\d{1,2}/\d{1,2}/\d{4}&quot;)&#xA;THEN DateTimeParse([Date], &quot;%d/%m/%Y&quot;)&#xA;ELSE DateTimeParse([Date], &quot;%d/%m/%y&quot;)&#xA;ENDIF" field="MatchDate" size="10" type="Date" enabled="true" />
+            <FormulaField expression="[Referee]" field="Referee_Raw" size="50" type="V_String" enabled="true" />
+            <FormulaField expression="Trim([Referee])" field="Referee" size="254" type="V_WString" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Season = "20" + Substring([FileName], 3, 2) + "/" + Substring([FileName], 5, 2)
+...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="6">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput">
+        <Position x="402" y="270" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Passwords />
+          <File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="0">..\..\data\reference\referee_name_map.csv</File>
+          <FormatSpecificOptions>
+            <CodePage>28591</CodePage>
+            <Delimeter>,</Delimeter>
+            <IgnoreErrors>False</IgnoreErrors>
+            <FieldLen>254</FieldLen>
+            <AllowShareWrite>False</AllowShareWrite>
+            <HeaderRow>True</HeaderRow>
+            <IgnoreQuotes>DoubleQuotes</IgnoreQuotes>
+            <ImportLine>1</ImportLine>
+          </FormatSpecificOptions>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>referee_name_map.csv</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <Dependencies>
+          <Implicit />
+        </Dependencies>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileInput" />
+    </Node>
+    <Node ToolID="7">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.FindReplace.FindReplace">
+        <Position x="510" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FieldFind>Referee</FieldFind>
+          <FieldSearch>raw_name</FieldSearch>
+          <ReplaceFoundField>canonical_name</ReplaceFoundField>
+          <FindMode>FindWhole</FindMode>
+          <NoCase value="False" />
+          <MatchWholeWord value="False" />
+          <ReplaceMode>Replace</ReplaceMode>
+          <ReplaceMultipleFound value="True" />
+          <ReplaceAppendFields />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFindReplace" />
+    </Node>
+    <Node ToolID="8">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="666" y="414" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Expression>[Referee] != [Referee_Raw]
+OR CharToInt([Referee]) != CharToInt([Referee_Raw])</Expression>
+          <Mode>Custom</Mode>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>[Referee] != [Referee_Raw]
+OR CharToInt([Referee]) != CharToInt([Referee_Raw])</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="9">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="654" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="IF [HomeTeam] &lt; [AwayTeam]&#xA;THEN [HomeTeam] + &quot;|&quot; + [AwayTeam]&#xA;ELSE [AwayTeam] + &quot;|&quot; + [HomeTeam]&#xA;ENDIF" field="PairKey" size="60" type="V_String" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>PairKey = IF [HomeTeam] &lt; [AwayTeam]
+THEN [HomeTeam] + "|" + [AwayTeam]
+ELSE [Aw...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="10">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput">
+        <Position x="654" y="282" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Passwords />
+          <File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="0">..\..\data\reference\derby_lookup.csv</File>
+          <FormatSpecificOptions>
+            <CodePage>28591</CodePage>
+            <Delimeter>,</Delimeter>
+            <IgnoreErrors>False</IgnoreErrors>
+            <FieldLen>254</FieldLen>
+            <AllowShareWrite>False</AllowShareWrite>
+            <HeaderRow>True</HeaderRow>
+            <IgnoreQuotes>DoubleQuotes</IgnoreQuotes>
+            <ImportLine>1</ImportLine>
+          </FormatSpecificOptions>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>derby_lookup.csv</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <Dependencies>
+          <Implicit />
+        </Dependencies>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileInput" />
+    </Node>
+    <Node ToolID="11">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="798" y="282" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="[team_a] + &quot;|&quot; + [team_b]" field="PairKey" size="60" type="V_String" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText><![CDATA[PairKey = [team_a] + "|" + [team_b]
+]]></DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="12">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.FindReplace.FindReplace">
+        <Position x="918" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FieldFind>PairKey</FieldFind>
+          <FieldSearch>PairKey</FieldSearch>
+          <ReplaceFoundField>team_b</ReplaceFoundField>
+          <FindMode>FindWhole</FindMode>
+          <NoCase value="False" />
+          <MatchWholeWord value="False" />
+          <ReplaceMode>Append</ReplaceMode>
+          <ReplaceMultipleFound value="True" />
+          <ReplaceAppendFields>
+            <Field field="derby_type" />
+          </ReplaceAppendFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFindReplace" />
+    </Node>
+    <Node ToolID="13">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="1014" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="IF IsNull([derby_type]) THEN 0 ELSE 1 ENDIF" field="Is_Derby" size="2" type="Int16" enabled="true" />
+            <FormulaField expression="IF [derby_type] IN (&quot;local&quot;, &quot;regional&quot;, &quot;historic&quot;) THEN 1 ELSE 0 ENDIF" field="Is_Derby_Core" size="2" type="Int16" enabled="true" />
+            <FormulaField expression="IF [HomeTeam] IN (&quot;Arsenal&quot;, &quot;Chelsea&quot;, &quot;Liverpool&quot;, &quot;Man City&quot;, &quot;Man United&quot;, &quot;Tottenham&quot;)&#xA;AND [AwayTeam] IN (&quot;Arsenal&quot;, &quot;Chelsea&quot;, &quot;Liverpool&quot;, &quot;Man City&quot;, &quot;Man United&quot;, &quot;Tottenham&quot;)&#xA;THEN 1 ELSE 0 ENDIF" field="Is_Top6" size="2" type="Int16" enabled="true" />
+            <FormulaField expression="IF [MatchDate] &lt; &quot;2019-08-01&quot; THEN &quot;Pre-VAR&quot;&#xA;ELSEIF [MatchDate] &lt;= &quot;2020-03-31&quot; THEN &quot;VAR with crowds&quot;&#xA;ELSEIF [MatchDate] &gt;= &quot;2020-06-01&quot; AND [MatchDate] &lt;= &quot;2021-05-31&quot; THEN &quot;VAR without crowds&quot;&#xA;ELSEIF [MatchDate] &gt;= &quot;2021-08-01&quot; THEN &quot;VAR with crowds&quot;&#xA;ELSE &quot;CHECK&quot;&#xA;ENDIF" field="VAR_Period" size="20" type="V_String" enabled="true" />
+            <FormulaField expression="IF [MatchDate] &gt;= &quot;2019-08-01&quot; THEN 1 ELSE 0 ENDIF" field="Rule_ManagerCards" size="2" type="Int16" enabled="true" />
+            <FormulaField expression="IF [MatchDate] &gt;= &quot;2023-08-01&quot; THEN 1 ELSE 0 ENDIF" field="Rule_DissentCrackdown" size="2" type="Int16" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Is_Derby = IF IsNull([derby_type]) THEN 0 ELSE 1 ENDIF
+Is_Derby_Core = IF [derby...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="14">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+        <Position x="1134" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <OrderChanged value="False" />
+          <CommaDecimal value="False" />
+          <SelectFields>
+            <SelectField field="FTHG" selected="True" type="Int16" size="2" />
+            <SelectField field="FTAG" selected="True" type="Int16" size="2" />
+            <SelectField field="HTHG" selected="True" type="Int16" size="2" />
+            <SelectField field="HTAG" selected="True" type="Int16" size="2" />
+            <SelectField field="HS" selected="True" type="Int16" size="2" />
+            <SelectField field="AS" selected="True" type="Int16" size="2" />
+            <SelectField field="HST" selected="True" type="Int16" size="2" />
+            <SelectField field="AST" selected="True" type="Int16" size="2" />
+            <SelectField field="HF" selected="True" type="Int16" size="2" />
+            <SelectField field="AF" selected="True" type="Int16" size="2" />
+            <SelectField field="HC" selected="True" type="Int16" size="2" />
+            <SelectField field="AC" selected="True" type="Int16" size="2" />
+            <SelectField field="HY" selected="True" type="Int16" size="2" />
+            <SelectField field="AY" selected="True" type="Int16" size="2" />
+            <SelectField field="HR" selected="True" type="Int16" size="2" />
+            <SelectField field="AR" selected="True" type="Int16" size="2" />
+            <SelectField field="B365H" selected="True" type="Double" size="8" />
+            <SelectField field="B365D" selected="True" type="Double" size="8" />
+            <SelectField field="B365A" selected="True" type="Double" size="8" />
+            <SelectField field="BbAvH" selected="True" type="Double" size="8" />
+            <SelectField field="BbAvD" selected="True" type="Double" size="8" />
+            <SelectField field="BbAvA" selected="True" type="Double" size="8" />
+            <SelectField field="AvgH" selected="True" type="Double" size="8" />
+            <SelectField field="AvgD" selected="True" type="Double" size="8" />
+            <SelectField field="AvgA" selected="True" type="Double" size="8" />
+            <SelectField field="*Unknown" selected="True" />
+          </SelectFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+    </Node>
+    <Node ToolID="15">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="1230" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="[HY] + [AY]" field="Total_Yellows" size="2" type="Int16" enabled="true" />
+            <FormulaField expression="[HR] + [AR]" field="Total_Reds" size="2" type="Int16" enabled="true" />
+            <FormulaField expression="[Total_Yellows] + [Total_Reds]" field="Total_Cards" size="2" type="Int16" enabled="true" />
+            <FormulaField expression="[HF] + [AF]" field="Total_Fouls" size="2" type="Int16" enabled="true" />
+            <FormulaField expression="IF IsNull([Total_Fouls]) OR [Total_Fouls] = 0&#xA;THEN Null()&#xA;ELSE [Total_Cards] / [Total_Fouls]&#xA;ENDIF" field="Cards_per_Foul" size="8" type="Double" enabled="true" />
+            <FormulaField expression="Abs([FTHG] - [FTAG])" field="Goal_Margin" size="2" type="Int16" enabled="true" />
+            <FormulaField expression="IF [Goal_Margin] &gt; 3 THEN 1 ELSE 0 ENDIF" field="Is_Blowout" size="2" type="Int16" enabled="true" />
+            <FormulaField expression="Abs([HTHG] - [HTAG])" field="HT_Margin" size="2" type="Int16" enabled="true" />
+            <FormulaField expression="IIF(IsNull([AvgH]), [BbAvH], [AvgH])" field="MktAvgH" size="8" type="Double" enabled="true" />
+            <FormulaField expression="IIF(IsNull([AvgD]), [BbAvD], [AvgD])" field="MktAvgD" size="8" type="Double" enabled="true" />
+            <FormulaField expression="IIF(IsNull([AvgA]), [BbAvA], [AvgA])" field="MktAvgA" size="8" type="Double" enabled="true" />
+            <FormulaField expression="[Season] + &quot;_&quot; + [HomeTeam] + &quot;_&quot; + [AwayTeam]" field="Match_ID" size="60" type="V_String" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Total_Yellows = [HY] + [AY]
+Total_Reds = [HR] + [AR]
+Total_Cards = [Total_Yellow...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="16">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileOutput.DbFileOutput">
+        <Position x="1398" y="210" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <File MaxRecords="" FileFormat="0">..\..\data\processed\matches_features.csv</File>
+          <Passwords />
+          <Disable>False</Disable>
+          <FormatSpecificOptions>
+            <LineEndStyle>CRLF</LineEndStyle>
+            <Delimeter>,</Delimeter>
+            <ForceQuotes>False</ForceQuotes>
+            <HeaderRow>True</HeaderRow>
+            <CodePage>28591</CodePage>
+            <WriteBOM>True</WriteBOM>
+            <SuppressBlankFile>False</SuppressBlankFile>
+          </FormatSpecificOptions>
+          <MultiFile value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>matches_features.csv</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <Dependencies>
+          <Implicit />
+        </Dependencies>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileOutput" />
+    </Node>
+    <Node ToolID="3">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.BrowseV2.BrowseV2">
+        <Position x="1398" y="90" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <TempFile>C:\Users\mqed128\AppData\Local\Temp\Alteryx\Engine_10352_58544d3ba93e41fa81274e577aae6d27_\Engine_10352_1458a310033f476d822ee76fc54ab360~.yxdb</TempFile>
+          <TempFileDataProfiling />
+          <Layout>
+            <ViewMode>Single</ViewMode>
+            <ViewSize value="100" />
+            <View1>
+              <DefaultTab>Profile</DefaultTab>
+              <Hints>
+                <Table />
+              </Hints>
+            </View1>
+            <View2 />
+          </Layout>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxBrowseV2" />
+    </Node>
+  </Nodes>
+  <Connections>
+    <Connection>
+      <Origin ToolID="1" Connection="Output" />
+      <Destination ToolID="2" Connection="Control" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="2" Connection="Matches" />
+      <Destination ToolID="4" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="4" Connection="True" />
+      <Destination ToolID="5" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="5" Connection="Output" />
+      <Destination ToolID="7" Connection="Targets" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="6" Connection="Output" />
+      <Destination ToolID="7" Connection="Source" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="7" Connection="Output" />
+      <Destination ToolID="8" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="7" Connection="Output" />
+      <Destination ToolID="9" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="9" Connection="Output" />
+      <Destination ToolID="12" Connection="Targets" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="11" Connection="Output" />
+      <Destination ToolID="12" Connection="Source" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="10" Connection="Output" />
+      <Destination ToolID="11" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="12" Connection="Output" />
+      <Destination ToolID="13" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="13" Connection="Output" />
+      <Destination ToolID="14" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="14" Connection="Output" />
+      <Destination ToolID="15" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="15" Connection="Output" />
+      <Destination ToolID="3" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="15" Connection="Output" />
+      <Destination ToolID="16" Connection="Input" />
+    </Connection>
+  </Connections>
+  <Properties>
+    <Memory default="True" />
+    <GlobalRecordLimit value="0" />
+    <TempFiles default="True" />
+    <Annotation on="True" includeToolName="False" />
+    <ConvErrorLimit value="10" />
+    <ConvErrorLimit_Stop value="False" />
+    <CancelOnError value="False" />
+    <DisableBrowse value="False" />
+    <EnablePerformanceProfiling value="False" />
+    <RunWithE2 value="True" />
+    <DefaultTZ value="Local" />
+    <PredictiveToolsCodePage value="1252" />
+    <DisableAllOutput value="False" />
+    <ShowAllMacroMessages value="False" />
+    <ShowConnectionStatusIsOn value="True" />
+    <ShowConnectionStatusOnlyWhenRunning value="True" />
+    <ZoomLevel value="0" />
+    <LayoutType>Horizontal</LayoutType>
+    <IsTemplate value="False" />
+    <MetaInfo>
+      <NameIsFileName value="True" />
+      <Name>01_ingest_features</Name>
+      <Description />
+      <RootToolName />
+      <ToolVersion />
+      <ToolInDb value="False" />
+      <CategoryName />
+      <SearchTags />
+      <Author />
+      <Company />
+      <Copyright />
+      <DescriptionLink actual="" displayed="" />
+      <Example>
+        <Description />
+        <File />
+      </Example>
+      <WorkflowId value="1dadb12e-f376-4449-85c4-1d8ecded89a3" />
+      <Telemetry>
+        <PreviousWorkflowId value="805790b5-3964-4f5c-93f0-2fec12696e1a" />
+        <OriginWorkflowId value="805790b5-3964-4f5c-93f0-2fec12696e1a" />
+      </Telemetry>
+      <PlatformWorkflowId value="" />
+    </MetaInfo>
+    <Events>
+      <Enabled value="True" />
+    </Events>
+  </Properties>
+</AlteryxDocument>

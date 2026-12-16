@@ -1,0 +1,19 @@
+team_a,team_b,derby_type,notes
+Arsenal,Tottenham,local,North London derby
+Everton,Liverpool,local,Merseyside derby
+Man City,Man United,local,Manchester derby
+Chelsea,Tottenham,local,London rivalry
+Arsenal,Chelsea,local,London rivalry
+Tottenham,West Ham,local,London rivalry
+Chelsea,West Ham,local,London rivalry
+Brentford,Fulham,other_london,Smaller London derby (run analysis with and without this tier)
+Chelsea,Fulham,other_london,Smaller London derby (run analysis with and without this tier)
+Arsenal,West Ham,other_london,Smaller London derby (run analysis with and without this tier)
+Newcastle,Sunderland,regional,Tyne-Wear derby
+Brighton,Crystal Palace,regional,M23 rivalry
+Aston Villa,West Brom,regional,West Midlands derby
+West Brom,Wolves,regional,Black Country derby
+Aston Villa,Wolves,regional,West Midlands derby
+Leicester,Nott'm Forest,regional,East Midlands derby
+Liverpool,Man United,historic,North West rivalry
+Leeds,Man United,historic,Roses rivalry

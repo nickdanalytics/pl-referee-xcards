@@ -79,10 +79,10 @@ Each stage is finished completely, then reviewed, before the next begins.
 
 Jotted down on 16 December 2026, once the xCards baseline was built but before I had looked at a single bias, referee or VAR result. The commit history keeps me honest.
 
-- **Away teams.** Fairly obviously, I expect away sides to pick up more cards than they deserve. Home fans sway the ref; ask anyone who has stood in an away end.
-- **Certain clubs.** I suspect some clubs get a rougher ride from referees than their style of play explains. I have no evidence for this beyond the instinct every fan has, which is exactly why it is worth testing.
+- **Away teams.** Fairly obviously, I expect away sides to pick up more cards than they deserve. Home fans sway the ref.
+- **Certain clubs.** Some clubs seem to be disliked more than others by fans of other teams: Man United, Spurs, and Arsenal (especially since the fan cams started), to name a few. I expect certain referees to treat certain clubs more harshly.
 - **Referees.** I expect a handful of referees to stand out, either reaching for their pocket far more readily than their colleagues or noticeably less.
-- **VAR.** I expect more red cards and more penalties since VAR arrived in 2019/20. I would also bet on longer stoppages, though Football-Data does not record stoppage time, so that one will have to stay a hunch.
+- **VAR.** I expect more red cards and more penalties since VAR arrived in 2019/20. I would also bet on longer stoppages, though Football-Data does not record stoppage time, so that one will have to wait for the time being.
 
 ## Author's perspective
 

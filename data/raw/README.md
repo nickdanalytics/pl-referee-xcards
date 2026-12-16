@@ -11,9 +11,14 @@ Premier League match results, match statistics (fouls, cards), referee names and
 - Seasons used: **2014/15 to 2025/26** (12 seasons)
 - File URL pattern: `https://www.football-data.co.uk/mmz4281/<SEASON>/E0.csv`, where `<SEASON>` is the two-digit start and end year, e.g. `1415` for 2014/15 and `2526` for 2025/26. `E0` is the Premier League.
 
-Save each file here as `E0_<SEASON>.csv`, for example `data/raw/E0_1415.csv`.
+Save each file here as `E0_<SEASON>.csv`, for example `data/raw/E0_1415.csv`. The script does this for you:
 
-> 2025/26 may still be in progress when the data is downloaded. Record the download date in `docs/decisions.md`, because the file grows as the season goes on.
+```bash
+python src/download_data.py   # downloads the 12 files (skips any already there)
+python src/schema_check.py    # checks them before they go into Alteryx
+```
+
+> Football-Data.co.uk occasionally corrects past files. Record the download date in `docs/decisions.md` so results can be reproduced.
 
 ## FBref (Stage 4 only)
 

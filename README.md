@@ -105,8 +105,12 @@ docs/           decision log and write-ups
 ## Getting started
 
 1. On GitHub, click **Code → Codespaces → Create codespace on main**. The first start takes a few minutes while it installs the packages in `requirements.txt`.
-2. Download the Football-Data CSVs into `data/raw/` (see [`data/raw/README.md`](data/raw/README.md)).
-3. Run the tests with `pytest` (tests are added from the schema-check step onwards).
+2. In the Codespace terminal, download the data and check it:
+   ```bash
+   python src/download_data.py
+   python src/schema_check.py
+   ```
+3. Run the tests: `pytest`.
 
 ## Future work
 

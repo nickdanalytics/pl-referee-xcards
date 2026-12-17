@@ -1,0 +1,60 @@
+STAGE 1 BIAS ANALYSIS
+============================================================
+Matches: 4560 in file, 4180 after dropping the 2014/15 burn-in, 4180 analysed (8360 team-match rows).
+Negative binomial dispersion alpha: match level 0.019, side level 0.000 (0 would mean plain Poisson).
+IRR = cards relative to expected; * = p < 0.05 (single test, no correction).
+
+A. HOME vs AWAY (cards a side receives, relative to its xCards baseline)
+ A1 side cards:
+  Is_Home                IRR 0.928 (-7.2%), 95% CI 0.902-0.955, p = 3.24e-07 *
+ A2 side yellows:
+  Is_Home                IRR 0.930 (-7.0%), 95% CI 0.903-0.957, p = 1.16e-06 *
+ A3 side reds:
+  Is_Home                IRR 0.866 (-13.4%), 95% CI 0.720-1.041, p = 0.125
+ Home effect by period (IRR < 1 = home side carded less than the away side):
+  Pre-VAR                IRR 0.947 (-5.3%), 95% CI 0.903-0.994, p = 0.0284 *
+  VAR with crowds        IRR 0.904 (-9.6%), 95% CI 0.871-0.939, p = 1.18e-07 *
+  VAR without crowds     IRR 1.002 (+0.2%), 95% CI 0.916-1.096, p = 0.967
+
+B. FIXTURE CONTEXT (total cards in the match vs xCards)
+  Is_Derby               IRR 1.020 (+2.0%), 95% CI 0.968-1.074, p = 0.459
+  Is_Derby_Core          IRR 1.153 (+15.3%), 95% CI 1.077-1.235, p = 4.76e-05 *
+  Is_Top6                IRR 1.138 (+13.8%), 95% CI 1.074-1.206, p = 1.12e-05 *
+  Strength_Gap_Abs       IRR 0.734 (-26.6%), 95% CI 0.679-0.795, p = 1.94e-14 *
+  Is_Blowout             IRR 0.796 (-20.4%), 95% CI 0.737-0.860, p = 7.74e-09 *
+  Is_HT_Blowout          IRR 0.825 (-17.5%), 95% CI 0.754-0.904, p = 3.46e-05 *
+  (Strength_Gap_Abs IRR is per 1.0 of win-probability gap, i.e. certain win vs certain loss.)
+
+C. REFEREES with >= 30 matches: 32 of 45 referees, covering 4105 matches
+ True spread between referees (SD of card ratio after removing noise): 0.061 (i.e. a typical referee is about 6.1% away from average)
+ Flagged at BH q < 0.05: 3 referee(s)
+ Strictest and most lenient five (sorted by shrunk ratio):
+            Matches  Cards_per_Match  Expected_per_Match  Card_Ratio  Shrunk_Ratio  Shrunk_Extra_Cards_per_Match  q_value
+Referee                                                                                                                  
+M Dean          195            3.887               3.353       1.159         1.110                         0.370    0.003
+D Coote         112            3.973               3.559       1.117         1.067                         0.239    0.131
+S Attwell       199            3.864               3.582       1.079         1.056                         0.200    0.149
+J Brooks         74            4.446               4.009       1.109         1.055                         0.219    0.226
+D England        99            4.101               3.749       1.094         1.052                         0.196    0.236
+A Madley        133            3.421               3.777       0.906         0.940                        -0.226    0.149
+A Marriner      188            3.053               3.369       0.906         0.935                        -0.218    0.131
+M Atkinson      197            3.122               3.463       0.902         0.931                        -0.240    0.103
+L Probert        36            2.333               3.334       0.700         0.911                        -0.296    0.023
+G Scott         105            2.810               3.352       0.838         0.911                        -0.299    0.035
+ Red cards: 0 referee(s) flagged at q < 0.05
+ Home/away gap different from the league's: 0 referee(s) flagged
+
+D. REFEREE vs CLUB pairs with >= 8 matches: 415 tested, 0 flagged at BH q < 0.05; 17 had p < 0.05 before correction (about 21 expected by chance alone)
+ Five smallest p-values:
+   Referee        Team  Matches  Cards  Expected  Pair_Ratio  p_value  q_value
+    J Moss     Chelsea       21     46    30.251       1.521    0.006     0.84
+ D England   Liverpool       10     26    15.580       1.669    0.011     0.84
+   D Coote Southampton        8     25    15.046       1.662    0.013     0.84
+ J Gillett   Tottenham       15     42    28.058       1.497    0.013     0.84
+M Atkinson     Burnley       17     38    25.091       1.515    0.014     0.84
+
+PLACEBO (500 within-season referee shuffles)
+ Referees flagged: real 3; shuffled mean 0.04, 95th percentile 0
+ Referee spread (tau): real 0.061; shuffled mean 0.009, 95th percentile 0.033; share of shuffles >= real: 0.000
+ Pairs flagged: real 0; shuffled mean 0.06, 95th percentile 0
+ Pairs with p < 0.05: real 17; shuffled mean 17.0, 95th percentile 25

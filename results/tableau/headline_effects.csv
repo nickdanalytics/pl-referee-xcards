@@ -1,0 +1,10 @@
+Order,Group,Finding,Ratio,Pct_vs_Expected,CI_Low_Pct,CI_High_Pct,p_value,Significant,N,Note
+1,Home vs away,"Away teams, all seasons",1.0778,7.7819,4.7274,10.9254,0.0,Yes,8360,"Cards for the away side vs the home side, same baseline"
+2,Home vs away,"Away teams, Pre-VAR",1.0555,5.5507,0.5735,10.7742,0.0284,Yes,8360,Away side vs home side within this period
+3,Home vs away,"Away teams, VAR with crowds",1.1057,10.5656,6.5313,14.7527,0.0,Yes,8360,Away side vs home side within this period
+4,Home vs away,"Away teams, VAR without crowds",0.9981,-0.1897,-8.727,9.146,0.9668,No,8360,Away side vs home side within this period
+10,Fixture type,Core derbies,1.1532,15.3206,7.6646,23.5212,0.0,Yes,4180,Local and historic derbies vs other matches
+11,Fixture type,All derbies (incl. regional),1.0197,1.9734,-3.1649,7.3844,0.4588,No,4180,Wider derby list vs other matches
+12,Fixture type,Big Six v Big Six,1.1382,13.8224,7.432,20.5929,0.0,Yes,4180,Meetings between two Big Six clubs vs other matches
+20,Game state,Blowouts (4+ goal margin at full time),0.7959,-20.4089,-26.343,-13.9967,0.0,Yes,4180,Ends a mismatch; partly reverse causation (cards can change scores)
+21,Game state,Already 3+ goals clear at half time,0.8255,-17.4525,-24.6162,-9.6082,0.0,Yes,4180,Cleaner test: margin known before the second half

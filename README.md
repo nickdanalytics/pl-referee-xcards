@@ -1,17 +1,25 @@
 # Premier League Referee Discipline: xCards, Club Bias and VAR
 
-> **Status: Stage 1 (core analysis) in progress.** This README describes what exists now; later stages are listed under [Future work](#future-work).
+> **Status: Stage 1 (core analysis and dashboard) complete.** Stages 2 to 4 are listed under [Future work](#future-work).
 
-An end-to-end analytics project asking three questions about Premier League refereeing from **2014/15 to 2025/26**:
+Are Premier League referees biased? Rather than counting cards, this project compares every match from **2015/16 to 2025/26** with the cards those two teams would normally pick up, then asks who and what pushes a game above or below that.
 
-1. **Do some referees show more cards than the match "should" have produced?** Measured against an Expected Cards (**xCards**) baseline rather than raw card counts.
-2. **Is there evidence of bias towards particular clubs, or towards home teams?**
-3. **What changed when VAR arrived in 2019/20**, and how much of that was really the empty stadiums of COVID?
+[![Referee bias dashboard](docs/img/dashboard.png)](https://public.tableau.com/app/profile/nicholas.dartford/viz/PremierLeagueRefereeBias/RefereeBiasDashboard)
 
-Raw card counts are a symptom, not proof of bias: a referee who takes charge of lots of derbies will show more cards. So every comparison is made against a baseline, and the model controls for the teams, the fixture and the game state.
+**[Explore the interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/nicholas.dartford/viz/PremierLeagueRefereeBias/RefereeBiasDashboard)** (pick your club to see its referees).
+
+## Key findings
+
+- **Away teams get about 8 % more cards than normal, except in Covid's empty stadiums**, where the gap vanished completely. That points squarely at the crowd.
+- **Referees really do differ, but only one stands out as strict.** Of 32 referees, Mike Dean was the only one clearly stricter than expected (+11 %). G Scott and L Probert were more lenient (Probert on just 36 matches, so treat that one as tentative).
+- **Your club's "bogey ref" is probably bad luck.** None of 415 referee-club pairings stands out once chance is accounted for.
+- **The fixture matters more than the referee:** core derbies +15 %, Big Six meetings +14 %, while referees ease off in blowouts (−20 %).
+
+**Tools:** Alteryx Designer (ETL) · Python (pandas, statsmodels, SciPy, pytest) · Tableau Public · GitHub Codespaces
 
 ## Contents
 
+- [Key findings](#key-findings)
 - [Data sources](#data-sources)
 - [Method in brief](#method-in-brief)
 - [VAR period definitions](#var-period-definitions)
@@ -67,14 +75,20 @@ Each stage is finished completely, then reviewed, before the next begins.
 
 | Stage | Scope | Status |
 |---|---|---|
-| **1. Core** | All 20 clubs; Football-Data CSVs incl. odds; Alteryx ETL; Python schema check and QA script; xCards; bias analysis (count models, mixed effects, Benjamini-Hochberg); one Tableau dashboard | **In progress** |
+| **1. Core** | All 20 clubs; Football-Data CSVs incl. odds; Alteryx ETL; Python schema check and QA script; xCards; bias analysis (count models, mixed effects, Benjamini-Hochberg); one Tableau dashboard | **Complete** ([dashboard](https://public.tableau.com/app/profile/nicholas.dartford/viz/PremierLeagueRefereeBias/RefereeBiasDashboard)) |
 | 2. VAR | Interrupted time series on reds, yellows and home advantage across the three periods | Planned |
 | 3. Machine learning | Small Random Forest compared with the count model | Planned |
 | 4. Extensions | FBref penalties, full Linear Regression vs Random Forest, recent-form xCards, second dashboard, PGMOL Key Match Incidents validation | Planned |
 
 ## What's already known
 
-*Placeholder, to be written up.* Short summary of published work this project builds on and replicates (studies on home advantage in "ghost games", VAR meta-analyses, and referee card models), and where this project adds something: 12 seasons, a three-period crowd vs VAR split, and seasons after 2022 including the 2023/24 dissent crackdown.
+This project is not new research. Several strands of published work cover the same ground, and part of the point is to check whether their findings hold up in the Premier League over a longer run.
+
+- **Empty stadiums.** A systematic review of football during the COVID-19 pandemic ([*The cauldron has cooled down*](https://link.springer.com/article/10.1007/s11301-021-00254-5), *Management Review Quarterly*, 2023) found that home advantage shrank in most "ghost games" studies, with referee bias the most cited reason. Away teams typically received fewer cards without fans.
+- **VAR.** A meta-analysis across 20 competitions ([Rogerson et al., 2024](https://bmcsportsscimedrehabil.biomedcentral.com/articles/10.1186/s13102-024-00813-9), *BMC Sports Science, Medicine and Rehabilitation*) compared one season before and after VAR and found no significant change in goals or home advantage. It notes the need for longer time series and for separating VAR from the effect of crowds.
+- **Referee card models.** Statistical models with referee and team effects already exist for Europe's big five leagues, and broadly agree that home sides are carded less.
+
+**Where this project adds something:** 11 analysed seasons rather than one or two; a three-way split of before VAR, VAR with crowds and VAR without crowds, so that VAR and empty stadiums are not confused; seasons after 2022, including the 2023/24 dissent crackdown; and every referee judged against a leakage-safe baseline, with corrections for testing many referees and clubs at once.
 
 ## What I expected (written before results)
 
@@ -89,7 +103,7 @@ Jotted down on 16 December 2026, once the xCards baseline was built but before I
 
 Full write-up: [`docs/bias_findings.md`](docs/bias_findings.md). All figures are relative to the xCards baseline, 2015/16 to 2025/26.
 
-- **Away teams get about 7 % more cards than expected**, and the gap disappeared entirely in the season played without crowds.
+- **Away teams get about 8 % more cards than expected** (equivalently, home sides 7 % fewer), and the gap disappeared entirely in the season played without crowds.
 - **Fixture matters:** core derbies +15 %, Big Six meetings +14 %, lopsided games and blowouts noticeably fewer cards (referees appear to ease off).
 - **Referees genuinely differ** by about 6 %, far more than random shuffling produces. Three stand out after correction for multiple testing: M Dean (strictest, about +0.4 cards a game), G Scott and L Probert (more lenient).
 - **No evidence that any referee targets a particular club**: none of 415 referee-club pairings survives correction, and the near-misses are as many as chance alone produces.

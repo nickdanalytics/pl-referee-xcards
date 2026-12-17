@@ -1,0 +1,942 @@
+<?xml version="1.0"?>
+<AlteryxDocument yxmdVer="2025.2" RunE2="T">
+  <Nodes>
+    <Node ToolID="1">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileInput.DbFileInput">
+        <Position x="54" y="198" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Passwords />
+          <File OutputFileName="" RecordLimit="" SearchSubDirs="False" FileFormat="0">..\..\data\processed\matches_features.csv</File>
+          <FormatSpecificOptions>
+            <CodePage>28591</CodePage>
+            <Delimeter>,</Delimeter>
+            <IgnoreErrors>False</IgnoreErrors>
+            <FieldLen>254</FieldLen>
+            <AllowShareWrite>False</AllowShareWrite>
+            <HeaderRow>True</HeaderRow>
+            <IgnoreQuotes>DoubleQuotes</IgnoreQuotes>
+            <ImportLine>1</ImportLine>
+          </FormatSpecificOptions>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>matches_features.csv</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <Dependencies>
+          <Implicit />
+        </Dependencies>
+        <MetaInfo connection="Output">
+          <RecordInfo>
+            <Field name="Div" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Date" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="HomeTeam" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AwayTeam" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="FTHG" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="FTAG" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="FTR" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="HTHG" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="HTAG" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="HTR" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Referee" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="HS" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AS" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="HST" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AST" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="HF" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AF" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="HC" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AC" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="HY" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AY" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="HR" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AR" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="B365H" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="B365D" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="B365A" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BWH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BWD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BWA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="IWH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="IWD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="IWA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="LBH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="LBD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="LBA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="PSH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="PSD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="PSA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="WHH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="WHD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="WHA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="SJH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="SJD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="SJA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="VCH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="VCD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="VCA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Bb1X2" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BbMxH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BbAvH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BbMxD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BbAvD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BbMxA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BbAvA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BbOU" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BbMx&gt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BbAv&gt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BbMx&lt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BbAv&lt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BbAH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BbAHh" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BbMxAHH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BbAvAHH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BbMxAHA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BbAvAHA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="PSCH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="PSCD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="PSCA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="FileName" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Time" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="MaxH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="MaxD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="MaxA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AvgH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AvgD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AvgA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="B365&gt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="B365&lt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="P&gt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="P&lt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Max&gt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Max&lt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Avg&gt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Avg&lt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AHh" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="B365AHH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="B365AHA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="PAHH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="PAHA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="MaxAHH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="MaxAHA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AvgAHH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AvgAHA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="B365CH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="B365CD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="B365CA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BWCH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BWCD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BWCA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="IWCH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="IWCD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="IWCA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="WHCH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="WHCD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="WHCA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="VCCH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="VCCD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="VCCA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="MaxCH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="MaxCD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="MaxCA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AvgCH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AvgCD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AvgCA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="B365C&gt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="B365C&lt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="PC&gt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="PC&lt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="MaxC&gt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="MaxC&lt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AvgC&gt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AvgC&lt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AHCh" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="B365CAHH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="B365CAHA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="PCAHH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="PCAHA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="MaxCAHH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="MaxCAHA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AvgCAHH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="AvgCAHA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="1XBH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="1XBD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="1XBA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFEH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFED" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFEA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFE&gt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFE&lt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFEAHH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFEAHA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFCH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFCD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFCA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="1XBCH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="1XBCD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="1XBCA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFECH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFECD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFECA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFEC&gt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFEC&lt;2.5" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFECAHH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFECAHA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFDH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFDD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFDA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BMGMH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BMGMD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BMGMA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BVH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BVD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BVA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="CLH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="CLD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="CLA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFDCH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFDCD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BFDCA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BMGMCH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BMGMCD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BMGMCA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BVCH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BVCD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="BVCA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="CLCH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="CLCD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="CLCA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="LBCH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="LBCD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="LBCA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Season" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="MatchDate" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Referee_Raw" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="PairKey" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="derby_type" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Is_Derby" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Is_Derby_Core" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Is_Top6" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="VAR_Period" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Rule_ManagerCards" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Rule_DissentCrackdown" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Total_Yellows" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Total_Reds" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Total_Cards" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Total_Fouls" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Cards_per_Foul" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Goal_Margin" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Is_Blowout" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="HT_Margin" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="MktAvgH" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="MktAvgD" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="MktAvgA" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+            <Field name="Match_ID" size="254" source="File: ..\..\data\processed\matches_features.csv" type="V_String" />
+          </RecordInfo>
+        </MetaInfo>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileInput" />
+    </Node>
+    <Node ToolID="2">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+        <Position x="186" y="198" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <OrderChanged value="False" />
+          <CommaDecimal value="False" />
+          <SelectFields>
+            <SelectField field="HY" selected="True" type="Int16" size="2" />
+            <SelectField field="AY" selected="True" type="Int16" size="2" />
+            <SelectField field="HR" selected="True" type="Int16" size="2" />
+            <SelectField field="AR" selected="True" type="Int16" size="2" />
+            <SelectField field="MatchDate" selected="True" type="Date" size="10" />
+            <SelectField field="Total_Cards" selected="True" type="Int16" size="2" />
+            <SelectField field="*Unknown" selected="True" />
+          </SelectFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+    </Node>
+    <Node ToolID="3">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="318" y="198" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="ToNumber(Left([Season], 4))" field="Season_Num" size="2" type="Int16" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText><![CDATA[Season_Num = ToNumber(Left([Season], 4))
+]]></DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="4">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="450" y="150" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="[HomeTeam]" field="Team" size="50" type="V_String" enabled="true" />
+            <FormulaField expression="1" field="Is_Home" size="2" type="Int16" enabled="true" />
+            <FormulaField expression="[HY] + [HR]" field="Cards_Committed" size="2" type="Int16" enabled="true" />
+            <FormulaField expression="[AY] + [AR]" field="Cards_Conceded" size="2" type="Int16" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Home view</AnnotationText>
+          <DefaultAnnotationText>Team = [HomeTeam]
+Is_Home = 1
+Cards_Committed = [HY] + [HR]
+Cards_Conceded = [AY...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="5">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="450" y="270" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="[AwayTeam]" field="Team" size="50" type="V_String" enabled="true" />
+            <FormulaField expression="0" field="Is_Home" size="2" type="Int16" enabled="true" />
+            <FormulaField expression="[AY] + [AR]" field="Cards_Committed" size="2" type="Int16" enabled="true" />
+            <FormulaField expression="[HY] + [HR]" field="Cards_Conceded" size="2" type="Int16" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Away view</AnnotationText>
+          <DefaultAnnotationText>Team = [AwayTeam]
+Is_Home = 0
+Cards_Committed = [AY] + [AR]
+Cards_Conceded = [HY...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="6">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Union.Union">
+        <Position x="582" y="222" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <ByName_ErrorMode>Warning</ByName_ErrorMode>
+          <ByName_OutputMode>All</ByName_OutputMode>
+          <Mode>ByName</Mode>
+          <SetOutputOrder value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxUnion" />
+    </Node>
+    <Node ToolID="7">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Sort.Sort">
+        <Position x="714" y="222" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <SortInfo locale="1033">
+            <Field field="Team" order="Ascending" />
+            <Field field="MatchDate" order="Ascending" />
+            <Field field="Match_ID" order="Ascending" />
+          </SortInfo>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Team - Ascending
+MatchDate - Ascending
+Match_ID - Ascending</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSort" />
+    </Node>
+    <Node ToolID="8">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.MultiRowFormula.MultiRowFormula">
+        <Position x="834" y="222" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <UpdateField value="False" />
+          <UpdateField_Name>Div</UpdateField_Name>
+          <CreateField_Name>Spell_Match_No</CreateField_Name>
+          <CreateField_Type>Int16</CreateField_Type>
+          <CreateField_Size>2</CreateField_Size>
+          <OtherRows>NULL</OtherRows>
+          <NumRows value="1" />
+          <Expression>IF IsNull([Row-1:Season_Num])
+   OR [Season_Num] - [Row-1:Season_Num] &gt; 1
+THEN 1
+ELSE [Row-1:Spell_Match_No] + 1
+ENDIF</Expression>
+          <GroupByFields>
+            <Field field="Team" />
+          </GroupByFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>IF IsNull([Row-1:Season_Num])
+   OR [Season_Num] - [Row-1:Sea...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxMultiRowFormula" />
+    </Node>
+    <Node ToolID="9">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.MultiRowFormula.MultiRowFormula">
+        <Position x="966" y="222" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <UpdateField value="False" />
+          <UpdateField_Name>Div</UpdateField_Name>
+          <CreateField_Name>Prior_Sum_Committed</CreateField_Name>
+          <CreateField_Type>Double</CreateField_Type>
+          <CreateField_Size>8</CreateField_Size>
+          <OtherRows>NULL</OtherRows>
+          <NumRows value="21" />
+          <Expression>IF [Spell_Match_No] = 1 THEN 0
+ELSEIF [Spell_Match_No] &lt;= 21
+  THEN [Row-1:Prior_Sum_Committed] + [Row-1:Cards_Committed]
+ELSE [Row-1:Prior_Sum_Committed] + [Row-1:Cards_Committed]
+     - [Row-21:Cards_Committed]
+ENDIF</Expression>
+          <GroupByFields>
+            <Field field="Team" />
+          </GroupByFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>IF [Spell_Match_No] = 1 THEN 0
+ELSEIF [Spell_Match_No] &lt;= 21
+...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxMultiRowFormula" />
+    </Node>
+    <Node ToolID="11">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="1218" y="222" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="Min([Spell_Match_No] - 1, 20)" field="Prior_n" size="2" type="Int16" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText><![CDATA[Prior_n = Min([Spell_Match_No] - 1, 20)
+]]></DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="12">
+      <GuiSettings Plugin="AlteryxSpatialPluginsGui.Summarize.Summarize">
+        <Position x="450" y="486" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <SummarizeFields>
+            <SummarizeField field="Season_Num" action="GroupBy" rename="Season_Num" />
+            <SummarizeField field="Total_Cards" action="Sum" rename="Sum_Total_Cards" />
+            <SummarizeField field="Match_ID" action="Count" rename="Count" />
+          </SummarizeFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxSpatialPluginsEngine.dll" EngineDllEntryPoint="AlteryxSummarize" />
+    </Node>
+    <Node ToolID="13">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="582" y="486" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="[Sum_Total_Cards] / (2 * [Count])" field="League_Rate" size="8" type="Double" enabled="true" />
+            <FormulaField expression="[Season_Num] + 1" field="Next_Season_Num" size="2" type="Int16" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>League_Rate = [Sum_Total_Cards] / (2 * [Count])
+Next_Season_Num = [Season_Num] +...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="14">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Join.Join">
+        <Position x="1350" y="390" />
+      </GuiSettings>
+      <Properties>
+        <Configuration joinByRecordPos="False">
+          <JoinInfo connection="Left">
+            <Field field="Season_Num" />
+          </JoinInfo>
+          <JoinInfo connection="Right">
+            <Field field="Next_Season_Num" />
+          </JoinInfo>
+          <SelectConfiguration>
+            <Configuration outputConnection="Join">
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="Right_Season_Num" selected="False" rename="Right_Season_Num" input="Right_" />
+                <SelectField field="Right_Sum_Total_Cards" selected="False" input="Right_" />
+                <SelectField field="Right_Count" selected="False" input="Right_" />
+                <SelectField field="Right_Next_Season_Num" selected="False" input="Right_" />
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+          </SelectConfiguration>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxJoin" />
+    </Node>
+    <Node ToolID="15">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Union.Union">
+        <Position x="1482" y="390" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <ByName_ErrorMode>Warning</ByName_ErrorMode>
+          <ByName_OutputMode>All</ByName_OutputMode>
+          <Mode>ByName</Mode>
+          <SetOutputOrder value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxUnion" />
+    </Node>
+    <Node ToolID="16">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="1578" y="390" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="([Prior_Sum_Committed] + 10 * [League_Rate]) / ([Prior_n] + 10)" field="Rate_Committed" size="8" type="Double" enabled="true" />
+            <FormulaField expression="([Prior_Sum_Conceded] + 10 * [League_Rate]) / ([Prior_n] + 10)" field="Rate_Conceded" size="8" type="Double" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Rate_Committed = ([Prior_Sum_Committed] + 10 * [League_Rate]) / ([Prior_n] + 10)...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="17">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Filter.Filter">
+        <Position x="1710" y="390" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <Mode>Simple</Mode>
+          <Simple>
+            <Operator>=</Operator>
+            <Field>Is_Home</Field>
+            <Operands>
+              <IgnoreTimeInDateTime>True</IgnoreTimeInDateTime>
+              <DateType>fixed</DateType>
+              <PeriodDate>2026-12-16 17:37:58</PeriodDate>
+              <PeriodType>
+              </PeriodType>
+              <PeriodCount>0</PeriodCount>
+              <Operand>1</Operand>
+              <StartDate>2026-12-16 17:37:58</StartDate>
+              <EndDate>2026-12-16 17:37:58</EndDate>
+            </Operands>
+          </Simple>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>[Is_Home] = 1</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFilter" />
+    </Node>
+    <Node ToolID="18">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+        <Position x="1866" y="366" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <OrderChanged value="False" />
+          <CommaDecimal value="False" />
+          <SelectFields>
+            <SelectField field="Match_ID" selected="True" />
+            <SelectField field="Prior_n" selected="True" rename="Home_Prior_n" />
+            <SelectField field="League_Rate" selected="True" />
+            <SelectField field="Rate_Committed" selected="True" rename="Home_Rate_Committed" />
+            <SelectField field="Rate_Conceded" selected="True" rename="Home_Rate_Conceded" />
+            <SelectField field="*Unknown" selected="False" />
+          </SelectFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Home rates</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+    </Node>
+    <Node ToolID="20">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.JoinMultiple.JoinMultiple">
+        <Position x="2082" y="414" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <JoinByRecPos value="False" />
+          <JoinFields>
+            <JoinInfo connection="#1">
+              <Field field="Match_ID" />
+            </JoinInfo>
+            <JoinInfo connection="#2">
+              <Field field="Match_ID" />
+            </JoinInfo>
+            <JoinInfo connection="#3">
+              <Field field="Match_ID" />
+            </JoinInfo>
+          </JoinFields>
+          <CartesianMode>Error</CartesianMode>
+          <OutputJoinOnly value="False" />
+          <SelectConfiguration>
+            <Configuration outputConnection="Output">
+              <OrderChanged value="False" />
+              <CommaDecimal value="False" />
+              <SelectFields>
+                <SelectField field="Input_#2_Match_ID" selected="False" rename="Input_#2_Match_ID" />
+                <SelectField field="Input_#3_Match_ID" selected="False" rename="Input_#3_Match_ID" />
+                <SelectField field="*Unknown" selected="True" />
+              </SelectFields>
+            </Configuration>
+          </SelectConfiguration>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxJoinMultiple" />
+    </Node>
+    <Node ToolID="21">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.Formula.Formula">
+        <Position x="2214" y="414" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <FormulaFields>
+            <FormulaField expression="IIF([Season_Num] = 2014, 1, 0)" field="Is_Burn_In" size="2" type="Int16" enabled="true" />
+            <FormulaField expression="([Home_Rate_Committed] + [Away_Rate_Conceded]) / 2" field="xCards_Home" size="8" type="Double" enabled="true" />
+            <FormulaField expression="([Away_Rate_Committed] + [Home_Rate_Conceded]) / 2" field="xCards_Away" size="8" type="Double" enabled="true" />
+            <FormulaField expression="[xCards_Home] + [xCards_Away]" field="xCards" size="8" type="Double" enabled="true" />
+            <FormulaField expression="([HY] + [HR]) - [xCards_Home]" field="Delta_Home" size="8" type="Double" enabled="true" />
+            <FormulaField expression="([AY] + [AR]) - [xCards_Away]" field="Delta_Away" size="8" type="Double" enabled="true" />
+            <FormulaField expression="[Total_Cards] - [xCards]" field="Delta_Discipline" size="8" type="Double" enabled="true" />
+          </FormulaFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>Is_Burn_In = IIF([Season_Num] = 2014, 1, 0)
+xCards_Home = ([Home_Rate_Committed]...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxFormula" />
+    </Node>
+    <Node ToolID="22">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.DbFileOutput.DbFileOutput">
+        <Position x="2346" y="414" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <File MaxRecords="" FileFormat="0">..\..\data\processed\matches_xcards.csv</File>
+          <Passwords />
+          <Disable>False</Disable>
+          <FormatSpecificOptions>
+            <LineEndStyle>CRLF</LineEndStyle>
+            <Delimeter>,</Delimeter>
+            <ForceQuotes>False</ForceQuotes>
+            <HeaderRow>True</HeaderRow>
+            <CodePage>28591</CodePage>
+            <WriteBOM>True</WriteBOM>
+            <SuppressBlankFile>False</SuppressBlankFile>
+          </FormatSpecificOptions>
+          <MultiFile value="False" />
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>matches_xcards.csv</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+        <Dependencies>
+          <Implicit />
+        </Dependencies>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxDbFileOutput" />
+    </Node>
+    <Node ToolID="10">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.MultiRowFormula.MultiRowFormula">
+        <Position x="1086" y="222" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <UpdateField value="False" />
+          <UpdateField_Name>Div</UpdateField_Name>
+          <CreateField_Name>Prior_Sum_Conceded</CreateField_Name>
+          <CreateField_Type>Double</CreateField_Type>
+          <CreateField_Size>8</CreateField_Size>
+          <OtherRows>NULL</OtherRows>
+          <NumRows value="21" />
+          <Expression>IF [Spell_Match_No] = 1 THEN 0
+ELSEIF [Spell_Match_No] &lt;= 21
+  THEN [Row-1:Prior_Sum_Conceded] + [Row-1:Cards_Conceded]
+ELSE [Row-1:Prior_Sum_Conceded] + [Row-1:Cards_Conceded]
+     - [Row-21:Cards_Conceded]
+ENDIF</Expression>
+          <GroupByFields>
+            <Field field="Team" />
+          </GroupByFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <DefaultAnnotationText>IF [Spell_Match_No] = 1 THEN 0
+ELSEIF [Spell_Match_No] &lt;= 21
+...</DefaultAnnotationText>
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxMultiRowFormula" />
+    </Node>
+    <Node ToolID="19">
+      <GuiSettings Plugin="AlteryxBasePluginsGui.AlteryxSelect.AlteryxSelect">
+        <Position x="1866" y="474" />
+      </GuiSettings>
+      <Properties>
+        <Configuration>
+          <OrderChanged value="False" />
+          <CommaDecimal value="False" />
+          <SelectFields>
+            <SelectField field="Match_ID" selected="True" />
+            <SelectField field="Prior_n" selected="True" rename="Away_Prior_n" />
+            <SelectField field="Rate_Committed" selected="True" rename="Away_Rate_Committed" />
+            <SelectField field="Rate_Conceded" selected="True" rename="Away_Rate_Conceded" />
+            <SelectField field="*Unknown" selected="False" />
+          </SelectFields>
+        </Configuration>
+        <Annotation DisplayMode="0">
+          <Name />
+          <AnnotationText>Away rates</AnnotationText>
+          <DefaultAnnotationText />
+          <Left value="False" />
+        </Annotation>
+      </Properties>
+      <EngineSettings EngineDll="AlteryxBasePluginsEngine.dll" EngineDllEntryPoint="AlteryxSelect" />
+    </Node>
+  </Nodes>
+  <Connections>
+    <Connection>
+      <Origin ToolID="1" Connection="Output" />
+      <Destination ToolID="2" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="2" Connection="Output" />
+      <Destination ToolID="3" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="3" Connection="Output" />
+      <Destination ToolID="4" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="3" Connection="Output" />
+      <Destination ToolID="5" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="3" Connection="Output" />
+      <Destination ToolID="12" Connection="Input" />
+    </Connection>
+    <Connection name="#1">
+      <Origin ToolID="3" Connection="Output" />
+      <Destination ToolID="20" Connection="Input" />
+    </Connection>
+    <Connection name="#2">
+      <Origin ToolID="18" Connection="Output" />
+      <Destination ToolID="20" Connection="Input" />
+    </Connection>
+    <Connection name="#3">
+      <Origin ToolID="19" Connection="Output" />
+      <Destination ToolID="20" Connection="Input" />
+    </Connection>
+    <Connection name="#1">
+      <Origin ToolID="4" Connection="Output" />
+      <Destination ToolID="6" Connection="Input" />
+    </Connection>
+    <Connection name="#2">
+      <Origin ToolID="5" Connection="Output" />
+      <Destination ToolID="6" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="6" Connection="Output" />
+      <Destination ToolID="7" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="7" Connection="Output" />
+      <Destination ToolID="8" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="8" Connection="Output" />
+      <Destination ToolID="9" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="9" Connection="Output" />
+      <Destination ToolID="10" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="11" Connection="Output" />
+      <Destination ToolID="14" Connection="Left" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="13" Connection="Output" />
+      <Destination ToolID="14" Connection="Right" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="12" Connection="Output" />
+      <Destination ToolID="13" Connection="Input" />
+    </Connection>
+    <Connection name="#1">
+      <Origin ToolID="14" Connection="Join" />
+      <Destination ToolID="15" Connection="Input" />
+    </Connection>
+    <Connection name="#2">
+      <Origin ToolID="14" Connection="Left" />
+      <Destination ToolID="15" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="15" Connection="Output" />
+      <Destination ToolID="16" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="16" Connection="Output" />
+      <Destination ToolID="17" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="17" Connection="True" />
+      <Destination ToolID="18" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="17" Connection="False" />
+      <Destination ToolID="19" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="20" Connection="Output" />
+      <Destination ToolID="21" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="21" Connection="Output" />
+      <Destination ToolID="22" Connection="Input" />
+    </Connection>
+    <Connection>
+      <Origin ToolID="10" Connection="Output" />
+      <Destination ToolID="11" Connection="Input" />
+    </Connection>
+  </Connections>
+  <Properties>
+    <Memory default="True" />
+    <GlobalRecordLimit value="0" />
+    <TempFiles default="True" />
+    <Annotation on="True" includeToolName="False" />
+    <ConvErrorLimit value="10" />
+    <ConvErrorLimit_Stop value="False" />
+    <CancelOnError value="False" />
+    <DisableBrowse value="False" />
+    <EnablePerformanceProfiling value="False" />
+    <RunWithE2 value="True" />
+    <DefaultTZ value="Local" />
+    <PredictiveToolsCodePage value="1252" />
+    <DisableAllOutput value="False" />
+    <ShowAllMacroMessages value="False" />
+    <ShowConnectionStatusIsOn value="True" />
+    <ShowConnectionStatusOnlyWhenRunning value="True" />
+    <ZoomLevel value="0" />
+    <LayoutType>Horizontal</LayoutType>
+    <IsTemplate value="False" />
+    <MetaInfo>
+      <NameIsFileName value="True" />
+      <Name>02_xcards</Name>
+      <Description />
+      <RootToolName />
+      <ToolVersion />
+      <ToolInDb value="False" />
+      <CategoryName />
+      <SearchTags />
+      <Author />
+      <Company />
+      <Copyright />
+      <DescriptionLink actual="" displayed="" />
+      <Example>
+        <Description />
+        <File />
+      </Example>
+      <WorkflowId value="cf3ab3cd-61ae-4621-bca4-814616c7ac55" />
+      <Telemetry>
+        <PreviousWorkflowId value="71f00c7f-daae-41d3-bdc0-02033dfe8aee" />
+        <OriginWorkflowId value="71f00c7f-daae-41d3-bdc0-02033dfe8aee" />
+      </Telemetry>
+      <PlatformWorkflowId value="" />
+    </MetaInfo>
+    <Events>
+      <Enabled value="True" />
+    </Events>
+  </Properties>
+</AlteryxDocument>

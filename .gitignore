@@ -16,6 +16,7 @@ data/processed/*.parquet
 data/processed/tmp/
 # Full match feature tables contain Football-Data's data: not redistributed (see data/raw/README.md)
 data/processed/matches_features*.csv
+data/processed/matches_xcards*.csv
 
 # ---------------------------------------------------------------
 # Alteryx

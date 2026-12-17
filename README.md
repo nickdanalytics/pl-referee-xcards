@@ -18,6 +18,7 @@ Raw card counts are a symptom, not proof of bias: a referee who takes charge of 
 - [Build order](#build-order)
 - [What's already known](#whats-already-known)
 - [What I expected (written before results)](#what-i-expected-written-before-results)
+- [First results (Stage 1 bias analysis)](#first-results-stage-1-bias-analysis)
 - [Author's perspective](#authors-perspective)
 - [Repository layout](#repository-layout)
 - [Getting started](#getting-started)
@@ -83,6 +84,15 @@ Jotted down on 16 December 2026, once the xCards baseline was built but before I
 - **Certain clubs.** Some clubs seem to be disliked more than others by fans of other teams: Man United, Spurs, and Arsenal (especially since the fan cams started), to name a few. I expect certain referees to treat certain clubs more harshly.
 - **Referees.** I expect a handful of referees to stand out, either reaching for their pocket far more readily than their colleagues or noticeably less.
 - **VAR.** I expect more red cards and more penalties since VAR arrived in 2019/20. I would also bet on longer stoppages, though Football-Data does not record stoppage time, so that one will have to wait for the time being.
+
+## First results (Stage 1 bias analysis)
+
+Full write-up: [`docs/bias_findings.md`](docs/bias_findings.md). All figures are relative to the xCards baseline, 2015/16 to 2025/26.
+
+- **Away teams get about 7 % more cards than expected**, and the gap disappeared entirely in the season played without crowds.
+- **Fixture matters:** core derbies +15 %, Big Six meetings +14 %, lopsided games and blowouts noticeably fewer cards (referees appear to ease off).
+- **Referees genuinely differ** by about 6 %, far more than random shuffling produces. Three stand out after correction for multiple testing: M Dean (strictest, about +0.4 cards a game), G Scott and L Probert (more lenient).
+- **No evidence that any referee targets a particular club**: none of 415 referee-club pairings survives correction, and the near-misses are as many as chance alone produces.
 
 ## Author's perspective
 

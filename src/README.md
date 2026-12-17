@@ -9,4 +9,6 @@ Runs in GitHub Codespaces (see `.devcontainer/`).
 - `build_xcards.py`: Python twin of `02_xcards.yxmd` (leakage-safe xCards); `--compare` checks both agree, and it prints mean cards, xCards and Delta per season as a sanity read-out.
 - `qa/qa_agent.py`: the post-ETL QA agent. 13 checks (columns, row counts, duplicates, teams, blanks, dates, ranges, derived columns, flags, burn-in, season drift, xCards calibration, referee sample size) on `data/processed/matches_xcards.csv`. Exits with code 1 on any FAIL, so nothing goes to Tableau until it passes. Run: `python src/qa/qa_agent.py`.
 
+- `analysis/bias_analysis.py`: Stage 1 bias analysis. Count models against xCards (home/away, derbies, Big Six, blowouts), referee effects with shrinkage, referee-vs-club pairs, Benjamini-Hochberg correction and a referee-shuffle placebo. Run: `python src/analysis/bias_analysis.py --save` (tables to `results/bias/`, report to `docs/bias_report.txt`).
+
 Tests for this code live in `tests/` and run with `pytest`.

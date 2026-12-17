@@ -100,6 +100,7 @@ alteryx/
   macros/       reusable macros (.yxmc)
 src/            Python: schema check, QA agent, analysis code
   qa/
+results/        aggregated analysis tables (e.g. results/bias/)
 tests/          pytest tests for the Python code
 notebooks/      exploration and analysis notebooks
 tableau/        notes and links for Tableau Public dashboards

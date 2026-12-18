@@ -6,7 +6,9 @@ This stage uses **raw card counts, not xCards**. The xCards baseline follows eac
 
 ## The short version
 
-**VAR barely changed refereeing. Empty stadiums did.** The summer VAR arrived (2019) looks like an ordinary summer on every measure. The summer the fans left (2020) brought the biggest change of any summer in twelve seasons to both the home/away card gap and home teams' goal advantage.
+**VAR barely changed how many cards referees give, or how big the home edge is. Empty stadiums did.** The summer VAR arrived (2019) looks like an ordinary summer on every one of those measures. The summer the fans left (2020) brought the biggest change of any summer in twelve seasons to both the home/away card gap and home teams' goal advantage.
+
+That is a narrow claim. VAR plainly changes matches in other ways: stoppages for checks, penalties awarded on review, and goals ruled out. Football-Data does not record any of those, so this stage cannot measure them (see the end of this page).
 
 ## 1. Empty stadiums: the home edge disappeared
 
@@ -65,4 +67,4 @@ The pre-registered results are still reported unchanged in `var_report.txt`.
 - **"VAR" here means the VAR era.** The 2019/20 manager-card rule and the 2019 handball law started on the same day, so they cannot be separated from VAR.
 - **Penalties are not tested yet.** They are the place VAR is most likely to show up, but Football-Data does not record them. They wait for FBref in Stage 4.
 - **Second yellows and straight reds are combined** in Football-Data, which limits what section 3 can say.
-- **Stoppage time is not available**, so the "longer games" part of my expectation cannot be tested with this data.
+- **Stoppages, VAR checks and goals ruled out are not available** in Football-Data, so the "longer games" part of my expectation cannot be tested here. These are where VAR is most visible to fans, and they are candidates for Stage 4 if a reliable source exists.

@@ -14,7 +14,7 @@ Are Premier League referees biased? Rather than counting cards, this project com
 - **Referees really do differ, but only one stands out as strict.** Of 32 referees, Mike Dean was the only one clearly stricter than expected (+11 %). G Scott and L Probert were more lenient (Probert on just 36 matches, so treat that one as tentative).
 - **Your club's "bogey ref" is probably bad luck.** None of 415 referee-club pairings stands out once chance is accounted for.
 - **The fixture matters more than the referee:** core derbies +15 %, Big Six meetings +14 %, while referees ease off once a team is 3+ goals ahead at half time and a comeback looks unlikely (−18 %).
-- **VAR barely changed refereeing; empty stadiums did.** The summer VAR arrived looks like any other summer for cards, fouls and home advantage. The summer fans left brought the biggest drop of the twelve seasons in home teams' card and goal advantage. Red cards did jump, but in 2023/24 (the dissent crackdown), not in 2019.
+- **VAR barely changed how many cards referees give; empty stadiums changed refereeing far more.** The summer VAR arrived looks like any other summer for cards, fouls and home advantage (stoppages and penalties are not in this data). The summer fans left brought the biggest drop of the twelve seasons in home teams' card and goal advantage. Red cards did jump, but in 2023/24 (the dissent crackdown), not in 2019.
 
 **Tools:** Alteryx Designer (ETL) · Python (pandas, statsmodels, SciPy, pytest) · Tableau Public · GitHub Codespaces
 

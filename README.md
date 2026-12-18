@@ -1,6 +1,6 @@
 # Premier League Referee Discipline: xCards, Club Bias and VAR
 
-> **Status: Stage 1 (core analysis and dashboard) complete.** Stages 2 to 4 are listed under [Future work](#future-work).
+> **Status: Stage 1 (core analysis and dashboard) complete. Stage 2 (VAR) results are in; its Alteryx step is in progress.** Stages 3 and 4 are listed under [Future work](#future-work).
 
 Are Premier League referees biased? Rather than counting cards, this project compares every match from **2015/16 to 2025/26** with the cards those two teams would normally pick up, then asks who and what pushes a game above or below that.
 
@@ -14,6 +14,7 @@ Are Premier League referees biased? Rather than counting cards, this project com
 - **Referees really do differ, but only one stands out as strict.** Of 32 referees, Mike Dean was the only one clearly stricter than expected (+11 %). G Scott and L Probert were more lenient (Probert on just 36 matches, so treat that one as tentative).
 - **Your club's "bogey ref" is probably bad luck.** None of 415 referee-club pairings stands out once chance is accounted for.
 - **The fixture matters more than the referee:** core derbies +15 %, Big Six meetings +14 %, while referees ease off once a team is 3+ goals ahead at half time and a comeback looks unlikely (−18 %).
+- **VAR barely changed refereeing; empty stadiums did.** The summer VAR arrived looks like any other summer for cards, fouls and home advantage. The summer fans left brought the biggest drop of the twelve seasons in home teams' card and goal advantage. Red cards did jump, but in 2023/24 (the dissent crackdown), not in 2019.
 
 **Tools:** Alteryx Designer (ETL) · Python (pandas, statsmodels, SciPy, pytest) · Tableau Public · GitHub Codespaces
 
@@ -27,6 +28,7 @@ Are Premier League referees biased? Rather than counting cards, this project com
 - [What's already known](#whats-already-known)
 - [What I expected (written before results)](#what-i-expected-written-before-results)
 - [First results (Stage 1 bias analysis)](#first-results-stage-1-bias-analysis)
+- [VAR results (Stage 2)](#var-results-stage-2)
 - [Author's perspective](#authors-perspective)
 - [Repository layout](#repository-layout)
 - [Getting started](#getting-started)
@@ -76,7 +78,7 @@ Each stage is finished completely, then reviewed, before the next begins.
 | Stage | Scope | Status |
 |---|---|---|
 | **1. Core** | All 20 clubs; Football-Data CSVs incl. odds; Alteryx ETL; Python schema check and QA script; xCards; bias analysis (count models, mixed effects, Benjamini-Hochberg); one Tableau dashboard | **Complete** ([dashboard](https://public.tableau.com/app/profile/nicholas.dartford/viz/PremierLeagueRefereeBias/RefereeBiasDashboard)) |
-| 2. VAR | Interrupted time series on reds, yellows and home advantage across the three periods | Planned |
+| 2. VAR | Interrupted time series on reds, yellows and home advantage across the three periods | Results in ([findings](docs/var_findings.md)); Alteryx step in progress |
 | 3. Machine learning | Small Random Forest compared with the count model | Planned |
 | 4. Extensions | FBref penalties, full Linear Regression vs Random Forest, recent-form xCards, second dashboard, PGMOL Key Match Incidents validation | Planned |
 
@@ -107,6 +109,15 @@ Full write-up: [`docs/bias_findings.md`](docs/bias_findings.md). All figures are
 - **Fixture matters:** core derbies +15 %, Big Six meetings +14 %, noticeably fewer cards once a team is 3+ goals ahead and a comeback looks unlikely (referees appear to ease off once the result is settled).
 - **Referees genuinely differ** by about 6 %, far more than random shuffling produces. Three stand out after correction for multiple testing: M Dean (strictest, about +0.4 cards a game), G Scott and L Probert (more lenient).
 - **No evidence that any referee targets a particular club**: none of 415 referee-club pairings survives correction, and the near-misses are as many as chance alone produces.
+
+## VAR results (Stage 2)
+
+Full write-up: [`docs/var_findings.md`](docs/var_findings.md). This is an interrupted time series on all 4,560 matches from 2014/15 to 2025/26, using raw counts (not xCards, which would adapt to the change being measured). It has separate steps for VAR (August 2019), empty stadiums (June 2020 to May 2021) and the 2023/24 dissent crackdown.
+
+- **Empty stadiums:** the away side's extra cards almost vanished, and home teams' goal advantage fell from about 0.3 goals a match to zero. On both measures this was the biggest change of any summer in the data.
+- **VAR:** no clear change in yellows, reds, fouls or home advantage. A first model said yellows rose 15 %, but the placebo check put the same-sized "jumps" at fake dates in 2016 and 2017. Yellow rates swing that much between ordinary seasons.
+- **Red cards** doubled from 2022/23 to 2023/24, the summer of the dissent crackdown. 2022/23 was a record low, though, and by 2025/26 the rate was back to 0.10 a match. Over the long run, reds are becoming rarer.
+- **My expectation of more reds since VAR does not hold up.** Penalties, where VAR should matter most, wait for FBref data in Stage 4.
 
 ## Author's perspective
 
@@ -144,7 +155,7 @@ docs/           decision log and write-ups
 
 ## Future work
 
-See Stages 2 to 4 in the [build order](#build-order). This section will be updated as each stage is completed.
+Stage 2's Alteryx step, then Stages 3 and 4 in the [build order](#build-order). This section will be updated as each stage is completed.
 
 ## Licensing and credits
 

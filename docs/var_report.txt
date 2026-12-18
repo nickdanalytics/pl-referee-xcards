@@ -1,0 +1,110 @@
+STAGE 2: HOW VAR CHANGED REFEREEING (interrupted time series)
+==================================================================
+Matches analysed: 4560 of 4560 (pre-VAR 1900, VAR with crowds 2188, VAR without crowds 472)
+Count models: % change in the rate. Home goal margin: goals per match.
+q = Benjamini-Hochberg adjusted p across the headline VAR and crowd terms.
+
+Yellows:
+   Long-run trend, per season                              -1.8% (95% CI -3.3 to -0.3; p = 0.019)
+   Jump when VAR arrived (Aug 2019)                        +14.8% (95% CI 5.8 to 24.6; p = 0.001, q = 0.005)
+   Empty stadiums (Jun 2020 - May 2021)                    -18.1% (95% CI -22.2 to -13.7; p = 0.000, q = 0.000)
+   2023/24 dissent crackdown                               +20.9% (95% CI 12.4 to 29.9; p = 0.000)
+
+Reds:
+   Long-run trend, per season                              -12.5% (95% CI -18.2 to -6.4; p = 0.000)
+   Jump when VAR arrived (Aug 2019)                        +39.6% (95% CI -7.7 to 111.1; p = 0.114, q = 0.162)
+   Empty stadiums (Jun 2020 - May 2021)                    +8.4% (95% CI -20.8 to 48.3; p = 0.614, q = 0.678)
+   2023/24 dissent crackdown                               +98.6% (95% CI 46.1 to 170.1; p = 0.000)
+
+Fouls:
+   Long-run trend, per season                              -1.5% (95% CI -2.1 to -0.8; p = 0.000)
+   Jump when VAR arrived (Aug 2019)                        +3.9% (95% CI 0.1 to 7.9; p = 0.047, q = 0.078)
+   Empty stadiums (Jun 2020 - May 2021)                    +3.5% (95% CI 0.7 to 6.4; p = 0.013, q = 0.032)
+   2023/24 dissent crackdown                               +9.6% (95% CI 5.8 to 13.6; p = 0.000)
+
+Home/away cards:
+   Home side vs away side (Aug 2014, before VAR)           -14.2% (95% CI -19.4 to -8.7; p = 0.000)
+   Home/away gap: long-run trend                           +1.4% (95% CI -0.7 to 3.5; p = 0.196)
+   Home/away gap: jump when VAR arrived                    -4.9% (95% CI -15.5 to 7.1; p = 0.410, q = 0.513)
+   Home/away gap: empty stadiums                           +10.0% (95% CI 1.8 to 19.0; p = 0.016, q = 0.033)
+   Home/away gap: dissent crackdown                        -10.1% (95% CI -18.8 to -0.3; p = 0.043)
+
+Home goal margin:
+   Long-run trend, per season                              +0.001 goals (95% CI -0.039 to 0.040; p = 0.974)
+   Jump when VAR arrived (Aug 2019)                        -0.047 goals (95% CI -0.270 to 0.176; p = 0.678, q = 0.678)
+   Empty stadiums (Jun 2020 - May 2021)                    -0.272 goals (95% CI -0.452 to -0.093; p = 0.003, q = 0.010)
+   2023/24 dissent crackdown                               -0.076 goals (95% CI -0.294 to 0.141; p = 0.491)
+
+CHECK 1: trend allowed to bend after VAR (slope-change model)
+  Yellows          Jump when VAR arrived (Aug 2019)                        +14.6% (95% CI 5.5 to 24.5; p = 0.001)
+  Yellows          Change in trend after VAR, per season                   +0.8% (95% CI -2.2 to 3.9; p = 0.615)
+  Yellows          VAR-with-crowds matches vs the extended pre-VAR trend   +18.2% (95% CI 3.3 to 34.4; p = 0.017)
+  Reds             Jump when VAR arrived (Aug 2019)                        +40.6% (95% CI -6.3 to 111.1; p = 0.100)
+  Reds             Change in trend after VAR, per season                   -2.9% (95% CI -14.7 to 10.7; p = 0.661)
+  Reds             VAR-with-crowds matches vs the extended pre-VAR trend   +25.3% (95% CI -39.4 to 144.3; p = 0.535)
+  Fouls            Jump when VAR arrived (Aug 2019)                        +3.2% (95% CI -0.3 to 6.9; p = 0.077)
+  Fouls            Change in trend after VAR, per season                   +1.8% (95% CI 0.5 to 3.2; p = 0.007)
+  Fouls            VAR-with-crowds matches vs the extended pre-VAR trend   +10.8% (95% CI 4.3 to 17.2; p = 0.001)
+  Home/away cards  Home/away gap: jump when VAR arrived                    -4.4% (95% CI -15.2 to 7.9; p = 0.469)
+  Home/away cards  Home/away gap: trend change after VAR                   -3.5% (95% CI -7.5 to 0.6; p = 0.092)
+  Home goal margin Jump when VAR arrived (Aug 2019)                        -0.044 goals (95% CI -0.278 to 0.189; p = 0.710)
+  Home goal margin Change in trend after VAR, per season                   -0.007 goals (95% CI -0.092 to 0.078; p = 0.869)
+  Home goal margin VAR-with-crowds matches vs the extended pre-VAR trend   -0.072 goals (95% CI -0.400 to 0.254; p = 0.643)
+
+CHECK 2: placebo VAR dates inside the pre-VAR seasons (should be nothing)
+  2016-08-01 Yellows          Fake jump (placebo)                                     +23.5% (95% CI 12.4 to 35.7; p = 0.000)
+  2016-08-01 Reds             Fake jump (placebo)                                     -29.8% (95% CI -53.8 to 6.8; p = 0.099)
+  2016-08-01 Fouls            Fake jump (placebo)                                     +12.0% (95% CI 7.2 to 17.0; p = 0.000)
+  2016-08-01 Home/away cards  Home/away gap: fake jump (placebo)                      +7.4% (95% CI -6.5 to 23.4; p = 0.312)
+  2016-08-01 Home goal margin Fake jump (placebo)                                     +0.148 goals (95% CI -0.070 to 0.365; p = 0.184)
+  2017-08-01 Yellows          Fake jump (placebo)                                     -12.5% (95% CI -19.8 to -4.4; p = 0.003)
+  2017-08-01 Reds             Fake jump (placebo)                                     +25.1% (95% CI -17.4 to 89.3; p = 0.290)
+  2017-08-01 Fouls            Fake jump (placebo)                                     -7.5% (95% CI -11.5 to -3.2; p = 0.001)
+  2017-08-01 Home/away cards  Home/away gap: fake jump (placebo)                      -7.2% (95% CI -21.4 to 9.5; p = 0.374)
+  2017-08-01 Home goal margin Fake jump (placebo)                                     +0.013 goals (95% CI -0.213 to 0.238; p = 0.911)
+  Placebo terms with p < 0.05: 4 of 10 (about 0.5 expected by chance)
+
+CHECK 3 (added after the first real-data run): how does each known change
+rank against the jumps across the normal summers (no known rule change)?
+rank 1 = bigger than every normal summer; p = (rank) / (normal summers + 1)
+  Yellows: normal summers range -16.51% to +19.62%
+     VAR arrives        +6.58%  rank 5 of 8, p = 0.625
+     Crowds leave       -16.28%  rank 3 of 8, p = 0.375
+     Crowds return      +18.27%  rank 2 of 8, p = 0.250
+     Dissent crackdown  +15.89%  rank 3 of 8, p = 0.375
+  Reds: normal summers range -36.77% to +20.05%
+     VAR arrives        -6.03%  rank 7 of 8, p = 0.875
+     Crowds leave       +4.11%  rank 8 of 8, p = 1.000
+     Crowds return      -8.73%  rank 7 of 8, p = 0.875
+     Dissent crackdown  +109.03%  rank 1 of 8, p = 0.125
+  Fouls: normal summers range -8.90% to +7.28%
+     VAR arrives        +2.60%  rank 5 of 8, p = 0.625
+     Crowds leave       +3.25%  rank 5 of 8, p = 0.625
+     Crowds return      -7.12%  rank 3 of 8, p = 0.375
+     Dissent crackdown  +2.94%  rank 5 of 8, p = 0.625
+  Home/away cards: normal summers range -9.88% to +7.03%
+     VAR arrives        -2.55%  rank 7 of 8, p = 0.875
+     Crowds leave       +11.46%  rank 1 of 8, p = 0.125
+     Crowds return      -2.99%  rank 7 of 8, p = 0.875
+     Dissent crackdown  -4.66%  rank 7 of 8, p = 0.875
+  Home goal margin: normal summers range -0.23 to +0.21
+     VAR arrives        -0.01  rank 8 of 8, p = 1.000
+     Crowds leave       -0.32  rank 1 of 8, p = 0.125
+     Crowds return      +0.21  rank 4 of 8, p = 0.500
+     Dissent crackdown  -0.10  rank 5 of 8, p = 0.625
+
+Season averages (no model):
+ Season         VAR_Period  Matches  Yellows  Reds  Fouls  Away_minus_Home_Cards  Home_Goal_Margin
+2014/15            Pre-VAR      380     3.59  0.19  22.69                   0.38              0.38
+2015/16            Pre-VAR      380     3.10  0.16  21.52                   0.23              0.28
+2016/17            Pre-VAR      380     3.63  0.11  22.72                   0.14              0.39
+2017/18            Pre-VAR      380     3.04  0.10  20.70                   0.10              0.38
+2018/19            Pre-VAR      380     3.21  0.12  20.46                   0.19              0.32
+2019/20    VAR with crowds      288     3.50  0.12  21.18                   0.25              0.29
+2019/20 VAR without crowds       92     2.88  0.11  22.36                  -0.03              0.37
+2020/21 VAR without crowds      380     2.87  0.12  21.77                   0.04              0.01
+2021/22    VAR with crowds      380     3.40  0.11  20.21                   0.11              0.21
+2022/23    VAR with crowds      380     3.59  0.07  21.53                   0.22              0.42
+2023/24    VAR with crowds      380     4.17  0.15  22.09                   0.37              0.32
+2024/25    VAR with crowds      380     4.05  0.14  22.07                   0.24              0.09
+2025/26    VAR with crowds      380     3.75  0.10  21.64                   0.42              0.30

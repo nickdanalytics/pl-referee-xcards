@@ -1,0 +1,56 @@
+model,summer,from_season,to_season,boundary,jump,scale,rank_among_normal_plus_this,empirical_p
+Yellows,Summer 2015,2014/15,2015/16,Normal summer,-14.294631186289063,% change,3.0,0.42857142857142855
+Yellows,Summer 2016,2015/16,2016/17,Normal summer,19.61533024328752,% change,1.0,0.14285714285714285
+Yellows,Summer 2017,2016/17,2017/18,Normal summer,-16.50626854824342,% change,2.0,0.2857142857142857
+Yellows,Summer 2018,2017/18,2018/19,Normal summer,5.552121107778851,% change,6.0,0.8571428571428571
+Yellows,Summer 2019,2018/19,2019/20,VAR arrives,6.580776697313051,% change,5.0,0.625
+Yellows,Summer 2020,2019/20,2020/21,Crowds leave,-16.275363157915066,% change,3.0,0.375
+Yellows,Summer 2021,2020/21,2021/22,Crowds return,18.267777033075138,% change,2.0,0.25
+Yellows,Summer 2022,2021/22,2022/23,Normal summer,5.825540323751666,% change,5.0,0.7142857142857143
+Yellows,Summer 2023,2022/23,2023/24,Dissent crackdown,15.887178966293792,% change,3.0,0.375
+Yellows,Summer 2024,2023/24,2024/25,Normal summer,-3.2316095097813635,% change,7.0,1.0
+Yellows,Summer 2025,2024/25,2025/26,Normal summer,-8.256017584745267,% change,4.0,0.5714285714285714
+Reds,Summer 2015,2014/15,2015/16,Normal summer,-18.331013041026868,% change,5.0,0.7142857142857143
+Reds,Summer 2016,2015/16,2016/17,Normal summer,-26.53871844766996,% change,3.0,0.42857142857142855
+Reds,Summer 2017,2016/17,2017/18,Normal summer,-5.085515163501341,% change,7.0,1.0
+Reds,Summer 2018,2017/18,2018/19,Normal summer,20.047577157695674,% change,4.0,0.5714285714285714
+Reds,Summer 2019,2018/19,2019/20,VAR arrives,-6.034920837640955,% change,7.0,0.875
+Reds,Summer 2020,2019/20,2020/21,Crowds leave,4.111452017663164,% change,8.0,1.0
+Reds,Summer 2021,2020/21,2021/22,Crowds return,-8.734946307585577,% change,7.0,0.875
+Reds,Summer 2022,2021/22,2022/23,Normal summer,-36.765568813207636,% change,1.0,0.14285714285714285
+Reds,Summer 2023,2022/23,2023/24,Dissent crackdown,109.02603825891357,% change,1.0,0.125
+Reds,Summer 2024,2023/24,2024/25,Normal summer,-9.09705772764312,% change,6.0,0.8571428571428571
+Reds,Summer 2025,2024/25,2025/26,Normal summer,-26.703023087471845,% change,2.0,0.2857142857142857
+Fouls,Summer 2015,2014/15,2015/16,Normal summer,-5.770284596835385,% change,4.0,0.5714285714285714
+Fouls,Summer 2016,2015/16,2016/17,Normal summer,7.276556904105713,% change,2.0,0.2857142857142857
+Fouls,Summer 2017,2016/17,2017/18,Normal summer,-8.901919227539967,% change,1.0,0.14285714285714285
+Fouls,Summer 2018,2017/18,2018/19,Normal summer,-1.212370145889985,% change,6.0,0.8571428571428571
+Fouls,Summer 2019,2018/19,2019/20,VAR arrives,2.5982019471540774,% change,5.0,0.625
+Fouls,Summer 2020,2019/20,2020/21,Crowds leave,3.2513865441034184,% change,5.0,0.625
+Fouls,Summer 2021,2020/21,2021/22,Crowds return,-7.1223452020779625,% change,3.0,0.375
+Fouls,Summer 2022,2021/22,2022/23,Normal summer,6.211431691860447,% change,3.0,0.42857142857142855
+Fouls,Summer 2023,2022/23,2023/24,Dissent crackdown,2.9413532600823133,% change,5.0,0.625
+Fouls,Summer 2024,2023/24,2024/25,Normal summer,-0.3659304158765697,% change,7.0,1.0
+Fouls,Summer 2025,2024/25,2025/26,Normal summer,-2.5889837107016644,% change,5.0,0.7142857142857143
+Home/away cards,Summer 2015,2014/15,2015/16,Normal summer,6.147617601556732,% change,3.0,0.42857142857142855
+Home/away cards,Summer 2016,2015/16,2016/17,Normal summer,7.030345795850468,% change,2.0,0.2857142857142857
+Home/away cards,Summer 2017,2016/17,2017/18,Normal summer,1.153124530073324,% change,7.0,1.0
+Home/away cards,Summer 2018,2017/18,2018/19,Normal summer,-4.769149850448995,% change,6.0,0.8571428571428571
+Home/away cards,Summer 2019,2018/19,2019/20,VAR arrives,-2.5537127459272835,% change,7.0,0.875
+Home/away cards,Summer 2020,2019/20,2020/21,Crowds leave,11.463868588923232,% change,1.0,0.125
+Home/away cards,Summer 2021,2020/21,2021/22,Crowds return,-2.988136676001729,% change,7.0,0.875
+Home/away cards,Summer 2022,2021/22,2022/23,Normal summer,-6.00392402175326,% change,4.0,0.5714285714285714
+Home/away cards,Summer 2023,2022/23,2023/24,Dissent crackdown,-4.655304126324278,% change,7.0,0.875
+Home/away cards,Summer 2024,2023/24,2024/25,Normal summer,5.690047231979656,% change,5.0,0.7142857142857143
+Home/away cards,Summer 2025,2024/25,2025/26,Normal summer,-9.879308344721005,% change,1.0,0.14285714285714285
+Home goal margin,Summer 2015,2014/15,2015/16,Normal summer,-0.08922077989076026,goals per match,5.0,0.7142857142857143
+Home goal margin,Summer 2016,2015/16,2016/17,Normal summer,0.10718568397490977,goals per match,4.0,0.5714285714285714
+Home goal margin,Summer 2017,2016/17,2017/18,Normal summer,-0.008651541900844176,goals per match,7.0,1.0
+Home goal margin,Summer 2018,2017/18,2018/19,Normal summer,-0.06533163689781603,goals per match,6.0,0.8571428571428571
+Home goal margin,Summer 2019,2018/19,2019/20,VAR arrives,-0.007251216455647171,goals per match,8.0,1.0
+Home goal margin,Summer 2020,2019/20,2020/21,Crowds leave,-0.31776036789769824,goals per match,1.0,0.125
+Home goal margin,Summer 2021,2020/21,2021/22,Crowds return,0.20673254757116077,goals per match,4.0,0.5
+Home goal margin,Summer 2022,2021/22,2022/23,Normal summer,0.21248015716211627,goals per match,2.0,0.2857142857142857
+Home goal margin,Summer 2023,2022/23,2023/24,Dissent crackdown,-0.09817909160899355,goals per match,5.0,0.625
+Home goal margin,Summer 2024,2023/24,2024/25,Normal summer,-0.22622238524196156,goals per match,1.0,0.14285714285714285
+Home goal margin,Summer 2025,2024/25,2025/26,Normal summer,0.20945529124875695,goals per match,3.0,0.42857142857142855

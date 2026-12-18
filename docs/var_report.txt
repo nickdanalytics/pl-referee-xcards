@@ -64,6 +64,35 @@ CHECK 2: placebo VAR dates inside the pre-VAR seasons (should be nothing)
   2017-08-01 Home goal margin Fake jump (placebo)                                     +0.013 goals (95% CI -0.213 to 0.238; p = 0.911)
   Placebo terms with p < 0.05: 4 of 10 (about 0.5 expected by chance)
 
+CHECK 3 (added after the first real-data run): how does each known change
+rank against the jumps across the normal summers (no known rule change)?
+rank 1 = bigger than every normal summer; p = (rank) / (normal summers + 1)
+  Yellows: normal summers range -16.51% to +19.62%
+     VAR arrives        +6.58%  rank 5 of 8, p = 0.625
+     Crowds leave       -16.28%  rank 3 of 8, p = 0.375
+     Crowds return      +18.27%  rank 2 of 8, p = 0.250
+     Dissent crackdown  +15.89%  rank 3 of 8, p = 0.375
+  Reds: normal summers range -36.77% to +20.05%
+     VAR arrives        -6.03%  rank 7 of 8, p = 0.875
+     Crowds leave       +4.11%  rank 8 of 8, p = 1.000
+     Crowds return      -8.73%  rank 7 of 8, p = 0.875
+     Dissent crackdown  +109.03%  rank 1 of 8, p = 0.125
+  Fouls: normal summers range -8.90% to +7.28%
+     VAR arrives        +2.60%  rank 5 of 8, p = 0.625
+     Crowds leave       +3.25%  rank 5 of 8, p = 0.625
+     Crowds return      -7.12%  rank 3 of 8, p = 0.375
+     Dissent crackdown  +2.94%  rank 5 of 8, p = 0.625
+  Home/away cards: normal summers range -9.88% to +7.03%
+     VAR arrives        -2.55%  rank 7 of 8, p = 0.875
+     Crowds leave       +11.46%  rank 1 of 8, p = 0.125
+     Crowds return      -2.99%  rank 7 of 8, p = 0.875
+     Dissent crackdown  -4.66%  rank 7 of 8, p = 0.875
+  Home goal margin: normal summers range -0.23 to +0.21
+     VAR arrives        -0.01  rank 8 of 8, p = 1.000
+     Crowds leave       -0.32  rank 1 of 8, p = 0.125
+     Crowds return      +0.21  rank 4 of 8, p = 0.500
+     Dissent crackdown  -0.10  rank 5 of 8, p = 0.625
+
 Season averages (no model):
  Season         VAR_Period  Matches  Yellows  Reds  Fouls  Away_minus_Home_Cards  Home_Goal_Margin
 2014/15            Pre-VAR      380     3.59  0.19  22.69                   0.38              0.38

@@ -13,7 +13,7 @@ Are Premier League referees biased? Rather than counting cards, this project com
 - **Away teams get about 8 % more cards than normal, except in Covid's empty stadiums**, where the gap vanished completely. That points squarely at the crowd.
 - **Referees really do differ, but only one stands out as strict.** Of 32 referees, Mike Dean was the only one clearly stricter than expected (+11 %). G Scott and L Probert were more lenient (Probert on just 36 matches, so treat that one as tentative).
 - **Your club's "bogey ref" is probably bad luck.** None of 415 referee-club pairings stands out once chance is accounted for.
-- **The fixture matters more than the referee:** core derbies +15 %, Big Six meetings +14 %, while referees ease off in blowouts (−20 %).
+- **The fixture matters more than the referee:** core derbies +15 %, Big Six meetings +14 %, while referees ease off once a game turns into a thrashing (4+ goals in it: −20 %).
 
 **Tools:** Alteryx Designer (ETL) · Python (pandas, statsmodels, SciPy, pytest) · Tableau Public · GitHub Codespaces
 
@@ -104,7 +104,7 @@ Jotted down on 16 December 2026, once the xCards baseline was built but before I
 Full write-up: [`docs/bias_findings.md`](docs/bias_findings.md). All figures are relative to the xCards baseline, 2015/16 to 2025/26.
 
 - **Away teams get about 8 % more cards than expected** (equivalently, home sides 7 % fewer), and the gap disappeared entirely in the season played without crowds.
-- **Fixture matters:** core derbies +15 %, Big Six meetings +14 %, lopsided games and blowouts noticeably fewer cards (referees appear to ease off).
+- **Fixture matters:** core derbies +15 %, Big Six meetings +14 %, one-sided games and thrashings get noticeably fewer cards (referees appear to ease off once the result is settled).
 - **Referees genuinely differ** by about 6 %, far more than random shuffling produces. Three stand out after correction for multiple testing: M Dean (strictest, about +0.4 cards a game), G Scott and L Probert (more lenient).
 - **No evidence that any referee targets a particular club**: none of 415 referee-club pairings survives correction, and the near-misses are as many as chance alone produces.
 

@@ -125,3 +125,12 @@ def test_smooth_trend_is_not_mistaken_for_a_var_break():
     assert (r.effects["q_value"].dropna() >= 0.05).all()        # no VAR or crowd "effects"
     assert (r.placebo["p_value"] < 0.05).sum() <= 2              # of 10 placebo terms
     assert "Net VAR-era change" in set(r.slope_check["term"])
+
+
+def test_summer_ranking(planted):
+    s = planted.summers
+    assert len(s) == 5 * 11                                     # 5 outcomes x 11 summers
+    assert (s["boundary"] == "Normal summer").sum() == 5 * 7
+    reds_var = s[(s["model"] == "Reds") & (s["boundary"] == "VAR arrives")].iloc[0]
+    assert reds_var["jump"] > 20 and reds_var["rank_among_normal_plus_this"] <= 2
+    assert np.isclose(s["empirical_p"].min(), 1 / 8)            # best possible with 7 normal summers

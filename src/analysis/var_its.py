@@ -49,6 +49,9 @@ How it works, in plain terms
    (b) Placebo breaks: the main model on PRE-VAR data only, with a fake VAR date
    in Aug 2016 and Aug 2017. These should find nothing; if they do, the ITS is
    picking up noise or curvature.
+   (c) Summer ranking (added after the first real-data run, when check (b) failed for
+   yellows and fouls): season-by-season levels, and how the VAR summer's jump ranks
+   against the jumps across ordinary summers. See summer_jumps().
 8. Benjamini-Hochberg (q = 0.05) across the 10 headline terms of the main models
    (VAR jump and empty stadiums, for yellows, reds, fouls, home/away gap, home goals).
 
@@ -157,7 +160,7 @@ def prepare(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
 
 def to_sides(df: pd.DataFrame) -> pd.DataFrame:
     """Two rows per match: cards received by the home side and by the away side."""
-    keep = ["Match_ID", "MatchDate", "Year_Month", "Season_Month", "Years", "VAR",
+    keep = ["Match_ID", "Season", "MatchDate", "Year_Month", "Season_Month", "Years", "VAR",
             "Years_Since_VAR", "No_Crowd", "Dissent_Rule", "Is_Derby", "Is_Top6"]
     home = df[keep].assign(Is_Home=1, Cards=df["HY"] + df["HR"])
     away = df[keep].assign(Is_Home=0, Cards=df["AY"] + df["AR"])
@@ -326,9 +329,62 @@ class Results:
     effects: pd.DataFrame
     slope_check: pd.DataFrame
     placebo: pd.DataFrame
+    summers: pd.DataFrame
     periods: pd.DataFrame
     monthly: pd.DataFrame
     notes: dict = field(default_factory=dict)
+
+
+BOUNDARY_TYPES = {2019: "VAR arrives", 2020: "Crowds leave", 2021: "Crowds return",
+                  2023: "Dissent crackdown"}
+
+
+def summer_jumps(df: pd.DataFrame, sides: pd.DataFrame) -> pd.DataFrame:
+    """CHECK 3 (added 18 Dec 2026 AFTER the first real-data run; see docs/decisions.md).
+
+    The placebo dates showed that ordinary summers can move yellows and fouls by 10-20 %
+    (new refereeing guidance every season), and month-clustered errors do not know that.
+    So: give every season its own level (season effects), measure the jump across each
+    summer, and ask how the VAR summer ranks against the "normal" summers, i.e. those with
+    no known change (not 2019, 2020, 2021 or 2023). With 7 normal summers, even the
+    biggest jump of all can only reach p = 1/8 = 0.125: twelve seasons cannot prove a
+    one-off jump that is no bigger than the league's usual summer swings.
+
+    The 92 empty-stadium restart matches of 2019/20 are left out here, so 2019/20 is its
+    with-crowds part and 2020/21 is a whole season without crowds.
+    """
+    df = df[~((df["No_Crowd"] == 1) & (df["Season"] == "2019/20"))]
+    sides = sides[~((sides["No_Crowd"] == 1) & (sides["Season"] == "2019/20"))]
+    specs = [(name, y, fam, f"C(Season) + {SEASONALITY} + {CONTROLS}", df, "C(Season)[T.")
+             for name, y, fam in MATCH_MODELS]
+    specs.append(("Home/away cards", "Cards", "nb",
+                  f"Is_Home * C(Season) + {SEASONALITY} + Is_Derby + Is_Top6",
+                  sides, "Is_Home:C(Season)[T."))
+    specs.append(("Home goal margin", "Home_Goal_Margin", "ols",
+                  f"C(Season) + {SEASONALITY}", df, "C(Season)[T."))
+    seasons = sorted(df["Season"].unique())
+    rows = []
+    for name, y, fam, rhs, data, prefix in specs:
+        res = fit_model(name, y, fam, rhs, data).result
+        level = np.array([0.0] + [res.params.get(f"{prefix}{s}]", np.nan) for s in seasons[1:]])
+        for prev, cur, a, b in zip(seasons[:-1], seasons[1:], level[:-1], level[1:]):
+            year = int(cur[:4])
+            jump = (b - a) if fam == "ols" else 100 * (np.exp(b - a) - 1)
+            rows.append({"model": name, "summer": f"Summer {year}", "from_season": prev,
+                         "to_season": cur, "boundary": BOUNDARY_TYPES.get(year, "Normal summer"),
+                         "jump": jump, "scale": "goals per match" if fam == "ols" else "% change"})
+    out = pd.DataFrame(rows)
+    out["abs_jump"] = out["jump"].abs()
+    out["rank_among_normal_plus_this"] = np.nan
+    out["empirical_p"] = np.nan
+    for name, g in out.groupby("model"):
+        normal = g.loc[g["boundary"] == "Normal summer", "abs_jump"].to_numpy()
+        for idx, row in g.iterrows():
+            others = normal if row["boundary"] != "Normal summer" else normal[normal != row["abs_jump"]]
+            bigger = int((others >= row["abs_jump"]).sum())
+            out.loc[idx, "rank_among_normal_plus_this"] = bigger + 1
+            out.loc[idx, "empirical_p"] = (bigger + 1) / (len(others) + 1)
+    return out.drop(columns="abs_jump")
 
 
 def placebo_fits(df: pd.DataFrame, sides: pd.DataFrame) -> pd.DataFrame:
@@ -393,7 +449,8 @@ def run(raw: pd.DataFrame, with_placebo: bool = True) -> Results:
 
     slope_check = effects_of(fit_all(df, sides, SLOPE_TERMS), with_net=True)
     placebo = placebo_fits(df, sides) if with_placebo else pd.DataFrame()
-    return Results(effects, slope_check, placebo, period_summary(df),
+    summers = summer_jumps(df, sides)
+    return Results(effects, slope_check, placebo, summers, period_summary(df),
                    monthly_series(df, main_fits), notes)
 
 
@@ -438,6 +495,19 @@ def format_report(r: Results) -> str:
         n_sig = int((r.placebo["p_value"] < 0.05).sum())
         out.append(f"  Placebo terms with p < 0.05: {n_sig} of {len(r.placebo)} "
                    f"(about {0.05 * len(r.placebo):.1f} expected by chance)")
+    s = r.summers
+    out += ["", "CHECK 3 (added after the first real-data run): how does each known change",
+            "rank against the jumps across the normal summers (no known rule change)?",
+            "rank 1 = bigger than every normal summer; p = (rank) / (normal summers + 1)"]
+    for model in s["model"].unique():
+        g = s[s["model"] == model]
+        normal = g[g["boundary"] == "Normal summer"]["jump"]
+        unit = "" if g["scale"].iloc[0] == "goals per match" else "%"
+        out.append(f"  {model}: normal summers range {normal.min():+.2f}{unit} to {normal.max():+.2f}{unit}")
+        for _, row in g[g["boundary"] != "Normal summer"].iterrows():
+            out.append(f"     {row['boundary']:<18} {row['jump']:+.2f}{unit}  rank "
+                       f"{int(row['rank_among_normal_plus_this'])} of {len(normal) + 1}, "
+                       f"p = {row['empirical_p']:.3f}")
     out += ["", "Season averages (no model):",
             r.periods[["Season", "VAR_Period", "Matches", "Yellows", "Reds", "Fouls",
                        "Away_minus_Home_Cards", "Home_Goal_Margin"]]
@@ -451,6 +521,7 @@ def save(r: Results, results_dir: Path = RESULTS_DIR) -> None:
     r.slope_check.to_csv(results_dir / "its_slope_check.csv", index=False)
     if not r.placebo.empty:
         r.placebo.to_csv(results_dir / "its_placebo.csv", index=False)
+    r.summers.to_csv(results_dir / "summer_jumps.csv", index=False)
     r.periods.to_csv(results_dir / "season_period_summary.csv", index=False)
     r.monthly.to_csv(results_dir / "monthly_series.csv", index=False)
 

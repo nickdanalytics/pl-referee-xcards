@@ -80,7 +80,7 @@ Each stage is finished completely, then reviewed, before the next begins.
 | **1. Core** | All 20 clubs; Football-Data CSVs incl. odds; Alteryx ETL; Python schema check and QA script; xCards; bias analysis (count models, mixed effects, Benjamini-Hochberg); one Tableau dashboard | **Complete** ([dashboard](https://public.tableau.com/app/profile/nicholas.dartford/viz/PremierLeagueRefereeBias/RefereeBiasDashboard)) |
 | 2. VAR | Interrupted time series on reds, yellows and home advantage across the three periods | Results in ([findings](docs/var_findings.md)); Alteryx step in progress |
 | 3. Machine learning | Small Random Forest compared with the count model | Planned |
-| 4. Extensions | FBref penalties, full Linear Regression vs Random Forest, recent-form xCards, second dashboard, PGMOL Key Match Incidents validation | Planned |
+| 4. Extensions | FBref penalties; "Did VAR make games longer?" (Opta ball-in-play time per season since 2006/07, stoppage-time goals per match from FBref); full Linear Regression vs Random Forest, recent-form xCards, second dashboard, PGMOL Key Match Incidents validation | Planned |
 
 ## What's already known
 

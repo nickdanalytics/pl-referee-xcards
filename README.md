@@ -13,7 +13,7 @@ Are Premier League referees biased? Rather than counting cards, this project com
 - **Away teams get about 8 % more cards than normal, except in Covid's empty stadiums**, where the gap vanished completely. That points squarely at the crowd.
 - **Referees really do differ, but only one stands out as strict.** Of 32 referees, Mike Dean was the only one clearly stricter than expected (+11 %). G Scott and L Probert were more lenient (Probert on just 36 matches, so treat that one as tentative).
 - **Your club's "bogey ref" is probably bad luck.** None of 415 referee-club pairings stands out once chance is accounted for.
-- **The fixture matters more than the referee:** core derbies +15 %, Big Six meetings +14 %, while referees ease off once a game turns into a thrashing (4+ goals in it: −20 %).
+- **The fixture matters more than the referee:** core derbies +15 %, Big Six meetings +14 %, while referees ease off once a game turns into a thrashing (won by 4+ goals: −20 %).
 
 **Tools:** Alteryx Designer (ETL) · Python (pandas, statsmodels, SciPy, pytest) · Tableau Public · GitHub Codespaces
 

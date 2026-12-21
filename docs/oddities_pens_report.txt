@@ -1,0 +1,193 @@
+ODDITIES HUNT, PART 2 (penalties and late goals; ESPN + Football-Data)
+Matched 4654 of 4654 matches. Penalties 1178, goals after 90' 779, latest minute recorded 103.
+ESPN team names not matched: none
+Survives = Chance_anyone < 5%. Expected penalties allow for team strength (odds), home/away and season.
+
+9/11a. LONGEST RUNS WITHOUT A PENALTY (won or conceded, home or away; one family)
+    Luck alone typically gives someone a run of 68 games.
+                         Unit  Games  Events_In_Data  Longest_Run   Run_From     Run_To  Still_Going Chance_this_one Chance_anyone
+       Chelsea, conceded home    234              12          106 2016-05-02 2021-09-25        False            0.2%          1.3%
+          West Brom, won away     95               4           77 2014-12-20 2020-12-27        False            0.4%         24.0%
+     Brentford, conceded home     95               6           59 2022-08-13 2025-09-13        False            0.5%         85.9%
+          Tottenham, won away    246              25           58 2023-05-28 2026-05-19         True            1.1%         88.4%
+             Wolves, won away    170              14           51 2021-02-27 2023-11-04        False            6.5%         99.1%
+     Liverpool, conceded home    246              17           50 2023-08-19 2026-01-31        False           25.1%         99.5%
+       Arsenal, conceded home    240              23           47 2024-01-20 2026-05-18         True           26.0%        100.0%
+         Man United, won away    246              38           46 2016-01-17 2018-05-10        False            6.3%        100.0%
+            Everton, won away    246              21           42 2018-12-29 2020-09-13        False           26.4%        100.0%
+        Aston Villa, won away    189              11           41 2014-08-16 2019-09-22        False           22.8%        100.0%
+Crystal Palace, conceded away    246              22           40 2018-12-08 2020-09-19        False            6.0%        100.0%
+     Liverpool, conceded away    252              30           39 2020-12-13 2022-05-17        False           33.2%        100.0%
+          Tottenham, won home    246              26           39 2019-04-03 2020-10-18        False            5.5%        100.0%
+               Hull, won away     38               0           38 2014-08-16 2017-05-14         True            4.6%        100.0%
+            Burnley, won home    189              11           38 2017-01-14 2019-01-12        False           18.6%        100.0%
+    Man United, conceded home    240              22           38 2015-01-11 2016-12-31        False           48.6%        100.0%
+
+    Droughts still going at the end of the data:
+                   Unit  Games  Events_In_Data  Longest_Run   Run_From     Run_To  Still_Going Chance_this_one Chance_anyone
+    Tottenham, won away    246              25           58 2023-05-28 2026-05-19         True            1.1%         88.4%
+ Arsenal, conceded home    240              23           47 2024-01-20 2026-05-18         True           26.0%        100.0%
+         Hull, won away     38               0           38 2014-08-16 2017-05-14         True            4.6%        100.0%
+      Swansea, won away     76               5           32 2016-12-03 2018-05-05         True           27.7%        100.0%
+ Huddersfield, won away     38               1           29 2017-12-23 2019-05-12         True           18.9%        100.0%
+  Aston Villa, won home    189              16           28 2025-01-04 2026-05-15         True           43.2%        100.0%
+Middlesbrough, won away     19               0           19 2016-08-21 2017-05-21         True           16.2%        100.0%
+ Ipswich, conceded home     19               0           19 2024-08-17 2025-05-25         True            9.9%        100.0%
+
+9/11b. PENALTIES WON / CONCEDED vs EXPECTED, per club and venue
+    Far fewer than expected:
+                         Unit  Games  Observed  Expected  Ratio Chance_this_one Chance_anyone
+Crystal Palace, conceded away    246        23     39.01   0.59            0.9%         78.9%
+            Burnley, won home    189        11     22.22   0.49            2.0%         91.5%
+          Tottenham, won home    246        26     40.03   0.65            2.7%         97.6%
+        Aston Villa, won home    189        16     25.57   0.63            6.0%         99.9%
+Crystal Palace, conceded home    246        20     30.24   0.66            6.8%        100.0%
+    Sunderland, conceded home     76         4      9.48   0.42            9.8%        100.0%
+               Hull, won away     38         0      3.16   0.00            8.3%        100.0%
+        Aston Villa, won away    189        12     19.47   0.62           10.7%        100.0%
+    Far more than expected:
+                    Unit  Games  Observed  Expected  Ratio Chance_this_one Chance_anyone
+     Leicester, won away    208        38     21.46   1.77           <0.1%         12.2%
+  Norwich, conceded home     57        16      7.53   2.13            0.6%         35.6%
+      Brighton, won home    189        42     26.30   1.60            0.3%         37.7%
+Crystal Palace, won away    246        36     23.48   1.53            1.0%         77.1%
+ Man City, conceded home    240        26     18.00   1.44            5.7%         99.9%
+     Brentford, won away     95        15      9.51   1.58           10.2%        100.0%
+      Man City, won home    240        60     47.84   1.25            8.2%        100.0%
+   Bournemouth, won away    171        23     16.09   1.43           10.5%        100.0%
+
+10a. REFEREES' PENALTY RATE (N >= 30)
+    Fewest vs expected:
+    Referee  Games  Observed  Expected  Ratio Chance_this_one Chance_anyone
+  P Tierney    195        39     55.79   0.70            2.8%         54.5%
+ M Atkinson    229        50     66.28   0.75            5.4%         77.3%
+   P Bankes    115        22     33.53   0.66            4.8%         78.5%
+   S Hooper    140        26     37.99   0.68            5.8%         81.5%
+ A Marriner    208        46     59.39   0.77            9.5%         93.2%
+N Swarbrick     81        12     19.21   0.62           11.0%         95.9%
+   A Madley    133        28     37.48   0.75           14.2%         98.3%
+  S Attwell    200        47     56.83   0.83           21.1%         99.9%
+    Most vs expected:
+      Referee  Games  Observed  Expected  Ratio Chance_this_one Chance_anyone
+     A Taylor    356       118     95.73   1.23            2.6%         50.7%
+       M Dean    224        80     62.86   1.27            3.2%         62.7%
+  M Salisbury     61        23     15.34   1.50            5.5%         80.4%
+      R Jones    110        37     28.28   1.31           10.5%         96.0%
+M Clattenburg     79        25     18.84   1.33           16.9%         99.4%
+     R Madley     87        27     21.17   1.28           22.8%         99.9%
+     M Oliver    342       102     90.65   1.13           24.6%        100.0%
+    T Bramall     52        16     12.99   1.23           39.1%        100.0%
+
+10b. SHARE OF A REFEREE'S PENALTIES GIVEN TO THE HOME SIDE
+    Most home-heavy:
+  Referee  Games  Penalties  Home_Penalties  Home_Share  Expected_Home_Share Chance_this_one Chance_anyone
+ R Madley     87         27              21        0.78                 0.62           10.3%         92.4%
+ A Madley    133         28              20        0.71                 0.56           11.9%         94.9%
+  M Jones     79         17              13        0.76                 0.60           20.1%         99.5%
+S Attwell    200         47              30        0.64                 0.56           27.3%        100.0%
+ S Hooper    140         26              17        0.65                 0.56           42.2%        100.0%
+  R Jones    110         37              23        0.62                 0.55           40.7%        100.0%
+  G Scott    106         26              17        0.65                 0.57           42.2%        100.0%
+J Gillett     85         23              14        0.61                 0.52           52.0%        100.0%
+    Most away-heavy:
+      Referee  Games  Penalties  Home_Penalties  Home_Share  Expected_Home_Share Chance_this_one Chance_anyone
+   M Atkinson    229         50              19        0.38                 0.55            1.2%         29.0%
+     J Brooks     74         21               8        0.38                 0.55           11.7%         96.7%
+M Clattenburg     79         25              10        0.40                 0.54           15.1%         99.3%
+       J Moss    216         60              30        0.50                 0.58           21.4%         99.9%
+       M Dean    224         80              42        0.52                 0.58           30.8%        100.0%
+    P Tierney    195         39              20        0.51                 0.57           49.1%        100.0%
+      L Mason    131         34              17        0.50                 0.56           47.8%        100.0%
+    T Bramall     52         16               8        0.50                 0.58           59.7%        100.0%
+
+10c. CLUB-REFEREE PAIRS (N >= 8), penalties won vs expected
+    Fewest:
+       Team    Referee  Games  Observed  Expected Chance_this_one Chance_anyone
+    Arsenal C Kavanagh     37         0      5.47            3.5%        100.0%
+   West Ham   A Taylor     35         0      4.56            3.1%        100.0%
+Aston Villa   M Oliver     29         0      3.86            6.5%        100.0%
+    Everton  S Attwell     31         0      3.15            8.8%        100.0%
+    Burnley C Kavanagh     24         0      2.84           12.4%        100.0%
+Southampton A Marriner     29         0      2.48           18.8%        100.0%
+Aston Villa    R Jones     14         0      2.46           18.3%        100.0%
+  Liverpool     M Dean     15         1      4.16           14.6%        100.0%
+    Most:
+          Team    Referee  Games  Observed  Expected Chance_this_one Chance_anyone
+Crystal Palace   A Madley     19         7      1.61            0.2%         29.1%
+   Bournemouth   P Bankes     10         4      0.78            0.7%         68.2%
+     Leicester A Marriner     17         6      1.54            0.5%         71.4%
+    Man United C Kavanagh     25        11      3.91            0.3%         72.5%
+     Leicester   A Taylor     28        11      4.18            0.3%         86.3%
+     West Brom   M Oliver     15         6      1.74            0.9%         90.5%
+    Man United  S Attwell     19         7      2.42            1.5%         97.7%
+      Man City   C Pawson     29        12      5.34            1.0%         98.4%
+
+12a. LATE GOALS SCORED (after 90')
+    Highest late share:
+        Team  Games  Goals  Late_Goals  Late_Share  League_Late_Share Chance_this_one Chance_anyone
+Huddersfield     34     46           6        0.13               0.06            4.5%         71.5%
+   Brentford    141    274          28        0.10               0.07            8.1%         91.7%
+       Leeds    106    195          18        0.09               0.06           14.5%         98.5%
+ Bournemouth    239    437          37        0.08               0.07           15.1%         99.2%
+     Everton    343    576          42        0.07               0.06           22.3%        100.0%
+     Cardiff     21     33           4        0.12               0.07           27.6%        100.0%
+  Man United    373    773          54        0.07               0.06           25.5%        100.0%
+      Wolves    228    360          28        0.08               0.06           32.6%        100.0%
+    Lowest late share:
+         Team  Games  Goals  Late_Goals  Late_Share  League_Late_Share Chance_this_one Chance_anyone
+     Man City    428   1084          50        0.05               0.06            5.1%         81.5%
+      Chelsea    391    816          37        0.05               0.06            6.8%         84.9%
+Nott'm Forest    108    189           8        0.04               0.08            7.3%         91.3%
+    Liverpool    422    962          49        0.05               0.06           19.3%        100.0%
+    Newcastle    311    575          29        0.05               0.06           22.9%        100.0%
+  Aston Villa    271    469          25        0.05               0.06           38.6%        100.0%
+        Stoke    104    158           6        0.04               0.05           59.3%        100.0%
+    Tottenham    397    825          45        0.05               0.06           56.2%        100.0%
+
+12b. LATE GOALS CONCEDED (after 90')
+    Highest late share:
+       Team  Games  Goals  Late_Goals  Late_Share  League_Late_Share Chance_this_one Chance_anyone
+     Wolves    252    456          40        0.09               0.07            9.7%         95.2%
+       Hull     60    126          10        0.08               0.06           32.5%        100.0%
+Southampton    314    636          42        0.07               0.06           30.1%        100.0%
+    Cardiff     28     69           7        0.10               0.07           33.1%        100.0%
+ Man United    309    518          37        0.07               0.06           46.3%        100.0%
+Aston Villa    276    534          35        0.07               0.06           58.8%        100.0%
+        QPR     32     69           4        0.06               0.04           76.9%        100.0%
+Bournemouth    267    552          38        0.07               0.06           60.1%        100.0%
+    Lowest late share:
+            Team  Games  Goals  Late_Goals  Late_Share  League_Late_Share Chance_this_one Chance_anyone
+Sheffield United    131    268          10        0.04               0.06           13.4%         98.4%
+           Stoke    112    217           7        0.03               0.05           27.7%         99.9%
+           Luton     36     81           4        0.05               0.08           32.4%        100.0%
+    Huddersfield     60    132           5        0.04               0.06           28.1%        100.0%
+         Arsenal    312    514          25        0.05               0.06           34.3%        100.0%
+         Swansea    110    214           8        0.04               0.05           37.1%        100.0%
+         Ipswich     36     80           4        0.05               0.07           52.6%        100.0%
+   Nott'm Forest    115    227          14        0.06               0.07           53.8%        100.0%
+
+12c. LATE GOALS IN EACH REFEREE'S GAMES
+    Highest late share:
+    Referee  Games  Goals  Late_Goals  Late_Share  League_Late_Share Chance_this_one Chance_anyone
+     J Moss    216    626          53        0.08               0.05           <0.1%          2.8%
+     M Dean    224    624          45        0.07               0.05            3.6%         70.5%
+  S Barrott     62    183          21        0.11               0.09           17.3%         99.7%
+  P Tierney    195    561          42        0.07               0.06           18.7%         99.8%
+M Salisbury     61    196          20        0.10               0.08           21.2%         99.9%
+  S Attwell    200    594          44        0.07               0.06           31.4%        100.0%
+     R East     81    211          14        0.07               0.05           43.4%        100.0%
+   C Pawson    278    770          52        0.07               0.06           40.6%        100.0%
+    Lowest late share:
+   Referee  Games  Goals  Late_Goals  Late_Share  League_Late_Share Chance_this_one Chance_anyone
+ J Gillett     85    256          13        0.05               0.08           13.0%         97.8%
+   D Coote    112    340          13        0.04               0.06           11.7%         98.6%
+M Atkinson    229    641          26        0.04               0.05           15.8%         99.2%
+ T Bramall     52    135           7        0.05               0.08           21.9%         99.8%
+ D England     99    283          15        0.05               0.07           24.9%        100.0%
+A Marriner    208    645          28        0.04               0.05           26.1%        100.0%
+  M Oliver    342   1017          53        0.05               0.06           28.5%        100.0%
+   G Scott    106    317          15        0.05               0.06           53.9%        100.0%
+
+SURVIVORS (Chance_anyone < 5%):
+  pens_droughts: Chelsea, conceded home  (Chance_anyone 1.3%)
+  late_goals_referees: J Moss  (Chance_anyone 2.8%)

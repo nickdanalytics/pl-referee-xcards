@@ -12,6 +12,8 @@ What it does, per referee in data/reference/geo/referee_origins.csv:
   4. Writes the credit for every photo to data/reference/geo/referee_photos.csv and regenerates
      dashboard/src/components/photos.js (Observable needs a literal FileAttachment per file).
 
+Every photo still needs a human check (right person, face visible); bad picks go in the overrides file.
+
 Overrides: data/reference/geo/referee_photo_overrides.csv (referee,file,crop_top) lets us force a specific
 Commons file or move the crop down (crop_top = fraction of the height to skip, e.g. 0.1). Use file "none" to skip.
 """
@@ -26,6 +28,7 @@ CREDITS = ROOT / "data/reference/geo/referee_photos.csv"
 PHOTO_DIR = ROOT / "dashboard/src/photos"
 PHOTOS_JS = ROOT / "dashboard/src/components/photos.js"
 API = "https://commons.wikimedia.org/w/api.php"
+FORCE = "--force" in __import__("sys").argv  # re-download photos that are already checked
 UA = {"User-Agent": "referee-photo-lookup/1.0 (small research script)"}
 OK_LICENCE = re.compile(r"^(CC0|Public domain|PD|CC BY(-SA)? \d)", re.I)
 FOOTBALL = re.compile(r"referee|football|soccer|match|premier|fa cup|league|v\.? |vs", re.I)
@@ -60,7 +63,8 @@ def category_files(cat):
 
 
 def file_info(title):
-    d = api(action="query", titles=title, prop="imageinfo", iiprop="url|extmetadata", iiurlwidth=480)
+    d = api(action="query", titles=title, prop="imageinfo", iiprop="url|extmetadata", iiurlwidth=480,
+            iiextmetadatafilter="ImageDescription|Artist|LicenseShortName|LicenseUrl")
     page = next(iter(d["query"]["pages"].values()))
     if "imageinfo" not in page:
         return None
@@ -70,7 +74,15 @@ def file_info(title):
     return {"file": title, "thumb": ii.get("thumburl") or ii["url"], "page": ii["descriptionurl"],
             "licence": strip(meta.get("LicenseShortName", {}).get("value")),
             "licence_url": meta.get("LicenseUrl", {}).get("value", ""),
-            "author": strip(meta.get("Artist", {}).get("value")) or "Unknown"}
+            "description": strip(meta.get("ImageDescription", {}).get("value")),
+            "author": clean_author(strip(meta.get("Artist", {}).get("value")))}
+
+
+def clean_author(a):
+    """First line of the Commons 'Artist' field, without talk-page links and timestamps."""
+    a = (a or "").splitlines()[0] if a else ""
+    a = re.sub(r"\s*\(talk\).*$", "", a).strip()
+    return a or "Unknown"
 
 
 def square(img_bytes, crop_top):
@@ -86,11 +98,18 @@ def main():
     refs = list(csv.DictReader(ORIGINS.open()))
     overrides = {r["referee"]: r for r in csv.DictReader(OVERRIDES.open())} if OVERRIDES.exists() else {}
     PHOTO_DIR.mkdir(parents=True, exist_ok=True)
+    previous = list(csv.DictReader(CREDITS.open())) if CREDITS.exists() else []
     credits = []
     for r in refs:
         name, code = r["full_name"], r["referee"]
         slug = re.sub(r"[^a-z]+", "_", name.lower()).strip("_")
         ov = overrides.get(code, {})
+        if ov.get("file") and (PHOTO_DIR / f"{slug}.jpg").exists() and not FORCE:
+            old = next((c for c in previous if c["referee"] == code), None)
+            if old:
+                credits.append(old)
+                print(f"{name}: keeping checked photo")
+                continue
         if ov.get("file") == "none":
             print(f"{name}: skipped by override")
             continue
@@ -103,10 +122,15 @@ def main():
                 candidates += [(cat, f) for f in files if not need_football or FOOTBALL.search(f)]
                 if candidates:
                     break
+        # Try close-ups first: files that are cropped and/or name the referee
+        surname = name.split()[-1].lower()
+        candidates.sort(key=lambda c: ("crop" not in c[1].lower(), surname not in c[1].lower()))
         chosen = None
-        for source, f in candidates[:8]:
+        for source, f in candidates[:12]:
             info = file_info(f)
-            if info and OK_LICENCE.search(info["licence"]):
+            # Only accept a photo that names the referee (file name or description), so we never show the wrong person
+            named = surname in f.lower() or surname in info["description"].lower() if info else False
+            if info and OK_LICENCE.search(info["licence"]) and (named or source == "override"):
                 chosen = info
                 break
         if not chosen:

@@ -43,34 +43,43 @@ const frame = {type: "MultiPoint", coordinates: [[-5.6, 50.0], [1.8, 50.0], [-5.
 
 # Not one Premier League referee is a Londoner
 
-<p class="lede">Where the 32 referees in this project grew up, or where they were born if their upbringing isn't public. Most come from the North and the Midlands, and the North West alone produced a third of them. Pick your club to see how far each of today's referees is from your ground, or click a referee to see the grounds they visit most.</p>
+<p class="lede">Where the 32 referees in this project grew up, or where they were born if their upbringing isn't public. Most come from the North and the Midlands, and the North West alone produced a third of them. Click a referee, or pick one from the menu, to see how far they grew up from every Premier League ground.</p>
 
 ```js
 const currentOnly = view(Inputs.toggle({label: "Only referees active in 2025/26", value: true}));
-const club = view(Inputs.select([null, ...stadiums.map((d) => d.club).sort()], {label: "Your club", value: null, format: (c) => (c ? fullName(c) : "No club picked")}));
 const refInput = Inputs.select([null, ...onMap.slice().sort((a, b) => d3.ascending(a.full_name.split(" ").at(-1), b.full_name.split(" ").at(-1))).map((d) => d.referee)],
   {label: "Referee", value: null, format: (r) => (r ? refs.find((d) => d.referee === r).full_name : "No referee picked")});
 const refPick = view(refInput);
 ```
 
 ```js
+// The 20 clubs of 2025/26 (from the match data); with the toggle off, every club in the data
+const CURRENT_CLUBS = new Set(["Arsenal", "Aston Villa", "Bournemouth", "Brentford", "Brighton", "Burnley", "Chelsea", "Crystal Palace", "Everton", "Fulham",
+  "Leeds", "Liverpool", "Man City", "Man United", "Newcastle", "Nott'm Forest", "Sunderland", "Tottenham", "West Ham", "Wolves"]);
 const shown = currentOnly ? onMap.filter((d) => d.current || d.referee === refPick) : onMap;
-const ground = club ? stadiums.find((d) => d.club === club) : null;
-const withDist = ground ? shown.map((d) => ({...d, miles: miles(ground, d)})).sort((a, b) => a.miles - b.miles) : shown;
 const maxAbs = Math.max(...shown.map((d) => Math.abs(d.pct)), 1);
-const badge = ground ? (CLUBS[club] ?? {code: club.slice(0, 3).toUpperCase(), bg: "#E5E7EB", fg: INK}) : null;
 const ref = refPick ? refs.find((d) => d.referee === refPick) : null;
-const grounds = new Map(stadiums.map((d) => [d.club, d]));
-const refClubs = ref ? pairs.filter((p) => p.Referee === ref.referee && grounds.has(p.Team)).map((p) => {
-  const g = grounds.get(p.Team);
-  return {club: p.Team, stadium: g.stadium, lat: g.lat, lon: g.lon, games: p.Matches,
-          pct: 100 * (p.Cards / (p.Expected / p.Referee_Strictness_Elsewhere) - 1), miles: miles(ref, g)};
-}).sort((a, b) => b.games - a.games) : [];
-const dim = (d) => (ref && d.referee !== ref.referee ? 0.25 : 1);
+const pairOf = new Map(pairs.filter((p) => ref && p.Referee === ref.referee).map((p) => [p.Team, p]));
+const clubs = ref ? stadiums.filter((g) => !currentOnly || CURRENT_CLUBS.has(g.club)).map((g) => {
+  const p = pairOf.get(g.club);
+  const b = CLUBS[g.club] ?? {code: g.club.slice(0, 3).toUpperCase(), bg: "#E5E7EB", fg: INK};
+  return {kind: "club", club: g.club, stadium: g.stadium, lat: g.lat, lon: g.lon, code: b.code, bg: b.bg, fg: b.fg,
+          miles: miles(ref, g), games: p ? p.Matches : null,
+          pct: p ? 100 * (p.Cards / (p.Expected / p.Referee_Strictness_Elsewhere) - 1) : null};
+}).sort((a, b) => a.miles - b.miles) : [];
+// Nudge badges apart where grounds sit close together (London, Merseyside, Manchester), keeping each near its ground
+const W = Math.min(width, 760), H = W * 1.05;
+const proj = d3.geoMercator().fitExtent([[10, 10], [W - 10, H - 10]], frame);
+for (const c of clubs) [c.x, c.y] = [c.tx, c.ty] = proj([c.lon, c.lat]);
+const sim = d3.forceSimulation(clubs).force("x", d3.forceX((d) => d.tx).strength(0.25)).force("y", d3.forceY((d) => d.ty).strength(0.25))
+  .force("collide", d3.forceCollide(10.5)).stop();
+for (let i = 0; i < 200; ++i) sim.tick();
+for (const c of clubs) [c.blon, c.blat] = proj.invert([c.x, c.y]);
+const dim = (d) => (ref && d.referee !== ref.referee ? 0.12 : 1);
 
 const plot = Plot.plot({
-  width: Math.min(width, 760),
-  height: Math.min(width, 760) * 1.05,
+  width: W,
+  height: H,
   projection: {type: "mercator", domain: frame, inset: 10},
   r: {range: [4, 16], domain: [0, 330]},
   marks: [
@@ -78,75 +87,68 @@ const plot = Plot.plot({
     Plot.geo(regions, {fill: "#EDEFF2", stroke: "white", strokeWidth: 1.4}),
     Plot.dot(cities, {x: "lon", y: "lat", r: 1.6, fill: "#9AA1AB"}),
     Plot.text(cities, {x: "lon", y: "lat", text: "name", fill: "#9AA1AB", fontSize: 9, dy: 9}),
-    ground ? Plot.link(withDist, {x1: ground.lon, y1: ground.lat, x2: "lon", y2: "lat", stroke: INK, strokeOpacity: 0.28, strokeWidth: 1.2, curve: "linear"}) : null,
-    ref ? Plot.link(refClubs, {x1: ref.lon, y1: ref.lat, x2: "lon", y2: "lat", stroke: (d) => (d.pct >= 0 ? CORAL : TEAL), strokeOpacity: 0.45,
-      strokeWidth: (d) => 0.6 + d.games / 14, curve: "linear"}) : null,
-    ref ? Plot.dot(refClubs, {x: "lon", y: "lat", r: 3, fill: INK}) : null,
-    ...["grew_up", "born"].map((b) => Plot.dot(withDist.filter((d) => d.basis === b), {x: "lon", y: "lat", r: "matches",
+    ref ? Plot.link(clubs, {x1: ref.lon, y1: ref.lat, x2: "blon", y2: "blat", stroke: INK, strokeOpacity: 0.16, strokeWidth: 1, curve: "linear"}) : null,
+    ...["grew_up", "born"].map((b) => Plot.dot(shown.filter((d) => d.basis === b), {x: "lon", y: "lat", r: "matches",
       fill: (d) => (d.pct >= 0 ? CORAL : TEAL), fillOpacity: (d) => dim(d) * (0.35 + 0.65 * Math.min(1, Math.abs(d.pct) / maxAbs)),
       stroke: b === "born" ? INK : "white", strokeOpacity: dim, strokeWidth: 1.5, strokeDasharray: b === "born" ? "2,2" : null})),
     ref ? Plot.dot([ref], {x: "lon", y: "lat", r: 19, fill: "none", stroke: INK, strokeWidth: 2}) : null,
-    ground ? Plot.dot([ground], {x: "lon", y: "lat", r: 15, fill: badge.bg, stroke: INK, strokeOpacity: 0.3, strokeWidth: 2}) : null,
-    ground ? Plot.text([ground], {x: "lon", y: "lat", text: () => badge.code, fill: badge.fg, fontWeight: 800, fontSize: 9}) : null,
-    // Invisible pointer layer: drives the hover card below
-    Plot.dot(withDist, Plot.pointer({x: "lon", y: "lat", maxRadius: 30, r: (d) => d.matches, fill: "none", stroke: INK, strokeWidth: 1}))
+    ref ? Plot.dot(clubs, {x: "blon", y: "blat", r: 9, fill: "bg", stroke: "white", strokeWidth: 1.5}) : null,
+    ref ? Plot.text(clubs, {x: "blon", y: "blat", text: "code", fill: "fg", fontWeight: 800, fontSize: 6.5}) : null,
+    // Invisible pointer layer over referees and grounds: drives the hover card below
+    Plot.dot([...shown.map((d) => ({...d, kind: "ref"})), ...clubs.map((d) => ({...d, lon: d.blon, lat: d.blat}))], Plot.pointer({x: "lon", y: "lat", maxRadius: 30,
+      r: (d) => (d.kind === "club" ? 9 : d.matches), fill: "none", stroke: INK, strokeWidth: 1}))
   ]
 });
-// Clicking a referee's dot picks them in the Referee menu (clicking them again clears it)
+// Clicking a referee picks them in the Referee menu; clicking them again, or empty map, clears it
 plot.addEventListener("click", () => {
   const d = plot.value;
+  if (d?.kind === "club") return;
   refInput.value = d ? (d.referee === refPick ? null : d.referee) : null;
   refInput.dispatchEvent(new Event("input", {bubbles: true}));
 });
 plot.style.cursor = "pointer";
 
-// Hover card: name, where they're from, two key numbers
+// Hover card: a referee (name, where from, two numbers) or, once a referee is picked, a club
 const card = html`<div class="ref-card" style="display:none"></div>`;
+const stat = (value, label, unit = "") => html`<div><div class="ref-value">${value}${unit ? html`<span class="ref-unit"> ${unit}</span>` : ""}</div><div class="ref-label">${label}</div></div>`;
 plot.addEventListener("input", () => {
   const d = plot.value;
   if (!d) return void (card.style.display = "none");
-  const second = ground ? {value: `${Math.round(d.miles)}`, unit: "miles", label: `from ${ground.stadium}`}
-                        : {value: `${d.matches}`, unit: "", label: "games refereed"};
-  card.style.setProperty("--accent", d.pct >= 0 ? CORAL : TEAL);
-  card.replaceChildren(html`<div class="ref-name">${d.full_name}</div>
-    <div class="ref-from">${where(d)}</div>
-    <div class="ref-stats">
-      <div><div class="ref-value">${sign(d.pct)}</div><div class="ref-label">cards vs expected</div></div>
-      <div><div class="ref-value">${second.value}${second.unit ? html`<span class="ref-unit"> ${second.unit}</span>` : ""}</div><div class="ref-label">${second.label}</div></div>
-    </div>
-    <div class="ref-hint">${d.referee === refPick ? "Click to clear" : "Click to see their grounds"}</div>`);
+  if (d.kind === "club") {
+    card.style.setProperty("--accent", d.pct == null ? "#AEB4BE" : d.pct >= 0 ? CORAL : TEAL);
+    card.replaceChildren(html`<div class="ref-name">${fullName(d.club)}</div>
+      <div class="ref-from">${d.stadium}</div>
+      <div class="ref-stats">
+        ${stat(Math.round(d.miles), `from ${ref.full_name.split(" ").at(-1)}'s home town`, "miles")}
+        ${d.games ? stat(sign(d.pct), `cards vs normal, ${d.games} games`) : stat("–", "fewer than 8 games together")}
+      </div>`);
+  } else {
+    card.style.setProperty("--accent", d.pct >= 0 ? CORAL : TEAL);
+    card.replaceChildren(html`<div class="ref-name">${d.full_name}</div>
+      <div class="ref-from">${where(d)}</div>
+      <div class="ref-stats">${stat(sign(d.pct), "cards vs expected")}${stat(d.matches, "games refereed")}</div>
+      <div class="ref-hint">${d.referee === refPick ? "Click to clear" : "Click to see every ground"}</div>`);
+  }
   card.style.display = "block";
 });
 plot.addEventListener("pointermove", (e) => {
   const box = wrap.getBoundingClientRect();
   const left = e.clientX - box.left + 16, top = e.clientY - box.top + 16;
   card.style.left = Math.min(left, box.width - 300) + "px";
-  card.style.top = top + "px";
+  card.style.top = Math.min(top, box.height - 190) + "px";
 });
 plot.addEventListener("pointerleave", () => (card.style.display = "none"));
 const wrap = html`<div style="position:relative">${plot}${card}</div>`;
 display(wrap);
 ```
 
-<p class="caption">Each dot is a referee. Bigger dots have refereed more Premier League games. Coral means they give more cards than expected and teal fewer, and the stronger the colour, the bigger the gap. A solid white edge means we know where they grew up; a dotted edge means we only know where they were born. Pick a referee and lines run to the grounds of every club they've refereed eight or more times: thicker for more games, coral if that club gets more cards than normal under them, teal if fewer.</p>
+<p class="caption">Each dot is a referee. Bigger dots have refereed more Premier League games. Coral means they give more cards than expected and teal fewer, and the stronger the colour, the bigger the gap. A solid white edge means we know where they grew up; a dotted edge means we only know where they were born. Pick a referee and the other referees fade, and every club's ground appears with a line back to where the referee grew up. Hover over a club to see the distance and how that club fares with them.</p>
 
 ```js
 if (ref) {
-  display(html`<h3>${ref.full_name}: clubs refereed eight or more times</h3>`);
-  display(Inputs.table(refClubs.map((d) => ({Club: fullName(d.club), Ground: d.stadium, Games: d.games,
-    "Cards vs normal": sign(d.pct), "Miles from home": Math.round(d.miles)})), {select: false, rows: 20}));
-}
-```
-
-```js
-if (ground) {
-  const games = new Map(pairs.filter((p) => p.Team === club).map((p) => [p.Referee, p]));
-  display(Inputs.table(withDist.map((d) => {
-    const p = games.get(d.referee);
-    return {Referee: d.full_name, "From": where(d), "Miles from your ground": Math.round(d.miles),
-            [`Games with ${fullName(club)}`]: p ? p.Matches : "fewer than 8",
-            [`Cards vs normal for ${fullName(club)}`]: p ? sign(100 * (p.Cards / (p.Expected / p.Referee_Strictness_Elsewhere) - 1)) : ""};
-  }), {select: false, rows: 20}));
+  display(html`<h3>${ref.full_name}: distance to every ground</h3>`);
+  display(Inputs.table(clubs.map((d) => ({Club: fullName(d.club), Ground: d.stadium, "Miles from home town": Math.round(d.miles),
+    "Games together": d.games ?? "fewer than 8", "Cards vs normal": d.games ? sign(d.pct) : ""})), {select: false, rows: 30}));
 }
 ```
 

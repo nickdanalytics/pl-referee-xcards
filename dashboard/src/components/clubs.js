@@ -26,6 +26,12 @@ export const CLUBS = {
   "Sunderland": {code: "SUN", bg: "#EB172B", fg: "#FFFFFF"},
   "Swansea": {code: "SWA", bg: "#FFFFFF", fg: "#121212"},
   "Tottenham": {code: "TOT", bg: "#132257", fg: "#FFFFFF"},
+  "Cardiff": {code: "CAR", bg: "#0070B5", fg: "#FFFFFF"},
+  "Hull": {code: "HUL", bg: "#F5A12D", fg: "#000000"},
+  "Ipswich": {code: "IPS", bg: "#3A64A3", fg: "#FFFFFF"},
+  "Luton": {code: "LUT", bg: "#F78F1E", fg: "#002D62"},
+  "Middlesbrough": {code: "MID", bg: "#E11B22", fg: "#FFFFFF"},
+  "QPR": {code: "QPR", bg: "#1D5BA4", fg: "#FFFFFF"},
   "Watford": {code: "WAT", bg: "#FBEE23", fg: "#ED2127"},
   "West Brom": {code: "WBA", bg: "#122F67", fg: "#FFFFFF"},
   "West Ham": {code: "WHU", bg: "#7A263A", fg: "#1BB1E7"},
@@ -37,7 +43,7 @@ export const CLUB_NAMES = {"Man City": "Manchester City", "Man United": "Manches
   "Tottenham": "Tottenham Hotspur", "Wolves": "Wolverhampton Wanderers", "Newcastle": "Newcastle United", "West Ham": "West Ham United",
   "Brighton": "Brighton & Hove Albion", "Leeds": "Leeds United", "Leicester": "Leicester City", "Norwich": "Norwich City",
   "Stoke": "Stoke City", "Swansea": "Swansea City", "West Brom": "West Bromwich Albion", "Huddersfield": "Huddersfield Town",
-  "Bournemouth": "AFC Bournemouth"};
+  "Bournemouth": "AFC Bournemouth", "Cardiff": "Cardiff City", "Hull": "Hull City", "Ipswich": "Ipswich Town", "Luton": "Luton Town", "QPR": "Queens Park Rangers"};
 export const fullName = (t) => CLUB_NAMES[t] ?? t;
 
 // Referee names as fans know them (Football-Data uses initials)

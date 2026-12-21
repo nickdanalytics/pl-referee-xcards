@@ -5,7 +5,6 @@ title: "Referee map: home towns"
 ```js
 import {CORAL, TEAL, INK} from "./components/common.js";
 import {CLUBS, fullName} from "./components/clubs.js";
-import {PHOTOS} from "./components/photos.js";
 
 const uk = await FileAttachment("data/uk_ireland.geojson").json();
 const regions = await FileAttachment("data/regions.geojson").json();
@@ -33,20 +32,12 @@ const where = (d) => (d.basis === "grew_up" ? `Grew up in ${d.place}` : `Born in
 const sign = (x) => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(0) + "%";
 // England and Wales framing (Scotland's far north and Ireland are cropped)
 // Faint region names and a few big cities, for orientation
-const regionLabels = [
-  {region: "North East", lat: 55.05, lon: -2.05}, {region: "North West", lat: 54.35, lon: -2.75},
-  {region: "Yorkshire and The Humber", short: "Yorkshire", lat: 54.15, lon: -1.0}, {region: "East Midlands", lat: 52.75, lon: -0.6},
-  {region: "West Midlands", lat: 52.2, lon: -2.45}, {region: "East of England", short: "East", lat: 52.45, lon: 0.75},
-  {region: "London", lat: 51.62, lon: 0.35}, {region: "South East", lat: 51.1, lon: 0.45},
-  {region: "South West", lat: 50.75, lon: -3.75}, {region: "Wales", lat: 52.35, lon: -3.85}
-];
 const cities = [
   {name: "Manchester", lat: 53.48, lon: -2.24}, {name: "Liverpool", lat: 53.41, lon: -2.98}, {name: "Leeds", lat: 53.80, lon: -1.55},
   {name: "Sheffield", lat: 53.38, lon: -1.47}, {name: "Newcastle", lat: 54.98, lon: -1.61}, {name: "Birmingham", lat: 52.49, lon: -1.89},
   {name: "Nottingham", lat: 52.95, lon: -1.15}, {name: "Bristol", lat: 51.45, lon: -2.59}, {name: "London", lat: 51.51, lon: -0.13},
   {name: "Cardiff", lat: 51.48, lon: -3.18}, {name: "Southampton", lat: 50.91, lon: -1.40}
 ];
-const regionOf = (d) => regions.features.find((f) => d3.geoContains(f, [d.lon, d.lat]))?.properties.region ?? null;
 const frame = {type: "MultiPoint", coordinates: [[-5.6, 50.0], [1.8, 50.0], [-5.6, 55.4], [1.8, 55.4]]};
 ```
 
@@ -68,7 +59,6 @@ const ground = club ? stadiums.find((d) => d.club === club) : null;
 const withDist = ground ? shown.map((d) => ({...d, miles: miles(ground, d)})).sort((a, b) => a.miles - b.miles) : shown;
 const maxAbs = Math.max(...shown.map((d) => Math.abs(d.pct)), 1);
 const badge = ground ? (CLUBS[club] ?? {code: club.slice(0, 3).toUpperCase(), bg: "#E5E7EB", fg: INK}) : null;
-const counts = d3.rollup(shown, (v) => v.length, regionOf);
 const ref = refPick ? refs.find((d) => d.referee === refPick) : null;
 const grounds = new Map(stadiums.map((d) => [d.club, d]));
 const refClubs = ref ? pairs.filter((p) => p.Referee === ref.referee && grounds.has(p.Team)).map((p) => {
@@ -85,9 +75,7 @@ const plot = Plot.plot({
   r: {range: [4, 16], domain: [0, 330]},
   marks: [
     Plot.geo(uk, {fill: "#F1F2F4", stroke: "#D5D9DF", strokeWidth: 0.8}),
-    Plot.geo(regions, {fill: (f) => (counts.get(f.properties.region) ? "#E9EBEF" : "#F5F6F8"), stroke: "white", strokeWidth: 1.6}),
-    Plot.text(regionLabels, {x: "lon", y: "lat", text: (d) => `${(d.short ?? d.region).toUpperCase()}\n${counts.get(d.region) ?? 0} ref${counts.get(d.region) === 1 ? "" : "s"}`,
-      fill: "#8A919C", fontSize: 9, fontWeight: 600, lineHeight: 1.25}),
+    Plot.geo(regions, {fill: "#EDEFF2", stroke: "white", strokeWidth: 1.4}),
     Plot.dot(cities, {x: "lon", y: "lat", r: 1.6, fill: "#9AA1AB"}),
     Plot.text(cities, {x: "lon", y: "lat", text: "name", fill: "#9AA1AB", fontSize: 9, dy: 9}),
     ground ? Plot.link(withDist, {x1: ground.lon, y1: ground.lat, x2: "lon", y2: "lat", stroke: INK, strokeOpacity: 0.28, strokeWidth: 1.2, curve: "linear"}) : null,
@@ -112,27 +100,27 @@ plot.addEventListener("click", () => {
 });
 plot.style.cursor = "pointer";
 
-// Hover card: photo (or initials), name, home town, record
+// Hover card: name, where they're from, two key numbers
 const card = html`<div class="ref-card" style="display:none"></div>`;
-const initials = (n) => n.split(" ").map((w) => w[0]).join("").slice(0, 2);
 plot.addEventListener("input", () => {
   const d = plot.value;
   if (!d) return void (card.style.display = "none");
-  const photo = PHOTOS[d.referee];
-  card.innerHTML = "";
-  card.append(html`<div class="ref-card-top">
-    ${photo ? html`<img src=${photo.src} alt="">` : html`<div class="ref-initials" style="background:${d.pct >= 0 ? CORAL : TEAL}">${initials(d.full_name)}</div>`}
-    <div><div class="ref-name">${d.full_name}</div><div class="ref-from">${where(d)}</div></div></div>
-    <div class="ref-line">${d.matches} Premier League games, ${sign(d.pct)} cards vs expected</div>
-    ${ground ? html`<div class="ref-line">${Math.round(d.miles)} miles from ${ground.stadium}</div>` : ""}
-    <div class="ref-hint">${d.referee === refPick ? "Click again to clear" : "Click to see the grounds they visit most"}</div>
-    ${photo ? html`<div class="ref-credit">Photo: ${photo.credit}</div>` : ""}`);
+  const second = ground ? {value: `${Math.round(d.miles)}`, unit: "miles", label: `from ${ground.stadium}`}
+                        : {value: `${d.matches}`, unit: "", label: "games refereed"};
+  card.style.setProperty("--accent", d.pct >= 0 ? CORAL : TEAL);
+  card.replaceChildren(html`<div class="ref-name">${d.full_name}</div>
+    <div class="ref-from">${where(d)}</div>
+    <div class="ref-stats">
+      <div><div class="ref-value">${sign(d.pct)}</div><div class="ref-label">cards vs expected</div></div>
+      <div><div class="ref-value">${second.value}${second.unit ? html`<span class="ref-unit"> ${second.unit}</span>` : ""}</div><div class="ref-label">${second.label}</div></div>
+    </div>
+    <div class="ref-hint">${d.referee === refPick ? "Click to clear" : "Click to see their grounds"}</div>`);
   card.style.display = "block";
 });
 plot.addEventListener("pointermove", (e) => {
   const box = wrap.getBoundingClientRect();
   const left = e.clientX - box.left + 16, top = e.clientY - box.top + 16;
-  card.style.left = Math.min(left, box.width - 270) + "px";
+  card.style.left = Math.min(left, box.width - 300) + "px";
   card.style.top = top + "px";
 });
 plot.addEventListener("pointerleave", () => (card.style.display = "none"));

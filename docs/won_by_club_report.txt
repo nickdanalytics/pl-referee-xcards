@@ -1,0 +1,53 @@
+FOULS AND PENALTIES WON BY CLUB
+================================
+
+Fouls won: 9,120 side-matches, 10.8 fouls per side, extra variance alpha 0.000.
+Clubs that beat chance after checking all 35: 11.
+Fewest and most fouls won vs expected:
+  Sheffield United        114 games    959 won vs  1212.2 expected   -20.9%  this one 0.000  anyone 0.000  SURVIVES
+  Liverpool               456 games   4470 won vs  4883.5 expected    -8.5%  this one 0.000  anyone 0.000  SURVIVES
+  Brighton                342 games   3400 won vs  3673.8 expected    -7.5%  this one 0.000  anyone 0.000  SURVIVES
+  Man City                456 games   4514 won vs  4810.3 expected    -6.2%  this one 0.000  anyone 0.001  SURVIVES
+  Fulham                  228 games   2291 won vs  2468.8 expected    -7.2%  this one 0.001  anyone 0.013  SURVIVES
+  Brentford               190 games   1944 won vs  2078.2 expected    -6.5%  this one 0.003  anyone 0.111
+  Luton                    38 games    469 won vs   404.5 expected   +15.9%  this one 0.002  anyone 0.048  SURVIVES
+  Swansea                 152 games   1812 won vs  1669.5 expected    +8.5%  this one 0.001  anyone 0.018  SURVIVES
+  Tottenham               456 games   5197 won vs  4944.0 expected    +5.1%  this one 0.001  anyone 0.013  SURVIVES
+  Chelsea                 456 games   5315 won vs  4912.4 expected    +8.2%  this one 0.000  anyone 0.000  SURVIVES
+  Crystal Palace          456 games   5348 won vs  4932.6 expected    +8.4%  this one 0.000  anyone 0.000  SURVIVES
+  Aston Villa             342 games   4424 won vs  3725.8 expected   +18.7%  this one 0.000  anyone 0.000  SURVIVES
+
+Club-seasons (240) that beat chance: 24.
+
+Tottenham by season (fouls won vs expected):
+  2014/15   -10.0%  (392 vs 435)
+  2015/16    -1.1%  (403 vs 407)
+  2016/17    +9.0%  (471 vs 432)
+  2017/18    +4.4%  (407 vs 390)
+  2018/19    -1.4%  (386 vs 391)
+  2019/20    +7.6%  (442 vs 411)
+  2020/21   +18.9%  (494 vs 416)
+  2021/22    +6.4%  (412 vs 387)
+  2022/23    -8.1%  (380 vs 414)
+  2023/24   +24.5%  (530 vs 426)
+  2024/25   +17.0%  (494 vs 422)
+  2025/26    -6.4%  (386 vs 412)
+
+Penalties won: 1156 penalties in 4560 matched matches.
+Clubs that beat chance after checking all 35: 0.
+Fewest and most penalties won vs expected:
+  Burnley                 342 games     23 won vs    35.0 expected   -34.2%  this one 0.043  anyone 0.788
+  Aston Villa             342 games     28 won vs    40.9 expected   -31.5%  this one 0.049  anyone 0.793
+  Tottenham               456 games     52 won vs    65.7 expected   -20.8%  this one 0.096  anyone 0.958
+  Wolves                  304 games     26 won vs    36.0 expected   -27.7%  this one 0.113  anyone 0.969
+  Norwich                 114 games      6 won vs    11.1 expected   -45.9%  this one 0.140  anyone 0.992
+  Huddersfield             76 games      3 won vs     6.8 expected   -55.6%  this one 0.184  anyone 0.996
+  Man City                456 games     92 won vs    82.7 expected   +11.2%  this one 0.322  anyone 1.000
+  Bournemouth             342 games     46 won vs    37.9 expected   +21.4%  this one 0.200  anyone 0.999
+  Brighton                342 games     55 won vs    42.1 expected   +30.5%  this one 0.051  anyone 0.812
+  Brentford               190 games     33 won vs    22.3 expected   +48.1%  this one 0.025  anyone 0.541
+  Leicester               380 games     66 won vs    45.8 expected   +44.2%  this one 0.005  anyone 0.123
+  Crystal Palace          456 games     73 won vs    51.1 expected   +42.9%  this one 0.003  anyone 0.102
+
+Caveat: style. Clubs that dribble and keep the ball draw more fouls; Football-Data has
+no possession data, so 'won fewer fouls than expected' can mean denied OR rarely tackled.

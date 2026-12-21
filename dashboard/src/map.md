@@ -69,10 +69,13 @@ const clubs = ref ? stadiums.filter((g) => !currentOnly || CURRENT_CLUBS.has(g.c
 }).sort((a, b) => a.miles - b.miles) : [];
 // Nudge badges apart where grounds sit close together (London, Merseyside, Manchester), keeping each near its ground
 const W = Math.min(width, 760), H = W * 1.05;
+const k = Math.max(0.7, W / 760); // shrink marks a little on phones
+const touch = matchMedia("(pointer: coarse)").matches;
+const shownCities = W < 500 ? cities.filter((c) => !["Bristol", "Sheffield", "Southampton", "Nottingham"].includes(c.name)) : cities;
 const proj = d3.geoMercator().fitExtent([[10, 10], [W - 10, H - 10]], frame);
 for (const c of clubs) [c.x, c.y] = [c.tx, c.ty] = proj([c.lon, c.lat]);
 const sim = d3.forceSimulation(clubs).force("x", d3.forceX((d) => d.tx).strength(0.25)).force("y", d3.forceY((d) => d.ty).strength(0.25))
-  .force("collide", d3.forceCollide(10.5)).stop();
+  .force("collide", d3.forceCollide(10.5 * k)).stop();
 for (let i = 0; i < 200; ++i) sim.tick();
 for (const c of clubs) [c.blon, c.blat] = proj.invert([c.x, c.y]);
 const dim = (d) => (ref && d.referee !== ref.referee ? 0.12 : 1);
@@ -81,22 +84,22 @@ const plot = Plot.plot({
   width: W,
   height: H,
   projection: {type: "mercator", domain: frame, inset: 10},
-  r: {range: [4, 16], domain: [0, 330]},
+  r: {range: [4 * k, 16 * k], domain: [0, 330]},
   marks: [
     Plot.geo(uk, {fill: "#F1F2F4", stroke: "#D5D9DF", strokeWidth: 0.8}),
     Plot.geo(regions, {fill: "#EDEFF2", stroke: "white", strokeWidth: 1.4}),
-    Plot.dot(cities, {x: "lon", y: "lat", r: 1.6, fill: "#9AA1AB"}),
-    Plot.text(cities, {x: "lon", y: "lat", text: "name", fill: "#9AA1AB", fontSize: 9, dy: 9}),
+    Plot.dot(shownCities, {x: "lon", y: "lat", r: 1.6, fill: "#9AA1AB"}),
+    Plot.text(shownCities, {x: "lon", y: "lat", text: "name", fill: "#9AA1AB", fontSize: 9 * k, dy: 9 * k}),
     ref ? Plot.link(clubs, {x1: ref.lon, y1: ref.lat, x2: "blon", y2: "blat", stroke: INK, strokeOpacity: 0.16, strokeWidth: 1, curve: "linear"}) : null,
     ...["grew_up", "born"].map((b) => Plot.dot(shown.filter((d) => d.basis === b), {x: "lon", y: "lat", r: "matches",
       fill: (d) => (d.pct >= 0 ? CORAL : TEAL), fillOpacity: (d) => dim(d) * (0.35 + 0.65 * Math.min(1, Math.abs(d.pct) / maxAbs)),
       stroke: b === "born" ? INK : "white", strokeOpacity: dim, strokeWidth: 1.5, strokeDasharray: b === "born" ? "2,2" : null})),
-    ref ? Plot.dot([ref], {x: "lon", y: "lat", r: 19, fill: "none", stroke: INK, strokeWidth: 2}) : null,
-    ref ? Plot.dot(clubs, {x: "blon", y: "blat", r: 9, fill: "bg", stroke: "white", strokeWidth: 1.5}) : null,
-    ref ? Plot.text(clubs, {x: "blon", y: "blat", text: "code", fill: "fg", fontWeight: 800, fontSize: 6.5}) : null,
+    ref ? Plot.dot([ref], {x: "lon", y: "lat", r: 19 * k, fill: "none", stroke: INK, strokeWidth: 2}) : null,
+    ref ? Plot.dot(clubs, {x: "blon", y: "blat", r: 9 * k, fill: "bg", stroke: "white", strokeWidth: 1.5}) : null,
+    ref ? Plot.text(clubs, {x: "blon", y: "blat", text: "code", fill: "fg", fontWeight: 800, fontSize: 6.5 * k}) : null,
     // Invisible pointer layer over referees and grounds: drives the hover card below
     Plot.dot([...shown.map((d) => ({...d, kind: "ref"})), ...clubs.map((d) => ({...d, lon: d.blon, lat: d.blat}))], Plot.pointer({x: "lon", y: "lat", maxRadius: 30,
-      r: (d) => (d.kind === "club" ? 9 : d.matches), fill: "none", stroke: INK, strokeWidth: 1}))
+      r: (d) => (d.kind === "club" ? 9 * k : d.matches), fill: "none", stroke: INK, strokeWidth: 1}))
   ]
 });
 // Clicking a referee picks them in the Referee menu; clicking them again, or empty map, clears it
@@ -111,9 +114,8 @@ plot.style.cursor = "pointer";
 // Hover card: a referee (name, where from, two numbers) or, once a referee is picked, a club
 const card = html`<div class="ref-card" style="display:none"></div>`;
 const stat = (value, label, unit = "") => html`<div><div class="ref-value">${value}${unit ? html`<span class="ref-unit"> ${unit}</span>` : ""}</div><div class="ref-label">${label}</div></div>`;
-plot.addEventListener("input", () => {
-  const d = plot.value;
-  if (!d) return void (card.style.display = "none");
+function show(d) {
+  if (!d) return void (card.style.display = touch && ref ? "block" : "none");
   if (d.kind === "club") {
     card.style.setProperty("--accent", d.pct == null ? "#AEB4BE" : d.pct >= 0 ? CORAL : TEAL);
     card.replaceChildren(html`<div class="ref-name">${fullName(d.club)}</div>
@@ -127,17 +129,20 @@ plot.addEventListener("input", () => {
     card.replaceChildren(html`<div class="ref-name">${d.full_name}</div>
       <div class="ref-from">${where(d)}</div>
       <div class="ref-stats">${stat(sign(d.pct), "cards vs expected")}${stat(d.matches, "games refereed")}</div>
-      <div class="ref-hint">${d.referee === refPick ? "Click to clear" : "Click to see every ground"}</div>`);
+      <div class="ref-hint">${d.referee === refPick ? touch ? "Tap again to clear" : "Click to clear" : touch ? "Tap to see every ground" : "Click to see every ground"}</div>`);
   }
   card.style.display = "block";
-});
-plot.addEventListener("pointermove", (e) => {
+}
+plot.addEventListener("input", () => show(plot.value ?? (touch && ref ? {...ref, kind: "ref"} : null)));
+if (touch && ref) show({...ref, kind: "ref"});
+if (!touch) plot.addEventListener("pointermove", (e) => {
   const box = wrap.getBoundingClientRect();
   const left = e.clientX - box.left + 16, top = e.clientY - box.top + 16;
   card.style.left = Math.min(left, box.width - 300) + "px";
   card.style.top = Math.min(top, box.height - 190) + "px";
 });
-plot.addEventListener("pointerleave", () => (card.style.display = "none"));
+if (!touch) plot.addEventListener("pointerleave", () => (card.style.display = "none"));
+if (touch) card.classList.add("ref-card-static");
 const wrap = html`<div style="position:relative">${plot}${card}</div>`;
 display(wrap);
 ```

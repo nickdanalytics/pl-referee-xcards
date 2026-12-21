@@ -164,7 +164,9 @@ Full write-up: [`docs/stage4_findings.md`](docs/stage4_findings.md). Penalties, 
 
 ## Author's perspective
 
-*Placeholder, to be expanded.* I live in London, was born in Watford and support Tottenham Hotspur. I have tried to stop this affecting the analysis (for example, the derby list was fixed before looking at any card data), but readers should know it, especially for results involving Spurs, Arsenal, Chelsea, West Ham and Watford.
+I live in London, was born in Watford and have supported Tottenham Hotspur all my life, and have been lucky (or unlucky) enough to watch them home and away over the years. That's partly why this project exists: every fan has a theory about the officials, and I wanted to see which ones survive contact with the data.
+
+Knowing my bias, I tried to keep it out of the analysis. The derby list was fixed before I looked at any card data, my expectations were written down before the first result came in, and every method choice is logged in the decisions file with its date. Plenty of my hunches didn't survive. VAR hasn't brought more red cards, and the "bogey ref" stories, mine included, look a lot like luck. If you spot anything that looks soft on Spurs or harsh on Arsenal, Chelsea, West Ham or Watford, the code is all here to check.
 
 ## Repository layout
 

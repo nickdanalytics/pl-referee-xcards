@@ -4,7 +4,7 @@ Reports: [`var_espn_report.txt`](var_espn_report.txt), [`kmi_report.txt`](kmi_re
 
 ## In one line
 
-**VAR didn't make games longer. The 2023 added-time rule did.** A VAR review costs about half a minute of stoppage, but the 2023/24 instruction to add back all the time lost added about two minutes a match, a record amount of ball-in-play time, and doubled the goals scored after the 90th minute.
+**VAR adds a little time. The 2023 rulebook added a lot.** A VAR review costs about half a minute of stoppage. Before 2023, referees added a standard allowance for each stoppage, about 30 seconds for a substitution and little for a goal. From 2023, they were told to add the actual time lost at every stoppage, and games got about two minutes longer. Ball-in-play time hit a record, and goals after the 90th minute doubled.
 
 ## Part A: what did VAR really change?
 

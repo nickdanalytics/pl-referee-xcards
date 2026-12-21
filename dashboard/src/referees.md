@@ -4,9 +4,10 @@ title: Referees and clubs
 
 ```js
 import {CORAL, TEAL, GREY, INK} from "./components/common.js";
+import {refName} from "./components/clubs.js";
 
 const refs = (await FileAttachment("data/referees.csv").csv({typed: true}))
-  .map((d) => ({...d, pct: 100 * (d.Shrunk_Ratio - 1), lo: 100 * (d.Shrunk_CI_low - 1), hi: 100 * (d.Shrunk_CI_high - 1),
+  .map((d) => ({...d, Referee: refName(d.Referee), pct: 100 * (d.Shrunk_Ratio - 1), lo: 100 * (d.Shrunk_CI_low - 1), hi: 100 * (d.Shrunk_CI_high - 1),
                 verdict: d.q_value < 0.05 ? (d.Shrunk_Ratio > 1 ? "Stricter than expected" : "More lenient than expected") : "Within the normal range"}))
   .sort((a, b) => b.Shrunk_Ratio - a.Shrunk_Ratio);
 const luck = (await FileAttachment("data/club_var_luck.csv").csv({typed: true})).filter((d) => d.n > 0);
@@ -18,11 +19,11 @@ const verdictColour = {domain: ["Stricter than expected", "Within the normal ran
 
 # The fans matter more than the referee
 
-<p class="lede">Every card judged against what those two teams normally pick up (the xCards baseline). Referees do differ a little, but the clearest effect in the data is the crowd.</p>
+<p class="lede">Every card judged against what those two teams normally pick up (the xCards baseline). Referees do differ a little, but the clearest effect in the data is the crowd. Want your own club? See <a href="./clubs">your club's referees</a>.</p>
 
 ## Away teams get extra cards, until the fans disappear
 
-<p class="caption">How many more cards the away side got than the home side, per match. In the empty-stadium games of 2020 and 2021 the gap all but vanished.</p>
+<p class="caption">How many more cards the away side got than the home side, per match. In the Covid matches played behind closed doors, the gap all but vanished. Referees, it seems, hear the crowd more than they'd like to admit.</p>
 
 ```js
 Plot.plot({
@@ -65,7 +66,9 @@ display(Plot.plot({
 }));
 ```
 
-<div class="small">Read it like this: Mike Dean (+11 %), Graham Scott (−9 %) and Lee Probert (−9 %, only 36 games) are the clear cases. But the spread in between is real too. David Coote (+7 %) and Mark Atkinson (−7 %) are each not quite clear of average on their own, yet compared with each other Coote gave about 15 % more cards in a like-for-like fixture.</div>
+<div class="small">${currentOnly
+  ? "Among the referees still working in 2025/26, none stands out clearly. Stuart Attwell is the strictest (+6 %) and Andy Madley the most lenient (−6 %), both within the normal range. Mike Dean, Graham Scott and Lee Probert, the three clear cases, have all left the Premier League list."
+  : "Read it like this: Mike Dean (+11 %), Graham Scott (−9 %) and Lee Probert (−9 %, only 36 games) are the clear cases. But the spread in between is real too. David Coote (+7 %) and Martin Atkinson (−7 %) are each not quite clear of average on their own, yet compared with each other Coote gave about 15 % more cards in a like-for-like fixture."}</div>
 
 <details class="table-view"><summary>Show the numbers</summary>
 

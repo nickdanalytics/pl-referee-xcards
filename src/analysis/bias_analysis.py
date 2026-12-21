@@ -325,7 +325,8 @@ def referee_team_pairs(sides: pd.DataFrame, mu: np.ndarray, alpha: float, refs: 
     pair = d.groupby(["Referee", "Team"]).agg(
         Matches=("Match_ID", "size"), Cards=("Cards", "sum"), E_raw=("_mu", "sum"),
         Mu2=("_mu", lambda m: np.sum(m ** 2)), V_raw=("_var", "sum"),
-        Home_Games=("Is_Home", "sum")).reset_index()
+        Home_Games=("Is_Home", "sum"), Yellows=("Yellows", "sum"), Reds=("Reds", "sum"),
+        Fouls=("Fouls", "sum"), Last_Match=("MatchDate", "max")).reset_index()
     pair = pair.merge(ref_tot, on="Referee").merge(team_tot, on="Team")
     pair = pair[pair["Matches"] >= min_n].copy()
     if pair.empty:
@@ -344,11 +345,14 @@ def referee_team_pairs(sides: pd.DataFrame, mu: np.ndarray, alpha: float, refs: 
     pair["Cards_per_Match"] = pair["Cards"] / pair["Matches"]
     pair["Expected_per_Match"] = pair["Expected"] / pair["Matches"]
     pair["Pair_Ratio"] = pair["Cards"] / pair["Expected"]
-    pair["z"] = (pair["Cards"] - pair["Expected"]) / np.sqrt(var)
+    pair["Expected_SD"] = np.sqrt(var)
+    pair["z"] = (pair["Cards"] - pair["Expected"]) / pair["Expected_SD"]
     pair["p_value"] = two_sided_p(pair["z"])
     pair["q_value"] = bh_qvalues(pair["p_value"])
     keep = ["Referee", "Team", "Matches", "Home_Games", "Cards", "Expected", "Cards_per_Match",
-            "Expected_per_Match", "Pair_Ratio", "Referee_Strictness_Elsewhere", "Club_Excess_Elsewhere", "z", "p_value", "q_value"]
+            "Expected_per_Match", "Pair_Ratio", "Referee_Strictness_Elsewhere", "Club_Excess_Elsewhere", "z", "p_value", "q_value",
+            # descriptive extras for the dashboard's pick-your-club view (do not change any test)
+            "Yellows", "Reds", "Fouls", "Last_Match", "Expected_SD"]
     return pair[keep].sort_values("p_value")
 
 

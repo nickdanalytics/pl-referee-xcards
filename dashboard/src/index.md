@@ -19,7 +19,7 @@ const s2223 = seasons.find((d) => d.year === 2022), s2324 = seasons.find((d) => 
 // Summer markers: drawn between seasons (2018/19 -> 2019/20 is x = 2018.5)
 const rules = [
   {x: 2018.5, label: "VAR arrives"},
-  {x: 2022.5, label: "Full added-time rule"}
+  {x: 2022.5, label: "2023 added-time rule"}
 ];
 function ruleMarks(yTop) {
   return [
@@ -29,9 +29,9 @@ function ruleMarks(yTop) {
 }
 ```
 
-# VAR didn't make games longer. The 2023 rulebook did.
+# VAR adds a little time. The 2023 rulebook added a lot.
 
-<p class="lede">Twelve Premier League seasons, 4,560 matches, every final whistle. VAR reviews do eat time, but the big jump in stoppage time came four years later, when referees were told to add back <em>all</em> the time lost.</p>
+<p class="lede">Twelve Premier League seasons, 4,560 matches, every final whistle. VAR reviews do eat time, about half a minute each, but games got longer in 2023, not 2019. Before 2023, referees added a standard allowance for each stoppage, about 30 seconds for a substitution and little for a goal. From 2023, they were told to add the actual time lost at every stoppage, and games got about two minutes longer.</p>
 
 <div class="tiles">
   <div class="tile teal"><div class="big">+${Math.round(perReview.estimate * 60)} s</div><div class="what">extra second-half stoppage for each VAR review (2019/20 to 2020/21, likely ${Math.round(perReview.CI_low * 60)} to ${Math.round(perReview.CI_high * 60)} s)</div></div>
@@ -41,7 +41,7 @@ function ruleMarks(yTop) {
 
 ## Second-half stoppage time
 
-<p class="caption">Average minutes added after the 90th minute, from the minute of each match's final whistle. VAR's first season added about a quarter of a minute, no more than an ordinary summer's wobble. The 2023 rule added two.</p>
+<p class="caption">Average minutes added after the 90th minute, from the minute of each match's final whistle. VAR's first season added about a quarter of a minute, no more than an ordinary summer's wobble. The 2023 rule added two. It eased a little from 2024/25, when the first 30 seconds of a goal celebration stopped being added.</p>
 
 ```js
 Plot.plot({
@@ -117,7 +117,7 @@ Plot.plot({
 
 ## Red cards: VAR can only review one kind
 
-<p class="caption">VAR can upgrade or cancel a straight red, but it can't touch a second yellow. If VAR had changed refereeing, straight reds would have moved in 2019/20. They didn't. Both kinds rose in 2023/24, the season of the dissent crackdown, and second yellows more than doubled.</p>
+<p class="caption">VAR can upgrade or cancel a straight red, but it can't touch a second yellow. If VAR had changed refereeing, straight reds would have moved in 2019/20. They didn't. Red cards haven't risen since VAR: both kinds jumped in 2023/24, the season of the dissent crackdown, when second yellows more than doubled, and they've drifted back down since.</p>
 
 ```js
 const reds = seasons.flatMap((d) => [

@@ -19,7 +19,7 @@ const s2223 = seasons.find((d) => d.year === 2022), s2324 = seasons.find((d) => 
 // Summer markers: drawn between seasons (2018/19 -> 2019/20 is x = 2018.5)
 const rules = [
   {x: 2018.5, label: "VAR arrives"},
-  {x: 2022.5, label: "2023 added-time rule"}
+  {x: 2022.5, label: "Every stoppage timed (2023)"}
 ];
 function ruleMarks(yTop) {
   return [
@@ -29,19 +29,23 @@ function ruleMarks(yTop) {
 }
 ```
 
-# VAR adds a little time. The 2023 rulebook added a lot.
+# VAR adds a little time. Timing every stoppage added a lot.
 
-<p class="lede">Twelve Premier League seasons, 4,560 matches, every final whistle. VAR reviews do eat time, about half a minute each, but games got longer in 2023, not 2019. Before 2023, referees added a standard allowance for each stoppage, about 30 seconds for a substitution and little for a goal. From 2023, they were told to add the actual time lost at every stoppage, and games got about two minutes longer.</p>
+<p class="lede">This page covers twelve Premier League seasons (4,560 matches), using the minute each match ended. A VAR review adds about half a minute of stoppage time. The much bigger change came in 2023/24, and it added about two minutes a match.</p>
+
+<div class="fan-note"><p><b>What changed in 2023/24:</b> referees used to add a set allowance for each stoppage, about 30 seconds for a substitution and very little for a goal. Since 2023/24 they add the actual time lost to every goal celebration, substitution, injury, penalty, red card and VAR check.</p></div>
+
+<p class="caption">VAR checks are now timed too, so VAR is part of the two minutes, but by our estimate only a small part. Most of it is goals, substitutions and injuries being timed properly.</p>
 
 <div class="tiles">
   <div class="tile teal"><div class="big">+${Math.round(perReview.estimate * 60)} s</div><div class="what">extra second-half stoppage for each VAR review (2019/20 to 2020/21, likely ${Math.round(perReview.CI_low * 60)} to ${Math.round(perReview.CI_high * 60)} s)</div></div>
-  <div class="tile coral"><div class="big">+${(s2324.Added_2H - s2223.Added_2H).toFixed(1)} min</div><div class="what">second-half stoppage, 2022/23 to 2023/24, the summer of the added-time rule</div></div>
+  <div class="tile coral"><div class="big">+${(s2324.Added_2H - s2223.Added_2H).toFixed(1)} min</div><div class="what">second-half stoppage, 2022/23 to 2023/24, the first season of timing every stoppage</div></div>
   <div class="tile coral"><div class="big">${s2223.Late_Goals.toFixed(2)} → ${s2324.Late_Goals.toFixed(2)}</div><div class="what">goals after the 90th minute per match, same summer</div></div>
 </div>
 
 ## Second-half stoppage time
 
-<p class="caption">Average minutes added after the 90th minute, from the minute of each match's final whistle. VAR's first season added about a quarter of a minute, no more than an ordinary summer's wobble. The 2023 rule added two. It eased a little from 2024/25, when the first 30 seconds of a goal celebration stopped being added.</p>
+<p class="caption">Average stoppage time at the end of the second half. It barely moved when VAR arrived, no more than it often changes from one season to the next. Timing every stoppage then added two minutes in 2023/24. It dropped back a little in 2024/25, when referees stopped adding the first 30 seconds of goal celebrations.</p>
 
 ```js
 Plot.plot({
@@ -70,7 +74,7 @@ Inputs.table(seasons.map((d) => ({Season: d.Season, "Matches": d.Matches, "2nd-h
 
 ## How much football you actually see
 
-<p class="caption">Opta's average ball-in-play time per match. It barely moved when VAR arrived (55:26 to 55:40), then jumped more than three minutes in 2023/24, the most on record. Opta's figures are only published for these seasons, so no line is drawn across the gap before 2016/17.</p>
+<p class="caption">Opta's average ball-in-play time per match. It barely moved when VAR arrived (55:26 to 55:40), then jumped more than three minutes in 2023/24, the most on record. With the real time lost now added back, matches simply run longer, so more football is played. Opta's figures are only published for these seasons, so no line is drawn across the gap before 2016/17.</p>
 
 ```js
 Plot.plot({
@@ -97,9 +101,9 @@ Inputs.table(bip.map((d) => ({Season: d.season, "Ball in play": d.ball_in_play_m
 
 </details>
 
-## Late drama doubled, and that's the rule too
+## More stoppage time, more late goals
 
-<p class="caption">Goals scored after the 90th minute, per match. More stoppage time means more time to score in it.</p>
+<p class="caption">Goals scored after the 90th minute, per match. They doubled in 2023/24, the first season of timing every stoppage: longer stoppage time gives teams more time to score.</p>
 
 ```js
 Plot.plot({
@@ -117,7 +121,7 @@ Plot.plot({
 
 ## Red cards: VAR can only review one kind
 
-<p class="caption">VAR can upgrade or cancel a straight red, but it can't touch a second yellow. If VAR had changed refereeing, straight reds would have moved in 2019/20. They didn't. Red cards haven't risen since VAR: both kinds jumped in 2023/24, the season of the dissent crackdown, when second yellows more than doubled, and they've drifted back down since.</p>
+<p class="caption">VAR can upgrade or cancel a straight red, but it can't touch a second yellow. If VAR had changed refereeing as much as fans often say, straight reds would have moved in 2019/20. They didn't. Red cards haven't risen since VAR: both kinds jumped in 2023/24, the season of the dissent crackdown, when second yellows more than doubled, and they've drifted back down since.</p>
 
 ```js
 const reds = seasons.flatMap((d) => [
@@ -173,4 +177,4 @@ Inputs.table(seasons.map((d) => ({Season: d.Season, "Penalties": d.Pens.toFixed(
 
 </details>
 
-<p class="small">Method: interrupted time series with separate steps for VAR (Aug 2019), empty stadiums (Jun 2020 to May 2021) and the 2023/24 rules, each checked against the jumps across seven ordinary summers. Seasons run August to May; 2019/20 combines the with-crowds and empty-stadium parts. Full write-up and code on <a href="https://github.com/nickdanalytics/pl-referee-xcards">GitHub</a>.</p>
+<p class="small">Method: interrupted time series with separate steps for VAR (Aug 2019), empty stadiums (Jun 2020 to May 2021) and the 2023/24 changes (timing every stoppage and the dissent crackdown), each checked against the jumps across seven ordinary summers. Seasons run August to May; 2019/20 combines the with-crowds and empty-stadium parts. Full write-up and code on <a href="https://github.com/nickdanalytics/pl-referee-xcards">GitHub</a>.</p>

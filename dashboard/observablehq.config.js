@@ -3,7 +3,6 @@
 export default {
   title: "Premier League refereeing, measured",
   pages: [
-    {name: "VAR and stoppage time", path: "/"},
     {name: "Referees and clubs", path: "/referees"},
     {name: "Your club's referees", path: "/clubs"}
   ],

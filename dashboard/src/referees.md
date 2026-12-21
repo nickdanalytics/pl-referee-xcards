@@ -22,7 +22,7 @@ const verdictColour = {domain: ["Stricter than expected", "Within the normal ran
 
 <p class="lede">Every card judged against what those two teams normally pick up (the xCards baseline). Referees do differ a little, but the clearest effect in the data is the crowd. Want your own club? See <a href="./clubs">your club's referees</a>.</p>
 
-## Away teams get extra cards, until the fans disappear
+## Away teams get more cards, except behind closed doors
 
 <p class="caption">How many more cards the away side got than the home side, per match. In the Covid matches played behind closed doors, the gap all but vanished. Referees, it seems, hear the crowd more than they'd like to admit.</p>
 
@@ -41,7 +41,7 @@ Plot.plot({
 })
 ```
 
-## Referees: a real spread, but only three stand out for sure
+## Referees: a real spread, but only three really stand out
 
 <p class="caption">Cards each referee gives compared with what the fixture would normally produce (0 % = exactly as expected). Coral bars are stricter and teal bars more lenient, and the stronger the colour, the bigger the gap. The thin line is the 95 % range. A dark outline marks the three referees who stay clearly different even after allowing for testing 32 referees at once. Referees with 30+ Premier League games, 2015/16 to 2025/26.</p>
 
@@ -70,7 +70,9 @@ Inputs.table(refs.map((d) => ({Referee: d.Referee, Matches: d.Matches, "Cards vs
 
 ## "VAR luck" by club: it's luck
 
-<p class="caption">VAR errors confirmed by the Premier League's Key Match Incidents panel, 2024/25 and 2025/26 (43 errors): errors that went a club's way minus errors against it. Chelsea came out best and Crystal Palace worst, but luck alone makes some club at least this lopsided 86 % of the time. The Big Six got 14 errors in their favour and 8 against, which isn't beyond chance either.</p>
+<p class="caption">Each season, an expert panel reviews every big decision in the Premier League, such as penalties, red cards and goals. It rules on whether VAR got it wrong, either by stepping in when it shouldn't have or by staying out when it should have stepped in. It found 43 VAR errors across 2024/25 and 2025/26. The chart shows errors that went a club's way minus errors that went against it. Chelsea were the luckiest (+4) and Crystal Palace the unluckiest (−4).</p>
+
+<p class="caption">A caveat worth noting, though: if those 43 errors had been handed out completely at random, at least one club would still end up this lucky, and another this unlucky, 86 times out of 100. The Big Six got 14 in their favour and 8 against, which is also well within what chance produces.</p>
 
 ```js
 Plot.plot({

@@ -45,7 +45,7 @@ function ruleMarks(yTop) {
 
 ## Second-half stoppage time
 
-<p class="caption">Average minutes added after the 90th minute, from the minute of each match's final whistle. VAR's first season added about a quarter of a minute, no more than the usual change from one season to the next. Timing every stoppage from 2023/24 added about two minutes. It eased a little from 2024/25, when the first 30 seconds of a goal celebration stopped being added.</p>
+<p class="caption">Average stoppage time at the end of the second half. It barely moved when VAR arrived, no more than it often changes from one season to the next. Timing every stoppage then added two minutes in 2023/24. It dropped back a little in 2024/25, when referees stopped adding the first 30 seconds of goal celebrations.</p>
 
 ```js
 Plot.plot({

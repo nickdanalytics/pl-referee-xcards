@@ -99,10 +99,20 @@ def join(fd: pd.DataFrame, matches: pd.DataFrame, events: pd.DataFrame) -> tuple
     fd = fd.copy()
     fd["Start"] = season_start(fd["MatchDate"])
     m = matches.assign(Start=season_start(matches["date"]))
-    m = m[["game_id", "home_team", "away_team", "Start"]]
+    m = m[["game_id", "date", "home_team", "away_team", "home_goals", "away_goals", "Start"]]
+    n_fd = len(fd)
     fd = fd.merge(m, how="left", left_on=["HomeTeam", "AwayTeam", "Start"],
                   right_on=["home_team", "away_team", "Start"])
-    notes = {"fd_matches": len(fd), "matched": int(fd["game_id"].notna().sum()),
+    # ESPN sometimes lists one fixture twice (e.g. a postponed or abandoned game and
+    # its replay). Keep the ESPN entry whose score matches Football-Data's, then the
+    # one closest in date, so each Football-Data match appears exactly once.
+    fd["_score_ok"] = ((pd.to_numeric(fd["home_goals"], errors="coerce") == fd["FTHG"]) &
+                       (pd.to_numeric(fd["away_goals"], errors="coerce") == fd["FTAG"]))
+    fd["_days"] = (fd["date"] - fd["MatchDate"]).abs().dt.days
+    fd = (fd.sort_values(["Match_ID", "_score_ok", "_days"], ascending=[True, False, True])
+            .drop_duplicates("Match_ID").sort_values(["MatchDate", "Match_ID"]))
+    notes = {"fd_matches": n_fd, "matched": int(fd["game_id"].notna().sum()),
+             "score_mismatches": int((fd["game_id"].notna() & ~fd["_score_ok"]).sum()),
              "source_teams_not_in_fd": sorted(
                  set(m["home_team"]) - set(fd["HomeTeam"]))}
     fd = fd[fd["game_id"].notna()].copy()
@@ -337,7 +347,8 @@ def report(res: dict[str, pd.DataFrame], notes: dict) -> str:
            f"Matched {notes['matched']} of {notes['fd_matches']} matches. "
            f"Penalties {notes['penalties']}, goals after 90' {notes['late_goals']}, "
            f"latest minute recorded {notes['max_minute']}.",
-           f"ESPN team names not matched: {notes['source_teams_not_in_fd'] or 'none'}",
+           f"ESPN team names not matched: {notes['source_teams_not_in_fd'] or 'none'}. "
+           f"Matched games whose ESPN score differs from Football-Data: {notes['score_mismatches']}.",
            f"Survives = Chance_anyone < {SURVIVE_AT:.0%}. Expected penalties allow for team "
            "strength (odds), home/away and season.", ""]
     d = res["pens_droughts"]

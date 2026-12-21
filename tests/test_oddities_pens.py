@@ -84,3 +84,19 @@ def test_null_league_quiet():
     ev["team"] = ev["team"].replace(TEAM_MAP)
     res, _ = run(fd, m, ev, n_sims=SIMS)
     assert sum(int(t["Survives"].sum()) for t in res.values()) <= 2
+
+
+def test_duplicate_espn_fixture_is_counted_once():
+    fd = make_league(seed=13, seasons=range(2014, 2017)).sort_values("MatchDate").reset_index(drop=True)
+    m, ev = fake_espn(fd, plant=False)
+    for col in ("home_team", "away_team"):
+        m[col] = m[col].replace(TEAM_MAP)
+    ev["team"] = ev["team"].replace(TEAM_MAP)
+    dup = m.iloc[:5].copy()                       # e.g. abandoned games listed again
+    dup["game_id"] += 100000
+    dup["home_goals"] += 7
+    dup["date"] -= pd.Timedelta(days=3)
+    res, notes = run(fd, pd.concat([m, dup]), ev, n_sims=50)
+    assert notes["matched"] == notes["fd_matches"] == len(fd)
+    assert notes["score_mismatches"] == 0
+    assert res["pens_droughts"]["Games"].sum() == 2 * len(fd)

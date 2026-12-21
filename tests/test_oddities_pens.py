@@ -99,4 +99,5 @@ def test_duplicate_espn_fixture_is_counted_once():
     res, notes = run(fd, pd.concat([m, dup]), ev, n_sims=50)
     assert notes["matched"] == notes["fd_matches"] == len(fd)
     assert notes["score_mismatches"] == 0
-    assert res["pens_droughts"]["Games"].sum() == 2 * len(fd)
+    # each match gives 2 sides x (won, conceded) = 4 rows in the drought family
+    assert res["pens_droughts"]["Games"].sum() == 4 * len(fd)

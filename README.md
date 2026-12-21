@@ -1,6 +1,6 @@
 # Premier League Referee Discipline: xCards, Club Bias and VAR
 
-> **Status: Stages 1 (core analysis and dashboard) and 2 (VAR) complete.** Stages 3 and 4 are listed under [Future work](#future-work).
+> **Status: Stages 1 (core analysis and dashboard), 2 (VAR) and 3 (machine learning) complete.** Stage 4 is listed under [Future work](#future-work).
 
 Are Premier League referees biased? Rather than counting cards, this project compares every match from **2015/16 to 2025/26** with the cards those two teams would normally pick up, then asks who and what pushes a game above or below that.
 
@@ -15,8 +15,9 @@ Are Premier League referees biased? Rather than counting cards, this project com
 - **Your club's "bogey ref" is probably bad luck.** None of 415 referee-club pairings stands out once chance is accounted for.
 - **The fixture matters more than the referee:** core derbies +15 %, Big Six meetings +14 %, while referees ease off once a team is 3+ goals ahead at half time and a comeback looks unlikely (−18 %).
 - **VAR barely changed how many cards referees give; empty stadiums changed refereeing far more.** The summer VAR arrived looks like any other summer for cards, fouls and home advantage (stoppages and penalties are not in this data). The summer fans left brought the biggest drop of the twelve seasons in home teams' card and goal advantage. Red cards did jump, but in 2023/24 (the dissent crackdown), not in 2019.
+- **Machine learning can't beat a two-line formula at predicting cards.** A Random Forest, gradient boosting and a Poisson model were all tested on four seasons they had never seen, and none reliably beat the xCards baseline. Before kick-off, cards are mostly luck; the teams' card habits and the betting odds carry nearly all the signal. Red cards are a lottery.
 
-**Tools:** Alteryx Designer and KNIME (ETL) · Python (pandas, statsmodels, SciPy, pytest) · Tableau Public · GitHub Codespaces
+**Tools:** Alteryx Designer and KNIME (ETL) · Python (pandas, statsmodels, scikit-learn, SHAP, SciPy, pytest) · Tableau Public · GitHub Codespaces
 
 ## Contents
 
@@ -29,6 +30,7 @@ Are Premier League referees biased? Rather than counting cards, this project com
 - [What I expected (written before results)](#what-i-expected-written-before-results)
 - [First results (Stage 1 bias analysis)](#first-results-stage-1-bias-analysis)
 - [VAR results (Stage 2)](#var-results-stage-2)
+- [Machine learning results (Stage 3)](#machine-learning-results-stage-3)
 - [Author's perspective](#authors-perspective)
 - [Repository layout](#repository-layout)
 - [Getting started](#getting-started)
@@ -79,8 +81,8 @@ Each stage is finished completely, then reviewed, before the next begins.
 |---|---|---|
 | **1. Core** | All 20 clubs; Football-Data CSVs incl. odds; Alteryx ETL; Python schema check and QA script; xCards; bias analysis (count models, mixed effects, Benjamini-Hochberg); one Tableau dashboard | **Complete** ([dashboard](https://public.tableau.com/app/profile/nicholas.dartford/viz/PremierLeagueRefereeBias/RefereeBiasDashboard)) |
 | 2. VAR | Interrupted time series on reds, yellows and home advantage across the three periods | **Complete** ([findings](docs/var_findings.md); monthly table also built in [KNIME](knime/)) |
-| 3. Machine learning | Small Random Forest compared with the count model | Planned |
-| 4. Extensions | FBref penalties; "Did VAR make games longer?" (Opta ball-in-play time per season since 2006/07, stoppage-time goals per match from FBref); full Linear Regression vs Random Forest, recent-form xCards, second dashboard, PGMOL Key Match Incidents validation | Planned |
+| 3. Machine learning | Random Forest and gradient boosting vs xCards and a Poisson model, four-season walk-forward test, card-fest and red-card probabilities, match explanations | **Complete** ([findings](docs/rf_findings.md)) |
+| 4. Extensions | FBref penalties; "Did VAR make games longer?" (Opta ball-in-play time per season since 2006/07, stoppage-time goals per match from FBref); a short Linear Regression vs Random Forest check (Stage 3 already shows trees add little for card counts), recent-form xCards, second dashboard, PGMOL Key Match Incidents validation | Planned |
 
 ## What's already known
 
@@ -119,6 +121,18 @@ Full write-up: [`docs/var_findings.md`](docs/var_findings.md). This is an interr
 - **Red cards** doubled from 2022/23 to 2023/24, the summer of the dissent crackdown. 2022/23 was a record low, though, and by 2025/26 the rate was back to 0.10 a match. Over the long run, reds are becoming rarer.
 - **My expectation of more reds since VAR does not hold up.** Penalties, where VAR should matter most, wait for FBref data in Stage 4.
 
+## Machine learning results (Stage 3)
+
+Full write-up: [`docs/rf_findings.md`](docs/rf_findings.md). Could a Random Forest predict how many cards a match will have, using only what is known before kick-off? Each of four seasons (2022/23 to 2025/26) was predicted by models that had only seen earlier seasons, just as a forecaster would have had to.
+
+- **The Random Forest was no better than xCards.** Nor were gradient boosting or a Poisson model: all were within a whisker of the baseline, and none of the gaps was statistically clear. Measured from "know nothing" to "perfect forecast", xCards already gets about two-thirds of the way. The rest is mostly luck on the day.
+- **Trees can't see a new era coming.** In 2023/24, the dissent crackdown pushed cards to a level the forest had never seen, and it was the worst serious model that season. The Poisson model coped.
+- **The teams' card habits and the betting odds carry nearly all the signal** in every season. Referees and derbies add a little. Rest days, league position and recent form add nothing.
+- **Once the bookies make one side a heavy favourite** (about 70 % to win), the forest expects about 0.2 fewer cards. In a mismatch there is less to fight over.
+- **Card-fests are mildly predictable; red cards are not.** The forest's most likely fifth of matches had 5+ cards 46 % of the time, against 28 % for its least likely fifth. No model beat "about one match in ten" for a red.
+- **Most of the away side's extra cards come from being the underdog.** The raw gap is 17 %. With the odds accounted for, the home effect is about 6 %, in line with Stage 1.
+- **A leakage demonstration:** handing the forest the match's own fouls "improves" it by 7 %, more than any honest model managed. That is why every input is checked in code against a list of things only known after the final whistle.
+
 ## Author's perspective
 
 *Placeholder, to be expanded.* I live in London, was born in Watford and support Tottenham Hotspur. I have tried to stop this affecting the analysis (for example, the derby list was fixed before looking at any card data), but readers should know it, especially for results involving Spurs, Arsenal, Chelsea, West Ham and Watford.
@@ -155,7 +169,7 @@ docs/           decision log and write-ups
 
 ## Future work
 
-Stages 3 and 4 in the [build order](#build-order). This section will be updated as each stage is completed.
+Stage 4 in the [build order](#build-order). This section will be updated as each stage is completed.
 
 ## Licensing and credits
 

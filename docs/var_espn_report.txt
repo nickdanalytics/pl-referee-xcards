@@ -90,6 +90,15 @@ rank 1 = bigger than every normal summer; p = rank / 8
      Crowds return          +22.75%  rank 4 of 8, p = 0.500
      2023/24 rule changes   +28.36%  rank 2 of 8, p = 0.250
 
+CHECK 3: how much stoppage does a VAR review add? (2019/20 and 2020/21 only,
+the seasons ESPN logged reviews; missed reviews make this a lower bound)
+   Each second-half VAR review                                +0.56 min (95% CI +0.38 to +0.74; p = 0.000)
+   Each first-half review (should be ~0)                      +0.09 min (95% CI -0.08 to +0.25; p = 0.316)
+   Each second-half goal                                      -0.03 min (95% CI -0.13 to +0.06; p = 0.493)
+   Each second-half substitution                              +0.16 min (95% CI +0.05 to +0.27; p = 0.005)
+   Each second-half card                                      +0.20 min (95% CI +0.13 to +0.26; p = 0.000)
+   Matches with a 2nd-half review: 252, avg stoppage 5.90 min vs 5.03 without (508 matches)
+
 Season averages per match (no model):
  Season         VAR_Period  Matches  Pens  Home_Pens  Away_Pens  Straight_Reds  Second_Yellows  Added_2H  Late_Goals  Total_Reds_FD
 2014/15            Pre-VAR      380  0.21       0.13       0.08           0.09            0.09      5.07        0.11           0.19

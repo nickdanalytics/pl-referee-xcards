@@ -15,6 +15,7 @@ Are Premier League referees biased? Rather than counting cards, this project com
 - **Your club's "bogey ref" is probably bad luck.** None of 415 referee-club pairings stands out once chance is accounted for.
 - **The fixture matters more than the referee:** core derbies +15 %, Big Six meetings +14 %, while referees ease off once a team is 3+ goals ahead at half time and a comeback looks unlikely (−18 %).
 - **VAR barely changed how many cards referees give; empty stadiums changed refereeing far more.** The summer VAR arrived looks like any other summer for cards, fouls and home advantage (stoppages and penalties are not in this data). The summer fans left brought the biggest drop of the twelve seasons in home teams' card and goal advantage. Red cards did jump, but in 2023/24 (the dissent crackdown), not in 2019.
+- **Almost every "weird stat" about referees is luck.** A scan of twelve seasons for droughts, bogey refs and one-sided referees found just two oddities that beat chance: Chelsea went 100 home league games without conceding a penalty (2016 to 2021), and Jon Moss's games had unusually many goals after the 90th minute. Spurs' away penalty drought is real (58 away games since May 2023) but luck explains it.
 - **Machine learning can't beat a two-line formula at predicting cards.** A Random Forest, gradient boosting and a Poisson model were all tested on four seasons they had never seen, and none reliably beat the xCards baseline. Before kick-off, cards are mostly luck; the teams' card habits and the betting odds carry nearly all the signal. Red cards are a lottery.
 
 **Tools:** Alteryx Designer and KNIME (ETL) · Python (pandas, statsmodels, scikit-learn, SHAP, SciPy, pytest) · Tableau Public · GitHub Codespaces
@@ -31,6 +32,7 @@ Are Premier League referees biased? Rather than counting cards, this project com
 - [First results (Stage 1 bias analysis)](#first-results-stage-1-bias-analysis)
 - [VAR results (Stage 2)](#var-results-stage-2)
 - [Machine learning results (Stage 3)](#machine-learning-results-stage-3)
+- [Oddities hunt](#oddities-hunt)
 - [Author's perspective](#authors-perspective)
 - [Repository layout](#repository-layout)
 - [Getting started](#getting-started)
@@ -43,6 +45,7 @@ Are Premier League referees biased? Rather than counting cards, this project com
 |---|---|---|
 | [Football-Data.co.uk](https://www.football-data.co.uk/) | Match results, fouls, yellow and red cards, referee, betting odds (one CSV per season) | No: download instructions in [`data/raw/README.md`](data/raw/README.md) |
 | Own reference tables | Derby/rivalry list, referee name mapping | Yes: [`data/reference/`](data/reference/) |
+| [ESPN](https://www.espn.co.uk/football/) public match feed | Goals and penalties with the minute (oddities hunt) | No: [`src/download_espn.py`](src/download_espn.py) |
 | FBref (Stage 4 only) | Penalties; second yellow vs straight red | Never committed |
 
 Many thanks to **Football-Data.co.uk** for making this data freely available.
@@ -82,6 +85,7 @@ Each stage is finished completely, then reviewed, before the next begins.
 | **1. Core** | All 20 clubs; Football-Data CSVs incl. odds; Alteryx ETL; Python schema check and QA script; xCards; bias analysis (count models, mixed effects, Benjamini-Hochberg); one Tableau dashboard | **Complete** ([dashboard](https://public.tableau.com/app/profile/nicholas.dartford/viz/PremierLeagueRefereeBias/RefereeBiasDashboard)) |
 | 2. VAR | Interrupted time series on reds, yellows and home advantage across the three periods | **Complete** ([findings](docs/var_findings.md); monthly table also built in [KNIME](knime/)) |
 | 3. Machine learning | Random Forest and gradient boosting vs xCards and a Poisson model, four-season walk-forward test, card-fest and red-card probabilities, match explanations | **Complete** ([findings](docs/rf_findings.md)) |
+| Oddities hunt | Shareable "weird stats" (droughts, bogey refs, one-sided refs, late goals), each tested against luck with 5,000 simulated histories; ESPN penalties and goal minutes | **Complete** ([findings](docs/oddities_findings.md)) |
 | 4. Extensions | FBref penalties; "Did VAR make games longer?" (Opta ball-in-play time per season since 2006/07, stoppage-time goals per match from FBref); a short Linear Regression vs Random Forest check (Stage 3 already shows trees add little for card counts), recent-form xCards, second dashboard, PGMOL Key Match Incidents validation | Planned |
 
 ## What's already known
@@ -133,6 +137,14 @@ Full write-up: [`docs/rf_findings.md`](docs/rf_findings.md). Could a Random Fore
 - **Most of the away side's extra cards come from being the underdog.** The raw gap is 17 %. With the odds accounted for, the home effect is about 6 %, in line with Stage 1.
 - **A leakage demonstration:** handing the forest the match's own fouls "improves" it by 7 %, more than any honest model managed. That is why every input is checked in code against a list of things only known after the final whistle.
 
+## Oddities hunt
+
+Full write-up: [`docs/oddities_findings.md`](docs/oddities_findings.md). Fans love a weird stat. This stage hunted for the most extreme ones (red-card and penalty droughts, bogey referees, one-sided referees, late-goal magnets) and replayed every season 5,000 times in a world where nothing odd happens, to see whether luck alone would throw up something as strange *for some club or referee*.
+
+- **Two oddities survived.** Chelsea went **100 home league games without conceding a penalty** (May 2016 to September 2021); luck does that to any club only about 2 % of the time, even allowing for how good they were. And **Jon Moss's games produced late goals unusually often** (8.7 % of goals after the 90th minute, against about 6 %); that happens to some referee by luck about 3 % of the time.
+- **Everything else is luck.** Stuart Attwell giving 19 of his 23 reds to away sides, Burnley going 119 games without a red, Southampton taking 0.53 points a game under Graham Scott, Spurs' 58 away games (and counting) without a penalty: odd for them, but over twelve seasons some club or referee does something like it most of the time.
+- With about a dozen scans run, one of the two survivors could still be a fluke, so both are flagged for a second-source check before anything is posted.
+
 ## Author's perspective
 
 *Placeholder, to be expanded.* I live in London, was born in Watford and support Tottenham Hotspur. I have tried to stop this affecting the analysis (for example, the derby list was fixed before looking at any card data), but readers should know it, especially for results involving Spurs, Arsenal, Chelsea, West Ham and Watford.
@@ -174,4 +186,4 @@ Stage 4 in the [build order](#build-order). This section will be updated as each
 ## Licensing and credits
 
 - **Code and documentation:** MIT licence (see [`LICENSE`](LICENSE)).
-- **Data:** belongs to its original sources and is not redistributed here. Match data from [Football-Data.co.uk](https://www.football-data.co.uk/).
+- **Data:** belongs to its original sources and is not redistributed here. Match data from [Football-Data.co.uk](https://www.football-data.co.uk/); goal and penalty events from [ESPN](https://www.espn.co.uk/football/).

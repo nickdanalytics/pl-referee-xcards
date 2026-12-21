@@ -45,6 +45,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # so "analysis." imports work when run as a script
 from analysis.oddities import (INPUT_FILE, MIN_PAIR_MATCHES, MIN_REF_MATCHES, N_SIMS,
                                REPO_ROOT, RESULTS_DIR, SURVIVE_AT, TOP_N, chunks,
                                drought_scan, fmt_table, load, pct, tail_chances)
@@ -76,6 +77,9 @@ TEAM_MAP = {
 def load_espn(raw_dir: Path = RAW_DIR) -> tuple[pd.DataFrame, pd.DataFrame]:
     matches = pd.read_csv(raw_dir / "espn_matches.csv")
     events = pd.read_csv(raw_dir / "espn_events.csv")
+    # VAR reviews ("VAR - Penalty Awarded" etc.) are notes about a decision, not the
+    # penalty itself, which ESPN lists separately as scored / saved / missed.
+    events = events[~events["type"].str.startswith("VAR")]
     matches["date"] = pd.to_datetime(matches["date"]).dt.tz_localize(None)
     for col in ("home_team", "away_team"):
         matches[col] = matches[col].replace(TEAM_MAP)

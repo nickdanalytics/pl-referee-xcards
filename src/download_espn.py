@@ -109,7 +109,7 @@ def parse_clock(clock: str | None) -> tuple[int | None, int]:
 def classify(type_text: str | None) -> tuple[str, str] | None:
     """(situation, result) for goals and penalties; None for anything else."""
     t = (type_text or "").lower()
-    if "shootout" in t:
+    if "shootout" in t or t.startswith("var"):    # VAR reviews are notes, not the event itself
         return None
     if "penalty" in t:
         return "Penalty", "Goal" if "scored" in t else "Missed"

@@ -1,28 +1,37 @@
 model,group,seasons_worse,deviance_increase,pct_of_deviance,n_seasons
-Random Forest (all inputs),Team card history (xCards),4,0.030990384067897978,2.5622024503560588,4
-Random Forest (all inputs),Betting odds,4,0.02209574208191889,1.8268171307813053,4
-Random Forest (all inputs),League table and stakes,2,0.004825389275143422,0.3989503388407966,4
-Random Forest (all inputs),Recent card form (last 5),3,0.0030642944430658405,0.25334770661228184,4
-Random Forest (all inputs),Derby / Big Six,4,0.00292195324401589,0.24157931522373524,4
-Random Forest (all inputs),Referee strictness,3,0.002598843267143136,0.21486544253780654,4
-Random Forest (all inputs),Rest days,2,0.0002901454690892258,0.023988454942389707,4
-Random Forest (all inputs),Time of season,2,0.0002891349845737023,0.023904910772816052,4
-Random Forest (all inputs),"Era (VAR, empty stadiums, dissent rule)",1,2.7755575615628914e-17,2.2947570994150284e-15,4
-Gradient boosting (all inputs),Betting odds,4,0.027095448595793825,2.21509578867377,4
-Gradient boosting (all inputs),Team card history (xCards),4,0.02513283901232116,2.0546493503064074,4
-Gradient boosting (all inputs),Referee strictness,3,0.0139392132524155,1.139552735718291,4
-Gradient boosting (all inputs),Derby / Big Six,4,0.012952345389057603,1.0588747266285687,4
-Gradient boosting (all inputs),League table and stakes,3,0.0064018254155403225,0.5233593556369248,4
-Gradient boosting (all inputs),Time of season,3,0.0027846733990371853,0.2276514558240857,4
-Gradient boosting (all inputs),Recent card form (last 5),2,0.0014068321084343364,0.11501075052315962,4
+Random Forest (all inputs),Team card history (xCards),4,0.02884407250783742,2.3847511246039765,4
+Random Forest (all inputs),Betting odds,4,0.023557062157408343,1.9476351842126622,4
+Random Forest (all inputs),League table and stakes,2,0.006614508224945681,0.5468699305153742,4
+Random Forest (all inputs),Recent card form (last 5),3,0.004273078205444868,0.3532867299923246,4
+Random Forest (all inputs),Derby / Big Six,4,0.0037696784666020884,0.311666979764458,4
+Random Forest (all inputs),Referee strictness,3,0.0013155706849245217,0.10876788184183482,4
+Random Forest (all inputs),Time of season,2,0.000917021745064589,0.07581691653405984,4
+Random Forest (all inputs),Rest days,2,0.0001400742705305158,0.011580967773706864,4
+Random Forest (all inputs),"Era (VAR, empty stadiums, dissent rule)",1,2.2204460492503132e-17,1.8358056795320226e-15,4
+Gradient boosting (all inputs),Team card history (xCards),4,0.02755322212871872,2.2525194992044626,4
+Gradient boosting (all inputs),Betting odds,4,0.026197577632555046,2.1416934169650608,4
+Gradient boosting (all inputs),Derby / Big Six,4,0.01603845746188089,1.3111692709214187,4
+Gradient boosting (all inputs),Referee strictness,3,0.013271400041135624,1.0849579491918042,4
+Gradient boosting (all inputs),League table and stakes,2,0.006644779862754751,0.5432212660593192,4
+Gradient boosting (all inputs),Time of season,3,0.0035208345835744718,0.2878337972933011,4
+Gradient boosting (all inputs),Recent card form (last 5),2,0.0008949339650758165,0.073162267462451,4
 Gradient boosting (all inputs),"Era (VAR, empty stadiums, dissent rule)",0,0.0,0.0,4
-Gradient boosting (all inputs),Rest days,2,-0.00055325329047885,-0.045229331763115714,4
-Poisson (all inputs),League table and stakes,4,0.04407701717760118,3.6997019103940656,4
-Poisson (all inputs),Team card history (xCards),4,0.031922064954766634,2.6794491156468285,4
-Poisson (all inputs),Betting odds,4,0.026177345699491664,2.197253400864682,4
-Poisson (all inputs),Derby / Big Six,4,0.02606940465311102,2.1881931304317868,4
-Poisson (all inputs),Time of season,2,0.008502991200929493,0.7137173702881419,4
-Poisson (all inputs),Referee strictness,3,0.004480413314965759,0.3760733997480534,4
-Poisson (all inputs),Recent card form (last 5),3,0.00048791155729220327,0.04095393554749498,4
-Poisson (all inputs),Rest days,2,0.00023581066332677424,0.019793289507001956,4
+Gradient boosting (all inputs),Rest days,1,-0.0014926380724941124,-0.12202552383314676,4
+Poisson (all inputs),League table and stakes,3,0.042566530387487644,3.5729158613179512,4
+Poisson (all inputs),Team card history (xCards),4,0.028824793673187302,2.419472801203961,4
+Poisson (all inputs),Derby / Big Six,4,0.02699014641738711,2.2654776265796555,4
+Poisson (all inputs),Betting odds,4,0.025891942693861473,2.17329746843605,4
+Poisson (all inputs),Time of season,3,0.007023825595108842,0.5895603340805096,4
+Poisson (all inputs),Referee strictness,3,0.005326601299998185,0.44710005956404214,4
+Poisson (all inputs),Recent card form (last 5),2,0.0011893312488617802,0.09982914850556954,4
+Poisson (all inputs),Rest days,2,0.00033052121451502826,0.027743029067502957,4
 Poisson (all inputs),"Era (VAR, empty stadiums, dissent rule)",0,0.0,0.0,4
+Linear Regression (all inputs),Team card history (xCards),4,0.03140323377618366,2.6492899085883046,4
+Linear Regression (all inputs),Derby / Big Six,4,0.0263815342924284,2.2256412531315,4
+Linear Regression (all inputs),Betting odds,4,0.024904107686908164,2.1010002233387937,4
+Linear Regression (all inputs),League table and stakes,3,0.023374724559996035,1.97197595426602,4
+Linear Regression (all inputs),Referee strictness,3,0.006885077875742318,0.5808499680654685,4
+Linear Regression (all inputs),Time of season,2,0.006319911673813711,0.5331705116720258,4
+Linear Regression (all inputs),Recent card form (last 5),2,0.001129754250192644,0.09531013766136583,4
+Linear Regression (all inputs),Rest days,2,0.00036666014154914105,0.03093277016663182,4
+Linear Regression (all inputs),"Era (VAR, empty stadiums, dissent rule)",0,0.0,0.0,4

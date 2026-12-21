@@ -14,6 +14,7 @@ const seasons = bySeason(espnRaw, ["Pens", "Home_Pens", "Away_Pens", "Straight_R
 const perReview = review.find((d) => d.term === "VAR_2H");
 const pre = seasons.filter((d) => d.year <= 2018);
 const avg = (rows, c) => rows.reduce((s, d) => s + d[c], 0) / rows.length;
+const lateBefore = avg(seasons.filter((d) => d.year <= 2022), "Late_Goals"), lateSince = avg(seasons.filter((d) => d.year >= 2023), "Late_Goals");
 const s2223 = seasons.find((d) => d.year === 2022), s2324 = seasons.find((d) => d.year === 2023);
 
 // Summer markers: drawn between seasons (2018/19 -> 2019/20 is x = 2018.5)
@@ -40,7 +41,7 @@ function ruleMarks(yTop) {
 <div class="tiles">
   <div class="tile teal"><div class="eyebrow">VAR</div><div class="big">+${Math.round(perReview.estimate * 60)} s</div><div class="what">extra stoppage time for each VAR review. Total stoppage then jumped from 2023 onwards (see next tile).</div></div>
   <div class="tile coral"><div class="eyebrow">2023 change</div><div class="big">+${(s2324.Added_2H - s2223.Added_2H).toFixed(1)} min</div><div class="what">second-half stoppage, 2022/23 to 2023/24, the first season of the stoppage-time change</div></div>
-  <div class="tile coral"><div class="eyebrow">2023 change</div><div class="big">${s2223.Late_Goals.toFixed(2)} → ${s2324.Late_Goals.toFixed(2)}</div><div class="what">goals after the 90th minute per match, 2022/23 to 2023/24</div></div>
+  <div class="tile coral"><div class="eyebrow">2023 change</div><div class="big">${lateBefore.toFixed(2)} → ${lateSince.toFixed(2)}</div><div class="what">goals after the 90th minute per match, before 2023 vs since</div></div>
 </div>
 
 ## Second-half stoppage time

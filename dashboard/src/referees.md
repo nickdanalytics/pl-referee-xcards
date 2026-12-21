@@ -5,6 +5,7 @@ title: Referees and clubs
 ```js
 import {CORAL, TEAL, GREY, INK} from "./components/common.js";
 import {refName} from "./components/clubs.js";
+import {optaBars} from "./components/opta.js";
 
 const refs = (await FileAttachment("data/referees.csv").csv({typed: true}))
   .map((d) => ({...d, Referee: refName(d.Referee), pct: 100 * (d.Shrunk_Ratio - 1), lo: 100 * (d.Shrunk_CI_low - 1), hi: 100 * (d.Shrunk_CI_high - 1),
@@ -42,7 +43,7 @@ Plot.plot({
 
 ## Referees: a real spread, but only three stand out for sure
 
-<p class="caption">Cards each referee gives compared with what the fixture would normally produce (0 % = exactly as expected). Colour shows how far from normal: deeper coral = stricter, deeper teal = more lenient. The line is the 95 % range. A dark ring marks the three referees who stay clearly different even after allowing for testing 32 referees at once. Referees with 30+ Premier League games, 2015/16 to 2025/26.</p>
+<p class="caption">Cards each referee gives compared with what the fixture would normally produce (0 % = exactly as expected). Coral bars are stricter and teal bars more lenient, and the stronger the colour, the bigger the gap. The thin line is the 95 % range. A dark outline marks the three referees who stay clearly different even after allowing for testing 32 referees at once. Referees with 30+ Premier League games, 2015/16 to 2025/26.</p>
 
 ```js
 const currentOnly = view(Inputs.toggle({label: "Only referees active in 2025/26"}));
@@ -50,20 +51,9 @@ const currentOnly = view(Inputs.toggle({label: "Only referees active in 2025/26"
 
 ```js
 const shown = currentOnly ? refs.filter((d) => new Date(d.Last) >= new Date("2025-08-01")) : refs;
-const shade = d3.scaleDiverging([-12, 0, 12], d3.interpolateRgbBasis([TEAL, "#EEF0F3", CORAL])).clamp(true);
-display(Plot.plot({
-  width,
-  height: 60 + 19 * shown.length, marginLeft: 110, marginRight: 60,
-  x: {label: "Cards vs expected (%)", grid: true, domain: [-20, 20], tickFormat: (d) => (d > 0 ? "+" : "") + d},
-  y: {label: null, domain: shown.map((d) => d.Referee)},
-  marks: [
-    Plot.ruleX([0], {stroke: INK, strokeOpacity: 0.5}),
-    Plot.ruleY(shown, {y: "Referee", x1: "lo", x2: "hi", stroke: "#C9CED6", strokeWidth: 2}),
-    Plot.dot(shown, {y: "Referee", x: "pct", fill: (d) => shade(d.pct), stroke: (d) => d.q_value < 0.05 ? INK : "white", strokeWidth: (d) => d.q_value < 0.05 ? 2.5 : 1.5, r: 7}),
-    Plot.text(shown, {y: "Referee", x: "hi", text: (d) => `${d.pct >= 0 ? "+" : ""}${d.pct.toFixed(0)}%`, dx: 8, textAnchor: "start", fill: "#4B5563", fontSize: 11}),
-    Plot.tip(shown, Plot.pointerY({y: "Referee", x: "pct", title: (d) => `${d.Referee} (${d.Matches} matches)\n${d.pct >= 0 ? "+" : ""}${d.pct.toFixed(1)} % cards vs expected\n95 % range ${d.lo.toFixed(1)} to ${d.hi.toFixed(1)} %\n${d.q_value < 0.05 ? "Clearly different, even after allowing for 32 tests" : "Not clearly different from average on its own"}`}))
-  ]
-}));
+display(optaBars(shown, {y: "Referee", x: "pct", lo: "lo", hi: "hi", n: "Matches", domain: [-24, 24], width, rowH: 28,
+  xLabel: "Cards vs expected (%)", ring: (d) => d.q_value < 0.05,
+  tip: (d) => `${d.Referee} (${d.Matches} matches)\n${d.pct >= 0 ? "+" : ""}${d.pct.toFixed(1)} % cards vs expected\n95 % range ${d.lo.toFixed(1)} to ${d.hi.toFixed(1)} %\n${d.q_value < 0.05 ? "Clearly different, even after allowing for 32 tests" : "Not clearly different from average on its own"}`}));
 ```
 
 <div class="small">${currentOnly

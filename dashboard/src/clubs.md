@@ -5,6 +5,7 @@ title: Your club's referees
 ```js
 import {CORAL, TEAL, INK} from "./components/common.js";
 import {CLUBS, fullName, refName, badge} from "./components/clubs.js";
+import {optaBars} from "./components/opta.js";
 
 const refs = await FileAttachment("data/referees.csv").csv({typed: true});
 const pairs = await FileAttachment("data/club_referees.csv").csv({typed: true});
@@ -62,29 +63,18 @@ const perMatch = (x, n) => (x / n).toFixed(2);
 </div>
 
 ```js
-const shade = d3.scaleDiverging([-40, 0, 40], d3.interpolateRgbBasis([TEAL, "#EEF0F3", CORAL])).clamp(true);
-display(Plot.plot({
-  width,
-  height: 70 + 30 * mine.length, marginLeft: 140, marginRight: 90,
-  x: {label: `Cards vs what ${fullName(club)} would normally get (%)`, grid: true, domain: [-80, 100], tickFormat: (d) => (d > 0 ? "+" : "") + d},
-  y: {label: null, domain: mine.map((d) => d.name)},
-  marks: [
-    Plot.ruleX([0], {stroke: INK, strokeOpacity: 0.5}),
-    Plot.ruleY(mine, {y: "name", x1: (d) => Math.max(-80, d.lo), x2: (d) => Math.min(100, d.hi), stroke: "#C9CED6", strokeWidth: 2}),
-    Plot.dot(mine, {y: "name", x: "pct", fill: (d) => shade(d.pct), stroke: "white", strokeWidth: 1.5, r: 8}),
-    Plot.text(mine, {y: "name", x: (d) => Math.min(100, d.hi), text: (d) => `${sign(d.pct)} · ${d.Matches} games`, dx: 8, textAnchor: "start", fill: "#4B5563", fontSize: 11}),
-    Plot.tip(mine, Plot.pointerY({y: "name", x: "pct", title: (d) => [
+display(optaBars(mine, {y: "name", x: "pct", lo: "lo", hi: "hi", n: "Matches", domain: [-90, 100], width,
+  xLabel: `Cards vs what ${fullName(club)} would normally get (%)`,
+  tip: (d) => [
       `${d.name} and ${fullName(club)}: ${d.Matches} games, last ${d.Last_Match ? new Date(d.Last_Match).toLocaleDateString("en-GB", {month: "short", year: "numeric"}) : "2025/26 or earlier"}`,
       `${d.Cards} cards, about ${Math.round(d.expectedForClub)} expected (${sign(d.pct)})`,
       hasSplit ? `${d.Yellows} yellows, ${d.Reds} red${d.Reds === 1 ? "" : "s"}, ${d.Fouls} fouls given against them` : null,
       `Likely range ${sign(d.lo)} to ${sign(d.hi)}`,
       `With other clubs: ${sign(d.general)} overall`
-    ].filter(Boolean).join("\n")}))
-  ]
-}));
+    ].filter(Boolean).join("\n")}));
 ```
 
-<p class="caption">The dot is the result, and the grey line is its likely range. With only 10 or 20 games, that range is wide. Colour shows how far from normal: deeper coral means tougher, deeper teal means more lenient.</p>
+<p class="caption">Coral bars mean more cards than normal and teal bars fewer, and the stronger the colour, the bigger the gap. The thin line is the likely range: with only 10 or 20 games, it's wide.</p>
 
 <div class="fan-note">
 <p><b>Your club's "bogey ref" probably isn't out to get you.</b> We checked 415 referee–club pairings with at least eight games together. Test that many and some will look harsh purely by coincidence, like a coin landing heads five times in a row. About 20 would look suspicious by luck alone, and we found 17. None stands out once that's allowed for, including every pairing on this page.</p>

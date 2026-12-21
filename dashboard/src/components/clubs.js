@@ -47,7 +47,9 @@ export const REF_NAMES = {
   "T Robinson": "Tim Robinson", "R Jones": "Rob Jones", "C Kavanagh": "Chris Kavanagh", "P Tierney": "Paul Tierney",
   "S Barrott": "Sam Barrott", "S Hooper": "Simon Hooper", "T Harrington": "Tony Harrington", "J Gillett": "Jarred Gillett",
   "M Oliver": "Michael Oliver", "A Madley": "Andy Madley", "M Dean": "Mike Dean", "G Scott": "Graham Scott",
-  "L Probert": "Lee Probert", "D Coote": "David Coote", "M Atkinson": "Martin Atkinson"
+  "L Probert": "Lee Probert", "D Coote": "David Coote", "M Atkinson": "Martin Atkinson", "J Moss": "Jon Moss", "K Friend": "Kevin Friend", "R Madley": "Bobby Madley",
+  "R East": "Roger East", "M Jones": "Mike Jones", "N Swarbrick": "Neil Swarbrick", "M Clattenburg": "Mark Clattenburg",
+  "L Mason": "Lee Mason", "A Marriner": "Andre Marriner"
 };
 export const refName = (r) => REF_NAMES[r] ?? r;
 

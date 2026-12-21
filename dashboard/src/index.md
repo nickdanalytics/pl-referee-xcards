@@ -19,7 +19,7 @@ const s2223 = seasons.find((d) => d.year === 2022), s2324 = seasons.find((d) => 
 // Summer markers: drawn between seasons (2018/19 -> 2019/20 is x = 2018.5)
 const rules = [
   {x: 2018.5, label: "VAR arrives"},
-  {x: 2022.5, label: "Exact timekeeping (2023)"}
+  {x: 2022.5, label: "Every stoppage timed (2023)"}
 ];
 function ruleMarks(yTop) {
   return [
@@ -29,19 +29,23 @@ function ruleMarks(yTop) {
 }
 ```
 
-# VAR adds a little time. Exact timekeeping added a lot.
+# VAR adds a little time. Timing every stoppage added a lot.
 
-<p class="lede">This page covers twelve Premier League seasons (4,560 matches), using the minute each match ended. A VAR review adds about half a minute of stoppage time, but the big change came in 2023/24. Until then, referees added a standard allowance for each stoppage, about 30 seconds for a substitution and very little for a goal. From 2023/24 they were told to add the actual time lost at every stoppage, VAR checks included, and second-half stoppage time grew by about two minutes a match. VAR is part of that, but only a small part. By our estimate, most of the extra time comes from goals, substitutions and injuries now being timed properly.</p>
+<p class="lede">This page covers twelve Premier League seasons (4,560 matches), using the minute each match ended. A VAR review adds about half a minute of stoppage time. The much bigger change came in 2023/24, and it added about two minutes a match.</p>
+
+<div class="fan-note"><p><b>What changed in 2023/24:</b> referees used to add a set allowance for each stoppage, about 30 seconds for a substitution and very little for a goal. Since 2023/24 they add the actual time lost to every goal celebration, substitution, injury, penalty, red card and VAR check.</p></div>
+
+<p class="caption">VAR checks are now timed too, so VAR is part of the two minutes, but by our estimate only a small part. Most of it is goals, substitutions and injuries being timed properly.</p>
 
 <div class="tiles">
   <div class="tile teal"><div class="big">+${Math.round(perReview.estimate * 60)} s</div><div class="what">extra second-half stoppage for each VAR review (2019/20 to 2020/21, likely ${Math.round(perReview.CI_low * 60)} to ${Math.round(perReview.CI_high * 60)} s)</div></div>
-  <div class="tile coral"><div class="big">+${(s2324.Added_2H - s2223.Added_2H).toFixed(1)} min</div><div class="what">second-half stoppage, 2022/23 to 2023/24, the first season of exact timekeeping</div></div>
+  <div class="tile coral"><div class="big">+${(s2324.Added_2H - s2223.Added_2H).toFixed(1)} min</div><div class="what">second-half stoppage, 2022/23 to 2023/24, the first season of timing every stoppage</div></div>
   <div class="tile coral"><div class="big">${s2223.Late_Goals.toFixed(2)} → ${s2324.Late_Goals.toFixed(2)}</div><div class="what">goals after the 90th minute per match, same summer</div></div>
 </div>
 
 ## Second-half stoppage time
 
-<p class="caption">Average minutes added after the 90th minute, from the minute of each match's final whistle. VAR's first season added about a quarter of a minute, no more than the usual change from one season to the next. The switch to exact timekeeping in 2023/24 added about two minutes. It eased a little from 2024/25, when the first 30 seconds of a goal celebration stopped being added.</p>
+<p class="caption">Average minutes added after the 90th minute, from the minute of each match's final whistle. VAR's first season added about a quarter of a minute, no more than the usual change from one season to the next. Timing every stoppage from 2023/24 added about two minutes. It eased a little from 2024/25, when the first 30 seconds of a goal celebration stopped being added.</p>
 
 ```js
 Plot.plot({
@@ -99,7 +103,7 @@ Inputs.table(bip.map((d) => ({Season: d.season, "Ball in play": d.ball_in_play_m
 
 ## More stoppage time, more late goals
 
-<p class="caption">Goals scored after the 90th minute, per match. They doubled in 2023/24, the first season of exact timekeeping: longer stoppage time gives teams more time to score.</p>
+<p class="caption">Goals scored after the 90th minute, per match. They doubled in 2023/24, the first season of timing every stoppage: longer stoppage time gives teams more time to score.</p>
 
 ```js
 Plot.plot({
@@ -173,4 +177,4 @@ Inputs.table(seasons.map((d) => ({Season: d.Season, "Penalties": d.Pens.toFixed(
 
 </details>
 
-<p class="small">Method: interrupted time series with separate steps for VAR (Aug 2019), empty stadiums (Jun 2020 to May 2021) and the 2023/24 changes (exact timekeeping and the dissent crackdown), each checked against the jumps across seven ordinary summers. Seasons run August to May; 2019/20 combines the with-crowds and empty-stadium parts. Full write-up and code on <a href="https://github.com/nickdanalytics/pl-referee-xcards">GitHub</a>.</p>
+<p class="small">Method: interrupted time series with separate steps for VAR (Aug 2019), empty stadiums (Jun 2020 to May 2021) and the 2023/24 changes (timing every stoppage and the dissent crackdown), each checked against the jumps across seven ordinary summers. Seasons run August to May; 2019/20 combines the with-crowds and empty-stadium parts. Full write-up and code on <a href="https://github.com/nickdanalytics/pl-referee-xcards">GitHub</a>.</p>

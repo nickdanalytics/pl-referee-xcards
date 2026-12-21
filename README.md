@@ -1,24 +1,26 @@
 # Premier League Referee Discipline: xCards, Club Bias and VAR
 
-> **Status: Stages 1 (core analysis and dashboard), 2 (VAR) and 3 (machine learning) complete.** Stage 4 is listed under [Future work](#future-work).
+> **Status: all four stages complete** (core analysis and dashboard, VAR, machine learning, extensions), plus the oddities hunt.
 
 Are Premier League referees biased? Rather than counting cards, this project compares every match from **2015/16 to 2025/26** with the cards those two teams would normally pick up, then asks who and what pushes a game above or below that.
 
 [![Referee bias dashboard](docs/img/dashboard.png)](https://public.tableau.com/app/profile/nicholas.dartford/viz/PremierLeagueRefereeBias/RefereeBiasDashboard)
 
-**[Explore the interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/nicholas.dartford/viz/PremierLeagueRefereeBias/RefereeBiasDashboard)** (pick your club to see its referees).
+**[Explore the interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/nicholas.dartford/viz/PremierLeagueRefereeBias/RefereeBiasDashboard)** (pick your club to see its referees), or the **[VAR and stoppage-time dashboard](https://nickdanalytics.github.io/pl-referee-xcards/)** (Observable).
 
 ## Key findings
 
+- **VAR didn't make games longer. The 2023 added-time rule did.** A VAR review adds about half a minute of stoppage, and VAR's first season looks like any other. The 2023/24 instruction to add back all lost time added about two minutes a match, a record 58 minutes of ball in play, and doubled the goals scored after the 90th minute. Penalties and straight reds (the reds VAR can review) did not rise with VAR either.
 - **Away teams get about 8 % more cards than normal, except in Covid's empty stadiums**, where the gap vanished completely. That points squarely at the crowd.
 - **Referees really do differ, but only one stands out as strict.** Of 32 referees, Mike Dean was the only one clearly stricter than expected (+11 %). G Scott and L Probert were more lenient (Probert on just 36 matches, so treat that one as tentative).
 - **Your club's "bogey ref" is probably bad luck.** None of 415 referee-club pairings stands out once chance is accounted for.
 - **The fixture matters more than the referee:** core derbies +15 %, Big Six meetings +14 %, while referees ease off once a team is 3+ goals ahead at half time and a comeback looks unlikely (−18 %).
-- **VAR barely changed how many cards referees give; empty stadiums changed refereeing far more.** The summer VAR arrived looks like any other summer for cards, fouls and home advantage (stoppages and penalties are not in this data). The summer fans left brought the biggest drop of the twelve seasons in home teams' card and goal advantage. Red cards did jump, but in 2023/24 (the dissent crackdown), not in 2019.
+- **VAR barely changed how many cards referees give; empty stadiums changed refereeing far more.** The summer VAR arrived looks like any other summer for cards, fouls and home advantage (Stage 4 adds stoppages and penalties). The summer fans left brought the biggest drop of the twelve seasons in home teams' card and goal advantage. Red cards did jump, but in 2023/24 (the dissent crackdown), not in 2019.
+- **"VAR luck" by club is luck.** In the Premier League's own panel verdicts on 43 VAR errors (2024/25 and 2025/26), no club, the Big Six included, is more favoured than chance allows, and errors helped away sides as often as home sides.
 - **Almost every "weird stat" about referees is luck.** A scan of twelve seasons for droughts, bogey refs and one-sided referees found just two oddities that beat chance: Chelsea went 100 home league games without conceding a penalty (2016 to 2021), and Jon Moss's games had unusually many goals after the 90th minute. Spurs' away penalty drought is real (58 away games since May 2023) but luck explains it.
 - **Machine learning can't beat a two-line formula at predicting cards.** A Random Forest, gradient boosting and a Poisson model were all tested on four seasons they had never seen, and none reliably beat the xCards baseline. Before kick-off, cards are mostly luck; the teams' card habits and the betting odds carry nearly all the signal. Red cards are a lottery.
 
-**Tools:** Alteryx Designer and KNIME (ETL) · Python (pandas, statsmodels, scikit-learn, SHAP, SciPy, pytest) · Tableau Public · GitHub Codespaces
+**Tools:** Alteryx Designer and KNIME (ETL) · Python (pandas, statsmodels, scikit-learn, SHAP, SciPy, pytest) · Tableau Public · Observable Framework and Plot (GitHub Pages, GitHub Actions) · GitHub Codespaces
 
 ## Contents
 
@@ -33,6 +35,7 @@ Are Premier League referees biased? Rather than counting cards, this project com
 - [VAR results (Stage 2)](#var-results-stage-2)
 - [Machine learning results (Stage 3)](#machine-learning-results-stage-3)
 - [Oddities hunt](#oddities-hunt)
+- [Stage 4 results](#stage-4-results)
 - [Author's perspective](#authors-perspective)
 - [Repository layout](#repository-layout)
 - [Getting started](#getting-started)
@@ -45,8 +48,9 @@ Are Premier League referees biased? Rather than counting cards, this project com
 |---|---|---|
 | [Football-Data.co.uk](https://www.football-data.co.uk/) | Match results, fouls, yellow and red cards, referee, betting odds (one CSV per season) | No: download instructions in [`data/raw/README.md`](data/raw/README.md) |
 | Own reference tables | Derby/rivalry list, referee name mapping | Yes: [`data/reference/`](data/reference/) |
-| [ESPN](https://www.espn.co.uk/football/) public match feed | Goals and penalties with the minute (oddities hunt) | No: [`src/download_espn.py`](src/download_espn.py) |
-| FBref (Stage 4 only) | Penalties; second yellow vs straight red | Never committed |
+| [ESPN](https://www.espn.co.uk/football/) public match feed | Goals, penalties, red-card types and the final-whistle minute (oddities hunt, Stage 4) | No: [`src/download_espn.py`](src/download_espn.py) |
+| [Opta / The Analyst](https://theanalyst.com/) articles | Season ball-in-play time and match length (Stage 4) | Six figures plus a chart, with sources: [`data/reference/opta_ball_in_play.csv`](data/reference/opta_ball_in_play.csv) |
+| Key Match Incidents panel verdicts, as reported by ESPN and GiveMeSport | VAR and referee errors by club and referee, 2024/25 and 2025/26 (Stage 4) | Hand-copied counts: [`data/reference/kmi/`](data/reference/kmi/) |
 
 Many thanks to **Football-Data.co.uk** for making this data freely available.
 
@@ -86,7 +90,7 @@ Each stage is finished completely, then reviewed, before the next begins.
 | 2. VAR | Interrupted time series on reds, yellows and home advantage across the three periods | **Complete** ([findings](docs/var_findings.md); monthly table also built in [KNIME](knime/)) |
 | 3. Machine learning | Random Forest and gradient boosting vs xCards and a Poisson model, four-season walk-forward test, card-fest and red-card probabilities, match explanations | **Complete** ([findings](docs/rf_findings.md)) |
 | Oddities hunt | Shareable "weird stats" (droughts, bogey refs, one-sided refs, late goals), each tested against luck with 5,000 simulated histories; ESPN penalties and goal minutes | **Complete** ([findings](docs/oddities_findings.md)) |
-| 4. Extensions | FBref penalties; "Did VAR make games longer?" (Opta ball-in-play time per season since 2006/07, stoppage-time goals per match from FBref); a short Linear Regression vs Random Forest check (Stage 3 already shows trees add little for card counts), recent-form xCards, second dashboard, PGMOL Key Match Incidents validation | Planned |
+| 4. Extensions | "What did VAR really change?" (penalties, straight reds vs second yellows, stoppage time, late goals, time per VAR review, Opta ball in play) from ESPN's feed; Key Match Incidents panel check; Linear Regression vs Random Forest; recent-form xCards; second dashboard (Observable Framework on GitHub Pages). FBref was dropped: it lost its Opta data in 2026 | **Complete** ([findings](docs/stage4_findings.md); [dashboard](https://nickdanalytics.github.io/pl-referee-xcards/)) |
 
 ## What's already known
 
@@ -123,7 +127,7 @@ Full write-up: [`docs/var_findings.md`](docs/var_findings.md). This is an interr
 - **Empty stadiums:** the away side's extra cards almost vanished, and home teams' goal advantage fell from about 0.3 goals a match to zero. On both measures this was the biggest change of any summer in the data.
 - **VAR:** no clear change in yellows, reds, fouls or home advantage. A first model said yellows rose 15 %, but the placebo check put the same-sized "jumps" at fake dates in 2016 and 2017. Yellow rates swing that much between ordinary seasons.
 - **Red cards** doubled from 2022/23 to 2023/24, the summer of the dissent crackdown. 2022/23 was a record low, though, and by 2025/26 the rate was back to 0.10 a match. Over the long run, reds are becoming rarer.
-- **My expectation of more reds since VAR does not hold up.** Penalties, where VAR should matter most, wait for FBref data in Stage 4.
+- **My expectation of more reds since VAR does not hold up.** Stage 4 tested penalties, where VAR should matter most, with ESPN data: no VAR change there either.
 
 ## Machine learning results (Stage 3)
 
@@ -145,6 +149,17 @@ Full write-up: [`docs/oddities_findings.md`](docs/oddities_findings.md). Fans lo
 - **Everything else is luck.** Stuart Attwell giving 19 of his 23 reds to away sides, Burnley going 119 games without a red, Southampton taking 0.53 points a game under Graham Scott, Spurs' 58 away games (and counting) without a penalty: odd for them, but over twelve seasons some club or referee does something like it most of the time.
 - With about a dozen scans run, one of the two survivors could still be a fluke, so both are flagged for a second-source check before anything is posted.
 
+## Stage 4 results
+
+Full write-up: [`docs/stage4_findings.md`](docs/stage4_findings.md). Penalties, red-card types and the minute of every final whistle come from ESPN's match feed, tested with the same interrupted time series as Stage 2.
+
+- **Games got longer because of the 2023 rule, not VAR.** Second-half stoppage averaged 5.1 minutes before VAR and 5.6 in VAR's first season, an ordinary-sized change. Then it reached 8.1 minutes in 2023/24, when referees were told to add back all the time lost. That was the biggest jump of any summer. Opta's ball-in-play time tells the same story: 55:26 before VAR, 55:40 with it, 58:11 in 2023/24.
+- **A VAR review adds about 34 seconds** of stoppage (2019/20 and 2020/21, allowing for goals, substitutions and cards). Before 2023, goal celebrations added almost nothing, which is exactly what the new rule fixed.
+- **Goals after the 90th minute doubled** in 2023/24 (0.12 to 0.26 a match). More stoppage means more time to score in it.
+- **No VAR rise in penalties or straight reds.** VAR can review straight reds but not second yellows. Neither changed in 2019. Both rose in 2023/24, with second yellows (the dissent crackdown) more than doubling.
+- **The official verdicts don't show bias.** In 43 VAR errors confirmed by the Key Match Incidents panel, the Big Six got 14 for and 8 against, and home sides 8 against 10 for away sides. Neither is beyond chance. Referees don't differ in panel accuracy more than luck allows.
+- **Linear Regression matched every other model and beat the Random Forest.** Recent form makes the xCards baseline worse, not better. The baseline stays as it is.
+
 ## Author's perspective
 
 *Placeholder, to be expanded.* I live in London, was born in Watford and support Tottenham Hotspur. I have tried to stop this affecting the analysis (for example, the derby list was fixed before looking at any card data), but readers should know it, especially for results involving Spurs, Arsenal, Chelsea, West Ham and Watford.
@@ -165,6 +180,7 @@ results/        aggregated analysis tables (e.g. results/bias/)
 tests/          pytest tests for the Python code
 notebooks/      exploration and analysis notebooks
 tableau/        notes and links for Tableau Public dashboards
+dashboard/      Observable Framework dashboard (Stage 4), published by .github/workflows/
 docs/           decision log and write-ups
 .devcontainer/  GitHub Codespaces setup (Python 3.12 + packages)
 ```
@@ -181,9 +197,11 @@ docs/           decision log and write-ups
 
 ## Future work
 
-Stage 4 in the [build order](#build-order). This section will be updated as each stage is completed.
+- A per-club VAR decisions table across all VAR seasons, if a complete free source appears (ESPN's feed stopped logging reviews after 2021/22).
+- 2023/24 Key Match Incidents verdicts (behind a paywall at the time of writing).
+- Social media posts built on the findings above.
 
 ## Licensing and credits
 
 - **Code and documentation:** MIT licence (see [`LICENSE`](LICENSE)).
-- **Data:** belongs to its original sources and is not redistributed here. Match data from [Football-Data.co.uk](https://www.football-data.co.uk/); goal and penalty events from [ESPN](https://www.espn.co.uk/football/).
+- **Data:** belongs to its original sources and is not redistributed here. Match data from [Football-Data.co.uk](https://www.football-data.co.uk/); goal, penalty, card and final-whistle events from [ESPN](https://www.espn.co.uk/football/); ball-in-play figures from Opta via [The Analyst](https://theanalyst.com/); Key Match Incidents verdicts as reported by [ESPN](https://www.espn.co.uk/football/) and [GiveMeSport](https://www.givemesport.com/).

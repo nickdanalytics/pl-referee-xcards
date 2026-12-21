@@ -4,9 +4,9 @@
 
 Are Premier League referees biased? Rather than counting cards, this project compares every match from **2015/16 to 2025/26** with the cards those two teams would normally pick up, then asks who and what pushes a game above or below that.
 
-[![Referee bias dashboard](docs/img/dashboard.png)](https://public.tableau.com/app/profile/nicholas.dartford/viz/PremierLeagueRefereeBias/RefereeBiasDashboard)
+[![VAR and stoppage-time dashboard: VAR didn't make games longer, the 2023 rulebook did](docs/img/dashboard_var.png)](https://nickdanalytics.github.io/pl-referee-xcards/)
 
-**[Explore the interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/nicholas.dartford/viz/PremierLeagueRefereeBias/RefereeBiasDashboard)** (pick your club to see its referees), or the **[VAR and stoppage-time dashboard](https://nickdanalytics.github.io/pl-referee-xcards/)** (Observable).
+**[Explore the interactive dashboard](https://nickdanalytics.github.io/pl-referee-xcards/)** (VAR and stoppage time, referees and clubs), or the earlier **[Tableau Public dashboard](https://public.tableau.com/app/profile/nicholas.dartford/viz/PremierLeagueRefereeBias/RefereeBiasDashboard)** (pick your club to see its referees).
 
 ## Key findings
 

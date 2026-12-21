@@ -26,6 +26,7 @@ const verdictColour = {domain: ["Stricter than expected", "Within the normal ran
 
 ```js
 Plot.plot({
+  width,
   height: 340, marginLeft: 130,
   x: {label: "Away cards minus home cards, per match", grid: true, domain: [-0.1, 0.45]},
   y: {label: null, domain: gap.map((d) => d.label)},
@@ -44,6 +45,7 @@ Plot.plot({
 
 ```js
 Plot.plot({
+  width,
   height: 640, marginLeft: 110,
   x: {label: "Cards vs expected (%)", grid: true, domain: [-20, 20]},
   y: {label: null, domain: refs.map((d) => d.Referee)},
@@ -71,6 +73,7 @@ Inputs.table(refs.map((d) => ({Referee: d.Referee, Matches: d.Matches, "Cards vs
 
 ```js
 Plot.plot({
+  width,
   height: 560, marginLeft: 110,
   x: {label: "VAR errors in favour minus against", grid: true, domain: [-4.5, 4.5]},
   y: {label: null, domain: luck.map((d) => d.club)},

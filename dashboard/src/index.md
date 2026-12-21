@@ -45,6 +45,7 @@ function ruleMarks(yTop) {
 
 ```js
 Plot.plot({
+  width,
   height: 320, marginTop: 30,
   x: seasonAxis,
   y: {label: "Minutes", domain: [4, 9], grid: true},
@@ -52,7 +53,8 @@ Plot.plot({
     ...ruleMarks(8.9),
     Plot.lineY(seasons, {x: "year", y: "Added_2H", stroke: CORAL, strokeWidth: 2}),
     Plot.dot(seasons, {x: "year", y: "Added_2H", fill: CORAL, stroke: "white", strokeWidth: 2, r: 4.5}),
-    Plot.text(seasons.filter((d) => d.year === 2023 || d.year === 2014), {x: "year", y: "Added_2H", text: (d) => `${d.Added_2H.toFixed(1)} min`, dy: -14, fill: INK, fontWeight: 600}),
+    Plot.text(seasons.filter((d) => d.year === 2023), {x: "year", y: "Added_2H", text: (d) => `${d.Added_2H.toFixed(1)} min`, dy: -14, fill: INK, fontWeight: 600}),
+    Plot.text(seasons.filter((d) => d.year === 2014), {x: "year", y: "Added_2H", text: (d) => `${d.Added_2H.toFixed(1)} min`, dy: -14, dx: 14, fill: INK, fontWeight: 600}),
     Plot.tip(seasons, Plot.pointerX({x: "year", y: "Added_2H", title: (d) => `${d.Season}\n${d.Added_2H.toFixed(2)} min of second-half stoppage\n${d.Matches} matches`}))
   ]
 })
@@ -72,6 +74,7 @@ Inputs.table(seasons.map((d) => ({Season: d.Season, "Matches": d.Matches, "2nd-h
 
 ```js
 Plot.plot({
+  width,
   height: 300, marginTop: 30,
   x: seasonAxis,
   y: {label: "Minutes of ball in play", domain: [54, 59], grid: true},
@@ -100,6 +103,7 @@ Inputs.table(bip.map((d) => ({Season: d.season, "Ball in play": d.ball_in_play_m
 
 ```js
 Plot.plot({
+  width,
   height: 280, marginTop: 30,
   x: seasonAxis,
   y: {label: "Goals after 90' per match", domain: [0, 0.32], grid: true},
@@ -121,6 +125,7 @@ const reds = seasons.flatMap((d) => [
   {year: d.year, Season: d.Season, kind: "Second yellow", value: d.Second_Yellows}
 ]);
 display(Plot.plot({
+  width,
   height: 300, marginTop: 30, marginRight: 100,
   x: seasonAxis,
   y: {label: "Per match", domain: [0, 0.1], grid: true},
@@ -145,6 +150,7 @@ const pens = seasons.flatMap((d) => [
   {year: d.year, Season: d.Season, side: "Away side", value: d.Away_Pens}
 ]);
 display(Plot.plot({
+  width,
   height: 300, marginTop: 30, marginRight: 90,
   x: seasonAxis,
   y: {label: "Penalties per match", domain: [0, 0.2], grid: true},

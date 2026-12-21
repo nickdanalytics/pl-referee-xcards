@@ -7,6 +7,7 @@ requests>=2.31
 scipy>=1.11
 statsmodels>=0.14
 scikit-learn>=1.4
+shap>=0.46        # explains single Random Forest predictions (Stage 3)
 
 # Notebooks
 ipykernel>=6.29

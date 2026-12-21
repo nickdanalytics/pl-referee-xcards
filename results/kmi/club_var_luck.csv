@@ -1,0 +1,24 @@
+club,var_for,var_against,n,net,p_value
+Chelsea,4,0,4,4,0.125
+Newcastle,3,0,3,3,0.25
+Arsenal,3,1,4,2,0.625
+Ipswich,2,0,2,2,0.5
+Tottenham,2,0,2,2,0.5
+Everton,4,3,7,1,1.0
+Wolves,3,2,5,1,1.0
+Southampton,1,0,1,1,1.0
+Bournemouth,4,4,8,0,1.0
+Brighton,3,3,6,0,1.0
+Liverpool,2,2,4,0,1.0
+Nott'm Forest,2,2,4,0,1.0
+Man City,1,1,2,0,1.0
+Leicester,0,0,0,0,1.0
+West Ham,3,4,7,-1,1.0
+Aston Villa,1,2,3,-1,1.0
+Sunderland,1,2,3,-1,1.0
+Burnley,0,1,1,-1,1.0
+Leeds,0,1,1,-1,1.0
+Man United,2,4,6,-2,0.6875
+Fulham,0,2,2,-2,0.5
+Brentford,2,5,7,-3,0.453125
+Crystal Palace,0,4,4,-4,0.125

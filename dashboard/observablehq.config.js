@@ -5,7 +5,7 @@ export default {
   pages: [
     {name: "Referees and clubs", path: "/referees"},
     {name: "Your club's referees", path: "/clubs"},
-    {name: "Where referees come from", path: "/map"}
+    {name: "Referee map: home towns", path: "/map"}
   ],
   root: "src",
   theme: "air",          // light only: the colours were checked against a white background

@@ -1,5 +1,5 @@
 ---
-title: Where referees come from
+title: "Referee map: home towns"
 ---
 
 ```js
@@ -35,7 +35,7 @@ const frame = {type: "MultiPoint", coordinates: [[-5.6, 50.0], [1.8, 50.0], [-5.
 
 # Not one Premier League referee is a Londoner
 
-<p class="lede">Where the 32 referees in this project grew up, or where they were born when that's all that's known. Most come from the North and the Midlands, and the North West alone produced a third of them. Pick your club to see how far each of today's referees is from your ground.</p>
+<p class="lede">Where the 32 referees in this project grew up, or where they were born if their upbringing isn't public. Most come from the North and the Midlands, and the North West alone produced a third of them. Pick your club to see how far each of today's referees is from your ground.</p>
 
 ```js
 const currentOnly = view(Inputs.toggle({label: "Only referees active in 2025/26", value: true}));

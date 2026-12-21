@@ -1,0 +1,67 @@
+model,summer,from_season,to_season,boundary,jump,scale,rank,empirical_p
+Penalties,Summer 2015,2014/15,2015/16,Normal summer,10.9135314836873,% change,6.0,0.8571428571428571
+Penalties,Summer 2016,2015/16,2016/17,Normal summer,17.31720329520201,% change,4.0,0.5714285714285714
+Penalties,Summer 2017,2016/17,2017/18,Normal summer,-27.235635239661537,% change,2.0,0.2857142857142857
+Penalties,Summer 2018,2017/18,2018/19,Normal summer,31.75376104776566,% change,1.0,0.14285714285714285
+Penalties,Summer 2019,2018/19,2019/20,VAR arrives,-16.777276928853112,% change,5.0,0.625
+Penalties,Summer 2020,2019/20,2020/21,Crowds leave,47.28038139549928,% change,1.0,0.125
+Penalties,Summer 2021,2020/21,2021/22,Crowds return,-17.02571178404465,% change,5.0,0.625
+Penalties,Summer 2022,2021/22,2022/23,Normal summer,-2.551598297566293,% change,7.0,1.0
+Penalties,Summer 2023,2022/23,2023/24,2023/24 rule changes,6.418779385140128,% change,7.0,0.875
+Penalties,Summer 2024,2023/24,2024/25,Normal summer,-21.621196947456333,% change,3.0,0.42857142857142855
+Penalties,Summer 2025,2024/25,2025/26,Normal summer,13.54357784039939,% change,5.0,0.7142857142857143
+Straight reds,Summer 2015,2014/15,2015/16,Normal summer,-10.774733381524438,% change,4.0,0.5714285714285714
+Straight reds,Summer 2016,2015/16,2016/17,Normal summer,-25.032462669887767,% change,2.0,0.2857142857142857
+Straight reds,Summer 2017,2016/17,2017/18,Normal summer,-9.231874822040819,% change,7.0,1.0
+Straight reds,Summer 2018,2017/18,2018/19,Normal summer,44.28425433478085,% change,1.0,0.14285714285714285
+Straight reds,Summer 2019,2018/19,2019/20,VAR arrives,-26.38567704416186,% change,2.0,0.25
+Straight reds,Summer 2020,2019/20,2020/21,Crowds leave,51.98112873508032,% change,1.0,0.125
+Straight reds,Summer 2021,2020/21,2021/22,Crowds return,-33.30520697395756,% change,2.0,0.25
+Straight reds,Summer 2022,2021/22,2022/23,Normal summer,-24.65765677016889,% change,3.0,0.42857142857142855
+Straight reds,Summer 2023,2022/23,2023/24,2023/24 rule changes,68.81932145762406,% change,1.0,0.125
+Straight reds,Summer 2024,2023/24,2024/25,Normal summer,-10.757891370752414,% change,5.0,0.7142857142857143
+Straight reds,Summer 2025,2024/25,2025/26,Normal summer,9.264972411950945,% change,6.0,0.8571428571428571
+Second yellows,Summer 2015,2014/15,2015/16,Normal summer,-23.338302942004763,% change,4.0,0.5714285714285714
+Second yellows,Summer 2016,2015/16,2016/17,Normal summer,-27.48534424523401,% change,3.0,0.42857142857142855
+Second yellows,Summer 2017,2016/17,2017/18,Normal summer,-1.0140137616826084,% change,7.0,1.0
+Second yellows,Summer 2018,2017/18,2018/19,Normal summer,-5.795340033650209,% change,6.0,0.8571428571428571
+Second yellows,Summer 2019,2018/19,2019/20,VAR arrives,26.9282270940868,% change,4.0,0.5
+Second yellows,Summer 2020,2019/20,2020/21,Crowds leave,-31.203301675259954,% change,3.0,0.375
+Second yellows,Summer 2021,2020/21,2021/22,Crowds return,29.646393998866284,% change,3.0,0.375
+Second yellows,Summer 2022,2021/22,2022/23,Normal summer,-39.71346241863159,% change,2.0,0.2857142857142857
+Second yellows,Summer 2023,2022/23,2023/24,2023/24 rule changes,134.31914015586636,% change,1.0,0.125
+Second yellows,Summer 2024,2023/24,2024/25,Normal summer,-10.134154699879005,% change,5.0,0.7142857142857143
+Second yellows,Summer 2025,2024/25,2025/26,Normal summer,-42.265016293299574,% change,1.0,0.14285714285714285
+Stoppage time (2nd half),Summer 2015,2014/15,2015/16,Normal summer,0.011189812600097052,minutes,7.0,1.0
+Stoppage time (2nd half),Summer 2016,2015/16,2016/17,Normal summer,0.0505499619405209,minutes,6.0,0.8571428571428571
+Stoppage time (2nd half),Summer 2017,2016/17,2017/18,Normal summer,-0.0806730685285111,minutes,5.0,0.7142857142857143
+Stoppage time (2nd half),Summer 2018,2017/18,2018/19,Normal summer,0.20292501232499652,minutes,4.0,0.5714285714285714
+Stoppage time (2nd half),Summer 2019,2018/19,2019/20,VAR arrives,0.2646307859826343,minutes,4.0,0.5
+Stoppage time (2nd half),Summer 2020,2019/20,2020/21,Crowds leave,-0.43706763967481055,minutes,3.0,0.375
+Stoppage time (2nd half),Summer 2021,2020/21,2021/22,Crowds return,0.33188594178482733,minutes,4.0,0.5
+Stoppage time (2nd half),Summer 2022,2021/22,2022/23,Normal summer,0.7069174225416877,minutes,2.0,0.2857142857142857
+Stoppage time (2nd half),Summer 2023,2022/23,2023/24,2023/24 rule changes,1.9656669939073332,minutes,1.0,0.125
+Stoppage time (2nd half),Summer 2024,2023/24,2024/25,Normal summer,-0.9495201944296934,minutes,1.0,0.14285714285714285
+Stoppage time (2nd half),Summer 2025,2024/25,2025/26,Normal summer,0.3865542503885,minutes,3.0,0.42857142857142855
+Goals after 90 min,Summer 2015,2014/15,2015/16,Normal summer,9.364440789452866,% change,7.0,1.0
+Goals after 90 min,Summer 2016,2015/16,2016/17,Normal summer,46.621654950261316,% change,2.0,0.2857142857142857
+Goals after 90 min,Summer 2017,2016/17,2017/18,Normal summer,-26.199029698605724,% change,5.0,0.7142857142857143
+Goals after 90 min,Summer 2018,2017/18,2018/19,Normal summer,47.82909198092724,% change,1.0,0.14285714285714285
+Goals after 90 min,Summer 2019,2018/19,2019/20,VAR arrives,-30.133666356143628,% change,4.0,0.5
+Goals after 90 min,Summer 2020,2019/20,2020/21,Crowds leave,-1.5613887086192713,% change,8.0,1.0
+Goals after 90 min,Summer 2021,2020/21,2021/22,Crowds return,42.41813907951213,% change,3.0,0.375
+Goals after 90 min,Summer 2022,2021/22,2022/23,Normal summer,-32.50437931766788,% change,3.0,0.42857142857142855
+Goals after 90 min,Summer 2023,2022/23,2023/24,2023/24 rule changes,113.75675462221193,% change,1.0,0.125
+Goals after 90 min,Summer 2024,2023/24,2024/25,Normal summer,-21.563347317139105,% change,6.0,0.8571428571428571
+Goals after 90 min,Summer 2025,2024/25,2025/26,Normal summer,27.07750403474305,% change,4.0,0.5714285714285714
+Home/away penalties,Summer 2015,2014/15,2015/16,Normal summer,-12.352309344790513,% change,5.0,0.7142857142857143
+Home/away penalties,Summer 2016,2015/16,2016/17,Normal summer,22.94117647058822,% change,3.0,0.42857142857142855
+Home/away penalties,Summer 2017,2016/17,2017/18,Normal summer,2.4033437826540993,% change,7.0,1.0
+Home/away penalties,Summer 2018,2017/18,2018/19,Normal summer,-35.98500624739691,% change,1.0,0.14285714285714285
+Home/away penalties,Summer 2019,2018/19,2019/20,VAR arrives,-10.348770726129198,% change,6.0,0.75
+Home/away penalties,Summer 2020,2019/20,2020/21,Crowds leave,8.281249999999973,% change,7.0,0.875
+Home/away penalties,Summer 2021,2020/21,2021/22,Crowds return,22.75132275132272,% change,4.0,0.5
+Home/away penalties,Summer 2022,2021/22,2022/23,Normal summer,9.75609756097564,% change,6.0,0.8571428571428571
+Home/away penalties,Summer 2023,2022/23,2023/24,2023/24 rule changes,28.357531760435585,% change,2.0,0.25
+Home/away penalties,Summer 2024,2023/24,2024/25,Normal summer,-20.630861040068194,% change,4.0,0.5714285714285714
+Home/away penalties,Summer 2025,2024/25,2025/26,Normal summer,-24.444444444444468,% change,2.0,0.2857142857142857

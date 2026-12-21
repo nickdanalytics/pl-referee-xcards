@@ -81,7 +81,7 @@ import pandas as pd
 from scipy import stats
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestClassifier, RandomForestRegressor
-from sklearn.linear_model import LogisticRegression, PoissonRegressor
+from sklearn.linear_model import LinearRegression, LogisticRegression, PoissonRegressor
 from sklearn.metrics import mean_absolute_error, mean_poisson_deviance, mean_squared_error
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
@@ -172,6 +172,7 @@ PD_FEATURES = ["xCards", "Strength_Gap_Abs", "Ref_Strictness", "Season_Month",
                "Rest_Min", "Games_Left_Min", "Position_Gap", "Home_Form5_Diff"]
 
 HEADLINE = "Random Forest (all inputs)"
+LINEAR = "Linear Regression (all inputs)"   # Stage 4: the project brief's LR-vs-RF comparison
 GLM_MAIN = "Poisson (all inputs)"
 GBM = "Gradient boosting (all inputs)"
 
@@ -298,6 +299,18 @@ def make_glm(linear: list[str], log: list[str] = GLM_LOG) -> Pipeline:
     return Pipeline([("prep", pre), ("poisson", PoissonRegressor(alpha=1e-4, max_iter=1000))])
 
 
+def make_linear(linear: list[str]) -> Pipeline:
+    """Ordinary least squares on the same inputs as the Poisson model, but unlogged and
+    additive: each input adds a fixed number of cards. The model the brief asked to compare
+    with the forest; it can predict below zero, so predictions are floored by safe_pred."""
+    pre = ColumnTransformer([
+        ("lin", StandardScaler(), GLM_LOG + linear),
+        ("cat", OneHotEncoder(drop="first", handle_unknown="ignore", sparse_output=False),
+         GLM_CATEGORICAL),
+    ])
+    return Pipeline([("prep", pre), ("ols", LinearRegression())])
+
+
 def make_forest(n_trees: int, **params) -> RandomForestRegressor:
     return RandomForestRegressor(n_estimators=n_trees, random_state=SEED, n_jobs=-1, **params)
 
@@ -326,6 +339,7 @@ def model_specs(s: Settings) -> list[Spec]:
         Spec("xCards", CORE_FEATURES, lambda: ColumnAsPrediction("xCards")),
         Spec("Poisson (core)", CORE_FEATURES, lambda: make_glm(GLM_CORE)),
         Spec(GLM_MAIN, ALL_FEATURES, lambda: make_glm(GLM_CORE + GLM_NEW)),
+        Spec(LINEAR, ALL_FEATURES, lambda: make_linear(GLM_CORE + GLM_NEW)),
         Spec("Random Forest (core)", CORE_FEATURES, rf, RF_GRID, rf_tune),
         Spec(HEADLINE, ALL_FEATURES, rf, RF_GRID, rf_tune),
         Spec(GBM, ALL_FEATURES, gb, GB_GRID),
@@ -616,8 +630,9 @@ class Results:
 COMPARISONS = [
     (HEADLINE, "xCards"), (HEADLINE, GLM_MAIN), (GBM, HEADLINE), (HEADLINE, "Random Forest (core)"),
     (GLM_MAIN, "Poisson (core)"), ("Poisson (core)", "xCards"), ("xCards", "Training average"),
+    (HEADLINE, LINEAR), (LINEAR, "xCards"), (GLM_MAIN, LINEAR),
 ]
-IMPORTANCE_MODELS = (HEADLINE, GBM, GLM_MAIN)
+IMPORTANCE_MODELS = (HEADLINE, GBM, GLM_MAIN, LINEAR)
 
 
 def run(raw: pd.DataFrame, s: Settings | None = None, test_seasons: list[str] = TEST_SEASONS) -> Results:

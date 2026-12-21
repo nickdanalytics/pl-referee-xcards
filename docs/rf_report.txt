@@ -10,6 +10,7 @@ models fitted only on earlier seasons (first fold trains on 2015/16 - 2020/21).
    xCards                              1.657  2.093        1.204    8.7%      3.96
    Poisson (core)                      1.654  2.077        1.186   10.1%      4.11
    Poisson (all inputs)                1.661  2.083        1.191    9.6%      4.10
+   Linear Regression (all inputs)      1.654  2.076        1.185   10.1%      4.10
    Random Forest (core)                1.658  2.101        1.215    7.9%      3.91
    Random Forest (all inputs)          1.651  2.097        1.210    8.3%      3.89
    Gradient boosting (all inputs)      1.650  2.106        1.223    7.2%      3.74
@@ -21,6 +22,7 @@ models fitted only on earlier seasons (first fold trains on 2015/16 - 2020/21).
    xCards                              1.145    1.193    1.309    1.168
    Poisson (core)                      1.140    1.128    1.298    1.179
    Poisson (all inputs)                1.152    1.143    1.290    1.180
+   Linear Regression (all inputs)      1.146    1.138    1.287    1.170
    Random Forest (core)                1.146    1.250    1.296    1.166
    Random Forest (all inputs)          1.149    1.253    1.276    1.161
    Gradient boosting (all inputs)      1.152    1.296    1.267    1.178
@@ -42,6 +44,12 @@ models fitted only on earlier seasons (first fold trains on 2015/16 - 2020/21).
       deviance -0.0177 [-0.0434, +0.0081]   avg miss -0.003 [-0.027, +0.021]
    xCards vs Training average:
       deviance -0.1149 [-0.1530, -0.0783]   avg miss -0.068 [-0.096, -0.039]
+   Random Forest (all inputs) vs Linear Regression (all inputs):
+      deviance +0.0242 [+0.0022, +0.0490]   avg miss -0.003 [-0.023, +0.019]
+   Linear Regression (all inputs) vs xCards:
+      deviance -0.0183 [-0.0410, +0.0046]   avg miss -0.003 [-0.024, +0.018]
+   Poisson (all inputs) vs Linear Regression (all inputs):
+      deviance +0.0060 [+0.0017, +0.0106]   avg miss +0.007 [+0.002, +0.012]
 
 3. THE LUCK CEILING
    If the Poisson model's predictions were exactly right, cards would still vary by chance (extra spread alpha ~ 0.021).
@@ -53,6 +61,7 @@ models fitted only on earlier seasons (first fold trains on 2015/16 - 2020/21).
    5+ cards          xCards                           Brier 0.2315  skill  +5.8%  (said 36.4% on average, happened 38.0%)
    5+ cards          Poisson (core)                   Brier 0.2292  skill  +6.8%  (said 39.1% on average, happened 38.0%)
    5+ cards          Poisson (all inputs)             Brier 0.2301  skill  +6.4%  (said 38.9% on average, happened 38.0%)
+   5+ cards          Linear Regression (all inputs)   Brier 0.2292  skill  +6.7%  (said 38.9% on average, happened 38.0%)
    5+ cards          Random Forest (core)             Brier 0.2332  skill  +5.1%  (said 35.4% on average, happened 38.0%)
    5+ cards          Random Forest (all inputs)       Brier 0.2324  skill  +5.5%  (said 35.0% on average, happened 38.0%)
    5+ cards          Gradient boosting (all inputs)   Brier 0.2339  skill  +4.9%  (said 32.2% on average, happened 38.0%)
@@ -66,34 +75,44 @@ models fitted only on earlier seasons (first fold trains on 2015/16 - 2020/21).
 
 5. WHAT MATTERS (shuffle a group of inputs in the test seasons; how much worse does it get?)
    Random Forest (all inputs):
-     Team card history (xCards)                 +0.0310 (+2.56% of deviance; worse in 4/4 seasons)
-     Betting odds                               +0.0221 (+1.83% of deviance; worse in 4/4 seasons)
-     League table and stakes                    +0.0048 (+0.40% of deviance; worse in 2/4 seasons)
-     Recent card form (last 5)                  +0.0031 (+0.25% of deviance; worse in 3/4 seasons)
-     Derby / Big Six                            +0.0029 (+0.24% of deviance; worse in 4/4 seasons)
-     Referee strictness                         +0.0026 (+0.21% of deviance; worse in 3/4 seasons)
-     Rest days                                  +0.0003 (+0.02% of deviance; worse in 2/4 seasons)
-     Time of season                             +0.0003 (+0.02% of deviance; worse in 2/4 seasons)
+     Team card history (xCards)                 +0.0288 (+2.38% of deviance; worse in 4/4 seasons)
+     Betting odds                               +0.0236 (+1.95% of deviance; worse in 4/4 seasons)
+     League table and stakes                    +0.0066 (+0.55% of deviance; worse in 2/4 seasons)
+     Recent card form (last 5)                  +0.0043 (+0.35% of deviance; worse in 3/4 seasons)
+     Derby / Big Six                            +0.0038 (+0.31% of deviance; worse in 4/4 seasons)
+     Referee strictness                         +0.0013 (+0.11% of deviance; worse in 3/4 seasons)
+     Time of season                             +0.0009 (+0.08% of deviance; worse in 2/4 seasons)
+     Rest days                                  +0.0001 (+0.01% of deviance; worse in 2/4 seasons)
      Era (VAR, empty stadiums, dissent rule)    +0.0000 (+0.00% of deviance; worse in 1/4 seasons)
    Gradient boosting (all inputs):
-     Betting odds                               +0.0271 (+2.22% of deviance; worse in 4/4 seasons)
-     Team card history (xCards)                 +0.0251 (+2.05% of deviance; worse in 4/4 seasons)
-     Referee strictness                         +0.0139 (+1.14% of deviance; worse in 3/4 seasons)
-     Derby / Big Six                            +0.0130 (+1.06% of deviance; worse in 4/4 seasons)
-     League table and stakes                    +0.0064 (+0.52% of deviance; worse in 3/4 seasons)
-     Time of season                             +0.0028 (+0.23% of deviance; worse in 3/4 seasons)
-     Recent card form (last 5)                  +0.0014 (+0.12% of deviance; worse in 2/4 seasons)
+     Team card history (xCards)                 +0.0276 (+2.25% of deviance; worse in 4/4 seasons)
+     Betting odds                               +0.0262 (+2.14% of deviance; worse in 4/4 seasons)
+     Derby / Big Six                            +0.0160 (+1.31% of deviance; worse in 4/4 seasons)
+     Referee strictness                         +0.0133 (+1.08% of deviance; worse in 3/4 seasons)
+     League table and stakes                    +0.0066 (+0.54% of deviance; worse in 2/4 seasons)
+     Time of season                             +0.0035 (+0.29% of deviance; worse in 3/4 seasons)
+     Recent card form (last 5)                  +0.0009 (+0.07% of deviance; worse in 2/4 seasons)
      Era (VAR, empty stadiums, dissent rule)    +0.0000 (+0.00% of deviance; worse in 0/4 seasons)
-     Rest days                                  -0.0006 (-0.05% of deviance; worse in 2/4 seasons)
+     Rest days                                  -0.0015 (-0.12% of deviance; worse in 1/4 seasons)
    Poisson (all inputs):
-     League table and stakes                    +0.0441 (+3.70% of deviance; worse in 4/4 seasons)
-     Team card history (xCards)                 +0.0319 (+2.68% of deviance; worse in 4/4 seasons)
-     Betting odds                               +0.0262 (+2.20% of deviance; worse in 4/4 seasons)
-     Derby / Big Six                            +0.0261 (+2.19% of deviance; worse in 4/4 seasons)
-     Time of season                             +0.0085 (+0.71% of deviance; worse in 2/4 seasons)
-     Referee strictness                         +0.0045 (+0.38% of deviance; worse in 3/4 seasons)
-     Recent card form (last 5)                  +0.0005 (+0.04% of deviance; worse in 3/4 seasons)
-     Rest days                                  +0.0002 (+0.02% of deviance; worse in 2/4 seasons)
+     League table and stakes                    +0.0426 (+3.57% of deviance; worse in 3/4 seasons)
+     Team card history (xCards)                 +0.0288 (+2.42% of deviance; worse in 4/4 seasons)
+     Derby / Big Six                            +0.0270 (+2.27% of deviance; worse in 4/4 seasons)
+     Betting odds                               +0.0259 (+2.17% of deviance; worse in 4/4 seasons)
+     Time of season                             +0.0070 (+0.59% of deviance; worse in 3/4 seasons)
+     Referee strictness                         +0.0053 (+0.45% of deviance; worse in 3/4 seasons)
+     Recent card form (last 5)                  +0.0012 (+0.10% of deviance; worse in 2/4 seasons)
+     Rest days                                  +0.0003 (+0.03% of deviance; worse in 2/4 seasons)
+     Era (VAR, empty stadiums, dissent rule)    +0.0000 (+0.00% of deviance; worse in 0/4 seasons)
+   Linear Regression (all inputs):
+     Team card history (xCards)                 +0.0314 (+2.65% of deviance; worse in 4/4 seasons)
+     Derby / Big Six                            +0.0264 (+2.23% of deviance; worse in 4/4 seasons)
+     Betting odds                               +0.0249 (+2.10% of deviance; worse in 4/4 seasons)
+     League table and stakes                    +0.0234 (+1.97% of deviance; worse in 3/4 seasons)
+     Referee strictness                         +0.0069 (+0.58% of deviance; worse in 3/4 seasons)
+     Time of season                             +0.0063 (+0.53% of deviance; worse in 2/4 seasons)
+     Recent card form (last 5)                  +0.0011 (+0.10% of deviance; worse in 2/4 seasons)
+     Rest days                                  +0.0004 (+0.03% of deviance; worse in 2/4 seasons)
      Era (VAR, empty stadiums, dissent rule)    +0.0000 (+0.00% of deviance; worse in 0/4 seasons)
 
    SHAP, Random Forest (all inputs), last test season: average size of each group's push (cards)

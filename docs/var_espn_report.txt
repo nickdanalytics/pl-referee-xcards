@@ -1,0 +1,116 @@
+STAGE 4A: WHAT DID VAR REALLY CHANGE? (penalties, red-card types, stoppage time)
+==============================================================================
+Matches analysed: 4560 (Football-Data matches matched to ESPN: 4560 of 4560)
+Matches with no full-time minute: 2. Matches where ESPN's red cards differ from Football-Data's: 14
+Counts: % change in the rate. Stoppage time: minutes per match.
+q = Benjamini-Hochberg adjusted p across the 12 headline VAR and crowd terms.
+
+Penalties:
+   Long-run trend, per season                                 +2.8% (95% CI -2.1 to +7.9; p = 0.272)
+   Jump when VAR arrived (Aug 2019)                           -6.5% (95% CI -29.1 to +23.3; p = 0.634, q = 0.846)
+   Empty stadiums (Jun 2020 - May 2021)                       +28.3% (95% CI +1.4 to +62.2; p = 0.038, q = 0.101)
+   2023/24 rules (dissent crackdown + full added time)        -9.7% (95% CI -28.2 to +13.5; p = 0.381)
+
+Straight reds:
+   Long-run trend, per season                                 -5.9% (95% CI -14.4 to +3.5; p = 0.209)
+   Jump when VAR arrived (Aug 2019)                           -1.8% (95% CI -45.7 to +77.5; p = 0.951, q = 0.951)
+   Empty stadiums (Jun 2020 - May 2021)                       +55.5% (95% CI +1.6 to +138.1; p = 0.042, q = 0.101)
+   2023/24 rules (dissent crackdown + full added time)        +63.3% (95% CI +6.8 to +149.5; p = 0.024)
+
+Second yellows:
+   Long-run trend, per season                                 -17.3% (95% CI -24.4 to -9.5; p = 0.000)
+   Jump when VAR arrived (Aug 2019)                           +92.8% (95% CI +7.0 to +247.6; p = 0.029, q = 0.101)
+   Empty stadiums (Jun 2020 - May 2021)                       -31.3% (95% CI -65.6 to +37.1; p = 0.287, q = 0.492)
+   2023/24 rules (dissent crackdown + full added time)        +137.7% (95% CI +55.5 to +263.5; p = 0.000)
+
+Stoppage time (2nd half):
+   Long-run trend, per season                                 +0.02 min (95% CI -0.03 to +0.08; p = 0.443)
+   Jump when VAR arrived (Aug 2019)                           +0.48 min (95% CI +0.20 to +0.75; p = 0.001, q = 0.007)
+   Empty stadiums (Jun 2020 - May 2021)                       -0.46 min (95% CI -0.74 to -0.18; p = 0.001, q = 0.007)
+   2023/24 rules (dissent crackdown + full added time)        +1.82 min (95% CI +1.44 to +2.19; p = 0.000)
+
+Goals after 90 min:
+   Long-run trend, per season                                 +7.0% (95% CI +0.1 to +14.4; p = 0.047)
+   Jump when VAR arrived (Aug 2019)                           -24.7% (95% CI -47.3 to +7.6; p = 0.119, q = 0.238)
+   Empty stadiums (Jun 2020 - May 2021)                       -4.9% (95% CI -30.6 to +30.5; p = 0.757, q = 0.909)
+   2023/24 rules (dissent crackdown + full added time)        +34.3% (95% CI -0.8 to +81.8; p = 0.056)
+
+Home/away penalties:
+   Home side vs away side (Aug 2014, before VAR)              +55.2% (95% CI +14.7 to +110.0; p = 0.004)
+   Home/away gap: long-run trend                              -3.4% (95% CI -12.4 to +6.6; p = 0.495)
+   Home/away gap: jump when VAR arrived                       +2.7% (95% CI -39.9 to +75.6; p = 0.922, q = 0.951)
+   Home/away gap: empty stadiums                              -16.6% (95% CI -44.4 to +25.2; p = 0.382, q = 0.574)
+   Home/away gap: dissent crackdown                           +28.1% (95% CI -20.7 to +106.9; p = 0.312)
+
+CHECK 1: placebo VAR dates inside the pre-VAR seasons (should be nothing)
+  2016-08-01 Penalties                Fake jump (placebo)                                        +12.4% (95% CI -21.7 to +61.2; p = 0.527)
+  2016-08-01 Straight reds            Fake jump (placebo)                                        -36.6% (95% CI -64.6 to +13.4; p = 0.125)
+  2016-08-01 Second yellows           Fake jump (placebo)                                        -20.3% (95% CI -57.0 to +47.7; p = 0.471)
+  2016-08-01 Stoppage time (2nd half) Fake jump (placebo)                                        -0.04 min (95% CI -0.23 to +0.15; p = 0.661)
+  2016-08-01 Goals after 90 min       Fake jump (placebo)                                        +29.4% (95% CI -25.0 to +123.1; p = 0.355)
+  2016-08-01 Home/away penalties      Home/away gap: fake jump (placebo)                         +48.3% (95% CI -29.4 to +211.5; p = 0.298)
+  2017-08-01 Penalties                Fake jump (placebo)                                        -35.7% (95% CI -52.6 to -12.8; p = 0.005)
+  2017-08-01 Straight reds            Fake jump (placebo)                                        +13.5% (95% CI -38.5 to +109.5; p = 0.685)
+  2017-08-01 Second yellows           Fake jump (placebo)                                        +36.1% (95% CI -26.7 to +152.7; p = 0.329)
+  2017-08-01 Stoppage time (2nd half) Fake jump (placebo)                                        -0.10 min (95% CI -0.26 to +0.06; p = 0.210)
+  2017-08-01 Goals after 90 min       Fake jump (placebo)                                        -40.4% (95% CI -63.6 to -2.3; p = 0.040)
+  2017-08-01 Home/away penalties      Home/away gap: fake jump (placebo)                         -11.1% (95% CI -48.4 to +53.1; p = 0.671)
+  Placebo terms with p < 0.05: 2 of 12 (about 0.6 expected by chance)
+
+CHECK 2: each known change against the 7 normal summers
+rank 1 = bigger than every normal summer; p = rank / 8
+  Penalties: normal summers -27.24% to +31.75%
+     VAR arrives            -16.78%  rank 5 of 8, p = 0.625
+     Crowds leave           +47.28%  rank 1 of 8, p = 0.125
+     Crowds return          -17.03%  rank 5 of 8, p = 0.625
+     2023/24 rule changes   +6.42%  rank 7 of 8, p = 0.875
+  Straight reds: normal summers -25.03% to +44.28%
+     VAR arrives            -26.39%  rank 2 of 8, p = 0.250
+     Crowds leave           +51.98%  rank 1 of 8, p = 0.125
+     Crowds return          -33.31%  rank 2 of 8, p = 0.250
+     2023/24 rule changes   +68.82%  rank 1 of 8, p = 0.125
+  Second yellows: normal summers -42.27% to -1.01%
+     VAR arrives            +26.93%  rank 4 of 8, p = 0.500
+     Crowds leave           -31.20%  rank 3 of 8, p = 0.375
+     Crowds return          +29.65%  rank 3 of 8, p = 0.375
+     2023/24 rule changes   +134.32%  rank 1 of 8, p = 0.125
+  Stoppage time (2nd half): normal summers -0.95 min to +0.71 min
+     VAR arrives            +0.26 min  rank 4 of 8, p = 0.500
+     Crowds leave           -0.44 min  rank 3 of 8, p = 0.375
+     Crowds return          +0.33 min  rank 4 of 8, p = 0.500
+     2023/24 rule changes   +1.97 min  rank 1 of 8, p = 0.125
+  Goals after 90 min: normal summers -32.50% to +47.83%
+     VAR arrives            -30.13%  rank 4 of 8, p = 0.500
+     Crowds leave           -1.56%  rank 8 of 8, p = 1.000
+     Crowds return          +42.42%  rank 3 of 8, p = 0.375
+     2023/24 rule changes   +113.76%  rank 1 of 8, p = 0.125
+  Home/away penalties: normal summers -35.99% to +22.94%
+     VAR arrives            -10.35%  rank 6 of 8, p = 0.750
+     Crowds leave           +8.28%  rank 7 of 8, p = 0.875
+     Crowds return          +22.75%  rank 4 of 8, p = 0.500
+     2023/24 rule changes   +28.36%  rank 2 of 8, p = 0.250
+
+CHECK 3: how much stoppage does a VAR review add? (2019/20 and 2020/21 only,
+the seasons ESPN logged reviews; missed reviews make this a lower bound)
+   Each second-half VAR review                                +0.56 min (95% CI +0.38 to +0.74; p = 0.000)
+   Each first-half review (should be ~0)                      +0.09 min (95% CI -0.08 to +0.25; p = 0.316)
+   Each second-half goal                                      -0.03 min (95% CI -0.13 to +0.06; p = 0.493)
+   Each second-half substitution                              +0.16 min (95% CI +0.05 to +0.27; p = 0.005)
+   Each second-half card                                      +0.20 min (95% CI +0.13 to +0.26; p = 0.000)
+   Matches with a 2nd-half review: 252, avg stoppage 5.90 min vs 5.03 without (508 matches)
+
+Season averages per match (no model):
+ Season         VAR_Period  Matches  Pens  Home_Pens  Away_Pens  Straight_Reds  Second_Yellows  Added_2H  Late_Goals  Total_Reds_FD
+2014/15            Pre-VAR      380  0.21       0.13       0.08           0.09            0.09      5.07        0.11           0.19
+2015/16            Pre-VAR      380  0.23       0.13       0.10           0.08            0.07      5.10        0.12           0.16
+2016/17            Pre-VAR      380  0.28       0.17       0.11           0.06            0.05      5.10        0.17           0.11
+2017/18            Pre-VAR      380  0.21       0.13       0.08           0.05            0.05      5.02        0.13           0.10
+2018/19            Pre-VAR      380  0.27       0.14       0.13           0.08            0.05      5.22        0.19           0.12
+2019/20    VAR with crowds      288  0.23       0.11       0.11           0.06            0.06      5.49        0.13           0.12
+2019/20 VAR without crowds       92  0.28       0.15       0.13           0.09            0.02      5.82        0.13           0.11
+2020/21 VAR without crowds      380  0.32       0.17       0.16           0.08            0.04      5.07        0.13           0.12
+2021/22    VAR with crowds      380  0.27       0.15       0.12           0.06            0.06      5.40        0.18           0.11
+2022/23    VAR with crowds      380  0.26       0.15       0.11           0.04            0.03      6.12        0.12           0.07
+2023/24    VAR with crowds      380  0.28       0.18       0.10           0.07            0.08      8.07        0.26           0.15
+2024/25    VAR with crowds      380  0.22       0.13       0.09           0.07            0.07      7.12        0.21           0.14
+2025/26    VAR with crowds      380  0.25       0.13       0.12           0.07            0.04      7.53        0.27           0.10

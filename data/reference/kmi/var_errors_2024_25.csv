@@ -1,0 +1,19 @@
+season,fixture,home,away,date,minute,incident,error_type,benefited,lost_out
+2024/25,Bournemouth 1-1 Newcastle,Bournemouth,Newcastle,2024-08-25,90+2,goal,wrong intervention,Newcastle,Bournemouth
+2024/25,Man United 0-3 Tottenham,Man United,Tottenham,2024-09-29,41,red card,missed intervention,Tottenham,Man United
+2024/25,West Ham 2-1 Man United,West Ham,Man United,2024-10-27,90+2,penalty,wrong intervention,West Ham,Man United
+2024/25,Everton 0-0 Brentford,Everton,Brentford,2024-11-23,39,red card,wrong intervention,Everton,Brentford
+2024/25,Aston Villa 2-2 Crystal Palace,Aston Villa,Crystal Palace,2024-11-23,65,red card,missed intervention,Crystal Palace,Aston Villa
+2024/25,Everton 4-0 Wolves,Everton,Wolves,2024-12-04,72,goal,missed intervention,Everton,Wolves
+2024/25,Nottingham Forest 2-1 Aston Villa,Nott'm Forest,Aston Villa,2024-12-14,34,penalty,missed intervention,Nott'm Forest,Aston Villa
+2024/25,West Ham 1-1 Brighton,West Ham,Brighton,2024-12-21,84,red card,missed intervention,Brighton,West Ham
+2024/25,Brighton 0-0 Brentford,Brighton,Brentford,2024-12-27,75,red card,missed intervention,Brighton,Brentford
+2024/25,West Ham 0-5 Liverpool,West Ham,Liverpool,2024-12-29,35,penalty,missed intervention,West Ham,Liverpool
+2024/25,Ipswich 0-2 Brighton,Ipswich,Brighton,2025-01-19,11,penalty,missed intervention,Brighton,Ipswich
+2024/25,Nottingham Forest 3-2 Southampton,Nott'm Forest,Southampton,2025-01-19,64,goal,wrong intervention,Southampton,Nott'm Forest
+2024/25,Wolves 0-1 Arsenal,Wolves,Arsenal,2025-01-25,43,red card,wrong intervention,Wolves,Arsenal
+2024/25,Brighton 0-3 Aston Villa,Brighton,Aston Villa,2025-04-02,36,penalty,missed intervention,Aston Villa,Brighton
+2024/25,Liverpool 1-0 Everton,Liverpool,Everton,2025-04-02,11,red card,missed intervention,Everton,Liverpool
+2024/25,Fulham 3-2 Liverpool,Fulham,Liverpool,2025-04-06,5,penalty,missed intervention,Fulham,Liverpool
+2024/25,Bournemouth 1-1 Man United,Bournemouth,Man United,2025-04-27,68,red card,wrong intervention,Man United,Bournemouth
+2024/25,Ipswich 0-1 Brentford,Ipswich,Brentford,2025-05-10,35,penalty,missed intervention,Brentford,Ipswich

@@ -1,0 +1,7 @@
+model,term,meaning,scale,estimate,CI_low,CI_high,p_value,n_obs
+Stoppage per event,VAR_2H,Each second-half VAR review,minutes,0.5602771383738323,0.37657169360653214,0.7439825831411324,2.2640848767205326e-09,760.0
+Stoppage per event,VAR_1H,Each first-half review (should be ~0),minutes,0.08568988211564461,-0.0819506572597694,0.2533304214910586,0.31642063041112944,760.0
+Stoppage per event,Goals_2H,Each second-half goal,minutes,-0.033803254864117616,-0.13046193187070348,0.06285542214246827,0.4930699746079896,760.0
+Stoppage per event,Subs_2H,Each second-half substitution,minutes,0.157169627623583,0.047734221178216185,0.2666050340689498,0.004879645970844951,760.0
+Stoppage per event,Cards_2H,Each second-half card,minutes,0.19522893167795435,0.13357091137873228,0.2568869519771764,5.43950386372606e-10,760.0
+Raw averages,with_review,"Matches with a 2nd-half review: 252, avg stoppage 5.90 min vs 5.03 without (508 matches)",,,,,,

@@ -2,15 +2,15 @@ model,test_season,min_samples_leaf,max_features,tune_poisson_deviance,learning_r
 Random Forest (core),2022/23,10,0.33,1.2424903413097776,,,
 Random Forest (core),2022/23,10,0.6,1.2543871297945828,,,
 Random Forest (core),2022/23,30,0.33,1.2323003416289944,,,
-Random Forest (core),2022/23,30,0.6,1.233619266415099,,,
+Random Forest (core),2022/23,30,0.6,1.2336192664150987,,,
 Random Forest (core),2022/23,100,0.33,1.2367377190029918,,,
 Random Forest (core),2022/23,100,0.6,1.2359998591894306,,,
 Random Forest (all inputs),2022/23,10,0.33,1.247778409761695,,,
-Random Forest (all inputs),2022/23,10,0.6,1.2477741884729892,,,
+Random Forest (all inputs),2022/23,10,0.6,1.2477741884729894,,,
 Random Forest (all inputs),2022/23,30,0.33,1.2327863133276933,,,
 Random Forest (all inputs),2022/23,30,0.6,1.225884574374774,,,
 Random Forest (all inputs),2022/23,100,0.33,1.2410538981639376,,,
-Random Forest (all inputs),2022/23,100,0.6,1.2323498698227224,,,
+Random Forest (all inputs),2022/23,100,0.6,1.2323498698227227,,,
 Gradient boosting (all inputs),2022/23,20,,1.2439577794989167,0.05,100.0,7.0
 Gradient boosting (all inputs),2022/23,50,,1.2369818089864624,0.05,100.0,7.0
 Gradient boosting (all inputs),2022/23,20,,1.2689169892816408,0.05,100.0,15.0
@@ -39,18 +39,18 @@ Gradient boosting (all inputs),2023/24,20,,1.2040190843779026,0.05,300.0,7.0
 Gradient boosting (all inputs),2023/24,50,,1.212398630958027,0.05,300.0,7.0
 Gradient boosting (all inputs),2023/24,20,,1.2213085108954418,0.05,300.0,15.0
 Gradient boosting (all inputs),2023/24,50,,1.2791359583054653,0.05,300.0,15.0
-Random Forest (core),2024/25,10,0.33,1.2428822903088894,,,
+Random Forest (core),2024/25,10,0.33,1.2428822903088896,,,
 Random Forest (core),2024/25,10,0.6,1.2509176214209288,,,
 Random Forest (core),2024/25,30,0.33,1.2352636178248166,,,
 Random Forest (core),2024/25,30,0.6,1.237311440528302,,,
 Random Forest (core),2024/25,100,0.33,1.2524447668644287,,,
-Random Forest (core),2024/25,100,0.6,1.2438777084865822,,,
+Random Forest (core),2024/25,100,0.6,1.2438777084865824,,,
 Random Forest (all inputs),2024/25,10,0.33,1.2395279111436608,,,
 Random Forest (all inputs),2024/25,10,0.6,1.244854941652182,,,
 Random Forest (all inputs),2024/25,30,0.33,1.2369460955332408,,,
 Random Forest (all inputs),2024/25,30,0.6,1.2400975737473499,,,
-Random Forest (all inputs),2024/25,100,0.33,1.2550410034995074,,,
-Random Forest (all inputs),2024/25,100,0.6,1.2470601254595766,,,
+Random Forest (all inputs),2024/25,100,0.33,1.2550410034995076,,,
+Random Forest (all inputs),2024/25,100,0.6,1.2470601254595768,,,
 Gradient boosting (all inputs),2024/25,20,,1.25313454622342,0.05,100.0,7.0
 Gradient boosting (all inputs),2024/25,50,,1.2960851334511292,0.05,100.0,7.0
 Gradient boosting (all inputs),2024/25,20,,1.295519907728622,0.05,100.0,15.0
@@ -63,11 +63,11 @@ Random Forest (core),2025/26,10,0.33,1.2887681717616224,,,
 Random Forest (core),2025/26,10,0.6,1.2996062102975876,,,
 Random Forest (core),2025/26,30,0.33,1.2943637159208303,,,
 Random Forest (core),2025/26,30,0.6,1.296873982361607,,,
-Random Forest (core),2025/26,100,0.33,1.3072015294566715,,,
+Random Forest (core),2025/26,100,0.33,1.3072015294566717,,,
 Random Forest (core),2025/26,100,0.6,1.312975929545865,,,
 Random Forest (all inputs),2025/26,10,0.33,1.2659406352438707,,,
 Random Forest (all inputs),2025/26,10,0.6,1.2618331326793317,,,
-Random Forest (all inputs),2025/26,30,0.33,1.2734226001561624,,,
+Random Forest (all inputs),2025/26,30,0.33,1.2734226001561622,,,
 Random Forest (all inputs),2025/26,30,0.6,1.2837180136256776,,,
 Random Forest (all inputs),2025/26,100,0.33,1.2958818084057446,,,
 Random Forest (all inputs),2025/26,100,0.6,1.3025992332086103,,,

@@ -1,0 +1,29 @@
+@import url("observablehq:default.css");
+@import url("observablehq:theme-air.css");
+
+:root {
+  --sans-serif: "Inter", system-ui, sans-serif;
+  --theme-foreground: #1F2937;
+  --theme-foreground-focus: #FF5A36;
+  --coral: #FF5A36;
+  --teal: #0D9488;
+  --grey: #AEB4BE;
+}
+
+body { font-family: var(--sans-serif); }
+h1 { font-weight: 800; letter-spacing: -0.02em; max-width: 30ch; }
+h2 { font-weight: 800; letter-spacing: -0.01em; margin-top: 2.2rem; }
+.lede { font-size: 1.15rem; max-width: 62ch; color: #374151; }
+.caption { color: #4B5563; max-width: 70ch; margin-top: 0.25rem; }
+.small { font-size: 0.85rem; color: #6B7280; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.tile { border: 1px solid #E5E7EB; border-radius: 12px; padding: 1rem 1.2rem; background: #fff; }
+.tile .big { font-size: 2.4rem; font-weight: 800; line-height: 1.1; color: #1F2937; }
+.tile .what { color: #4B5563; margin-top: 0.3rem; }
+.tile.coral { border-top: 4px solid var(--coral); }
+.tile.teal { border-top: 4px solid var(--teal); }
+.tile.grey { border-top: 4px solid var(--grey); }
+
+details.table-view { margin: 0.4rem 0 1.6rem; }
+details.table-view summary { cursor: pointer; color: #4B5563; font-size: 0.9rem; }

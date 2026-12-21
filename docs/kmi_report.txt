@@ -1,0 +1,55 @@
+STAGE 4B: KEY MATCH INCIDENTS PANEL (sense check, small samples)
+================================================================
+VAR errors used: 43 (2024/25: 18, 2025/26: 25)
+
+1. VAR LUCK BY CLUB (errors in favour minus errors against, both seasons)
+   Chelsea         for 4  against 0  net +4  (p = 0.12)
+   Newcastle       for 3  against 0  net +3  (p = 0.25)
+   Arsenal         for 3  against 1  net +2  (p = 0.62)
+   Ipswich         for 2  against 0  net +2  (p = 0.50)
+   Tottenham       for 2  against 0  net +2  (p = 0.50)
+   Everton         for 4  against 3  net +1  (p = 1.00)
+   Wolves          for 3  against 2  net +1  (p = 1.00)
+   Southampton     for 1  against 0  net +1  (p = 1.00)
+   Bournemouth     for 4  against 4  net +0  (p = 1.00)
+   Brighton        for 3  against 3  net +0  (p = 1.00)
+   Liverpool       for 2  against 2  net +0  (p = 1.00)
+   Nott'm Forest   for 2  against 2  net +0  (p = 1.00)
+   Man City        for 1  against 1  net +0  (p = 1.00)
+   Leicester       for 0  against 0  net +0  (p = 1.00)
+   West Ham        for 3  against 4  net -1  (p = 1.00)
+   Aston Villa     for 1  against 2  net -1  (p = 1.00)
+   Sunderland      for 1  against 2  net -1  (p = 1.00)
+   Burnley         for 0  against 1  net -1  (p = 1.00)
+   Leeds           for 0  against 1  net -1  (p = 1.00)
+   Man United      for 2  against 4  net -2  (p = 0.69)
+   Fulham          for 0  against 2  net -2  (p = 0.50)
+   Brentford       for 2  against 5  net -3  (p = 0.45)
+   Crystal Palace  for 0  against 4  net -4  (p = 0.12)
+   Most lopsided club: net +4. Luck makes SOME club at least this lopsided 86% of the time.
+
+2. BIG SIX: 14 VAR errors in their favour, 8 against (p = 0.29).
+   On-field referee errors 2025/26: Big Six 17 for, 15 against (p = 0.86).
+
+3. HOME vs AWAY (2024/25): 8 errors helped the home side, 10 the away side (p = 0.81).
+
+4. REFEREES (2024/25, 10+ games, in Stage 1's baseline): 17 referees. Spearman rho between Stage 1 strictness and panel error rate = +0.28 (p = 0.28).
+   Do referees differ in accuracy more than luck? 18 referees, overall 12.2% of KMIs wrong; chi-square = 23.1 on 17 df, p = 0.15.
+     Referee  Shrunk_Ratio  games  kmis  errors  error_rate
+   S Attwell         1.056     19    38       7       0.184
+    J Brooks         1.055     16    35       2       0.057
+   D England         1.052     20    45       5       0.111
+    P Bankes         1.047     23    44       5       0.114
+    C Pawson         1.042     22    40       7       0.175
+   T Bramall         1.010     11    22       3       0.136
+ M Salisbury         1.009     13    37       6       0.162
+    A Taylor         1.007     31    76       4       0.053
+  T Robinson         1.007     15    43       8       0.186
+     R Jones         1.003     22    43       8       0.186
+  C Kavanagh         1.001     25    38       6       0.158
+   S Barrott         0.985     24    55       8       0.145
+    S Hooper         0.983     24    59       3       0.051
+T Harrington         0.973     18    46       5       0.109
+   J Gillett         0.969     16    40       3       0.075
+    M Oliver         0.950     26    56       3       0.054
+    A Madley         0.940     20    49       6       0.122

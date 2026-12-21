@@ -1,0 +1,32 @@
+STAGE 4C: RECENT-FORM xCARDS (how long a memory should the baseline have?)
+========================================================================
+4180 matches (2015/16 onwards). Lower deviance / avg miss = better.
+vs current = deviance difference against the current baseline (20 matches, K = 10),
+with a 95 % interval from resampling whole matchdays; negative = better.
+
+   version    window    K  avg miss  deviance  vs current  95% interval
+   w38_k5         38    5     1.586    1.2285     -0.0035  -0.0094 to +0.0025
+   w20_k5         20    5     1.589    1.2291     -0.0029  -0.0053 to -0.0002  clearly better
+   w38_k10        38   10     1.588    1.2313     -0.0006  -0.0063 to +0.0051
+   w20_k10        20   10     1.590    1.2320     +0.0000  +0.0000 to +0.0000  <- current
+   w10_k5         10    5     1.594    1.2361     +0.0041  -0.0030 to +0.0114
+   w38_k20        38   20     1.593    1.2373     +0.0053  -0.0008 to +0.0112
+   w10_k10        10   10     1.596    1.2395     +0.0075  +0.0017 to +0.0134  clearly worse
+   w20_k20        20   20     1.596    1.2397     +0.0078  +0.0046 to +0.0107  clearly worse
+   w5_k5           5    5     1.603    1.2479     +0.0159  +0.0058 to +0.0254  clearly worse
+   w10_k20        10   20     1.603    1.2495     +0.0175  +0.0106 to +0.0241  clearly worse
+   w5_k10          5   10     1.606    1.2520     +0.0200  +0.0110 to +0.0284  clearly worse
+   w5_k20          5   20     1.613    1.2622     +0.0303  +0.0207 to +0.0393  clearly worse
+
+Best and worst version each season (deviance):
+   2015/16: best w20_k5, worst w5_k20
+   2016/17: best w5_k10, worst w20_k5
+   2017/18: best w20_k5, worst w5_k20
+   2018/19: best w38_k5, worst w10_k5
+   2019/20: best w38_k5, worst w5_k20
+   2020/21: best w38_k5, worst w5_k20
+   2021/22: best w10_k5, worst w5_k20
+   2022/23: best w38_k5, worst w5_k5
+   2023/24: best w10_k5, worst w5_k20
+   2024/25: best w5_k5, worst w20_k5
+   2025/26: best w20_k5, worst w5_k5

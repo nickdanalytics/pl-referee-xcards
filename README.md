@@ -6,7 +6,7 @@ Are Premier League referees biased? Rather than counting cards, this project com
 
 [![VAR and stoppage-time dashboard: VAR adds a little time, timing every stoppage added a lot](docs/img/dashboard_var.png)](https://nickdanalytics.github.io/pl-referee-xcards/)
 
-**[Explore the interactive dashboard](https://nickdanalytics.github.io/pl-referee-xcards/)** (VAR and stoppage time, referees, and a pick-your-club page ranking today's referees against your club), or the earlier **[Tableau Public dashboard](https://public.tableau.com/app/profile/nicholas.dartford/viz/PremierLeagueRefereeBias/RefereeBiasDashboard)** (pick your club to see its referees).
+**[Explore the interactive dashboard](https://nickdanalytics.github.io/pl-referee-xcards/)** (VAR and stoppage time, referees, and a pick-your-club page ranking today's referees against your club).
 
 ## Key findings
 

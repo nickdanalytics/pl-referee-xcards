@@ -152,6 +152,36 @@ def chunks(n_sims: int):
         done += size
 
 
+def drought_scan(table: pd.DataFrame, unit_col: str, events: np.ndarray, probs: np.ndarray,
+                 n_sims: int, rng: np.random.Generator) -> pd.DataFrame:
+    """Longest run without an event for every unit (club, referee...), with chance tests.
+
+    table must be sorted by date. events: True where the event happened (row-aligned
+    with table); probs: chance of the event in that row under the luck model.
+    """
+    rows, sim_best = [], []
+    for unit, idx in table.groupby(unit_col).indices.items():
+        idx = np.sort(idx)
+        det = run_details(events[idx], table["MatchDate"].iloc[idx])
+        det.update({unit_col: unit, "Games": len(idx), "Events_In_Data": int(events[idx].sum())})
+        rows.append(det)
+        p = probs[idx]
+        best = np.concatenate([longest_quiet_run(rng.random((size, len(idx))) < p)
+                               for size in chunks(n_sims)])
+        sim_best.append(best)
+    out = pd.DataFrame(rows)
+    sim_best = np.column_stack(sim_best)                    # sims x units
+    obs = out["Longest_Run"].to_numpy()
+    out["Chance_this_one"] = ((sim_best >= obs).sum(axis=0) + 1) / (n_sims + 1)
+    sim_max = sim_best.max(axis=1)
+    out["Chance_anyone"] = ((sim_max[:, None] >= obs[None, :]).sum(axis=0) + 1) / (n_sims + 1)
+    out["Typical_Longest_Anyone"] = int(np.median(sim_max))
+    out["Survives"] = out["Chance_anyone"] < SURVIVE_AT
+    first = [unit_col, "Games", "Events_In_Data"]
+    out = out[first + [c for c in out.columns if c not in first]]
+    return out.sort_values("Longest_Run", ascending=False).reset_index(drop=True)
+
+
 # ---------------------------------------------------------------------------
 # 1. Red card droughts
 # ---------------------------------------------------------------------------
@@ -168,29 +198,8 @@ def red_droughts(df: pd.DataFrame, sides: pd.DataFrame, n_sims: int,
     match_red = (df["HR"] + df["AR"]) > 0
     p_match = match_red.groupby(df["Season"]).transform("mean").to_numpy()
 
-    def scan(table, unit_col, events, probs):
-        rows, sim_best = [], []
-        for unit, idx in table.groupby(unit_col).indices.items():
-            idx = np.sort(idx)
-            det = run_details(events[idx], table["MatchDate"].iloc[idx])
-            det.update({unit_col: unit, "Games": len(idx), "Reds_In_Data": int(events[idx].sum())})
-            rows.append(det)
-            p = probs[idx]
-            best = np.concatenate([longest_quiet_run(rng.random((size, len(idx))) < p)
-                                   for size in chunks(n_sims)])
-            sim_best.append(best)
-        out = pd.DataFrame(rows)
-        sim_best = np.column_stack(sim_best)                    # sims x units
-        obs = out["Longest_Run"].to_numpy()
-        out["Chance_this_one"] = ((sim_best >= obs).sum(axis=0) + 1) / (n_sims + 1)
-        sim_max = sim_best.max(axis=1)
-        out["Chance_anyone"] = ((sim_max[:, None] >= obs[None, :]).sum(axis=0) + 1) / (n_sims + 1)
-        out["Typical_Longest_Anyone"] = int(np.median(sim_max))
-        out["Survives"] = out["Chance_anyone"] < SURVIVE_AT
-        return out.sort_values("Longest_Run", ascending=False).reset_index(drop=True)
-
-    clubs = scan(sides, "Team", side_red.to_numpy(), p_side)
-    refs = scan(df, "Referee", match_red.to_numpy(), p_match)
+    clubs = drought_scan(sides, "Team", side_red.to_numpy(), p_side, n_sims, rng)
+    refs = drought_scan(df, "Referee", match_red.to_numpy(), p_match, n_sims, rng)
     return clubs, refs
 
 

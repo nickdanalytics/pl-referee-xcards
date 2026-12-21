@@ -46,3 +46,4 @@ details.table-view summary { cursor: pointer; color: #4B5563; font-size: 0.9rem;
 .ref-unit { font-size: 0.85rem; font-weight: 600; color: #6B7280; letter-spacing: 0; }
 .ref-label { margin-top: 4px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #6B7280; line-height: 1.3; }
 .ref-hint { margin-top: 14px; font-size: 0.75rem; color: #9CA3AF; }
+.ref-card.ref-card-static { position: static; width: auto; max-width: 420px; margin-top: 10px; box-shadow: 0 4px 14px rgba(31,41,55,0.08); }

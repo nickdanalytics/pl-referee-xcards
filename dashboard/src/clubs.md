@@ -28,7 +28,7 @@ const rows = pairs.filter((d) => current.has(d.Referee)).map((d) => {
 const clubs = [...new Set(rows.map((d) => d.Team))].sort();
 ```
 
-# Which of today's referees are toughest on your club?
+# Which current referees are toughest on your club?
 
 <p class="lede">Pick your club. Every referee who took charge of Premier League games in 2025/26 and has refereed your club at least eight times since 2015/16, ranked by how many cards your club got from them compared with what it would normally get in those same fixtures.</p>
 

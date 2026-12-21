@@ -57,18 +57,16 @@ def get(session: requests.Session, url: str, params: dict, tries: int = 4) -> di
 
 
 def season_events(session: requests.Session, start_year: int) -> list[dict]:
-    """All league matches of one season, fetched a week at a time (the feed caps results)."""
+    """All league matches of one season, one day at a time (the feed refuses date ranges)."""
     seen, out = set(), []
     day, end = date(start_year, 8, 1), date(start_year + 1, 7, 31)
     while day <= end:
-        last = min(day + timedelta(days=6), end)
-        data = get(session, BASE + "scoreboard",
-                   {"dates": f"{day:%Y%m%d}-{last:%Y%m%d}", "limit": 200})
+        data = get(session, BASE + "scoreboard", {"dates": f"{day:%Y%m%d}"})
         for ev in data.get("events", []):
             if ev["id"] not in seen and ev.get("status", {}).get("type", {}).get("completed"):
                 seen.add(ev["id"])
                 out.append(ev)
-        day = last + timedelta(days=1)
+        day += timedelta(days=1)
         time.sleep(PAUSE)
     return out
 

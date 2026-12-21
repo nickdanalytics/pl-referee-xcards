@@ -24,6 +24,10 @@ h2 { font-weight: 800; letter-spacing: -0.01em; margin-top: 2.2rem; }
 .tile.coral { border-top: 4px solid var(--coral); }
 .tile.teal { border-top: 4px solid var(--teal); }
 .tile.grey { border-top: 4px solid var(--grey); }
+.tile .eyebrow { display: flex; align-items: center; gap: 0.4rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #4B5563; margin-bottom: 0.35rem; }
+.tile .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #AEB4BE; }
+.tile.teal .eyebrow::before { background: var(--teal); }
+.tile.coral .eyebrow::before { background: var(--coral); }
 
 details.table-view { margin: 0.4rem 0 1.6rem; }
 details.table-view summary { cursor: pointer; color: #4B5563; font-size: 0.9rem; }

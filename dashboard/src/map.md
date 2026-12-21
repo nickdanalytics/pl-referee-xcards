@@ -105,7 +105,7 @@ const plot = Plot.plot({
 // Clicking a referee picks them in the Referee menu; clicking them again, or empty map, clears it
 plot.addEventListener("click", () => {
   const d = plot.value;
-  if (d?.kind === "club") return;
+  if (d?.kind === "club") return void (touch && show(d));
   refInput.value = d ? (d.referee === refPick ? null : d.referee) : null;
   refInput.dispatchEvent(new Event("input", {bubbles: true}));
 });
@@ -133,7 +133,8 @@ function show(d) {
   }
   card.style.display = "block";
 }
-plot.addEventListener("input", () => show(plot.value ?? (touch && ref ? {...ref, kind: "ref"} : null)));
+// On phones the card stays put after you lift your finger; it only changes on the next tap
+plot.addEventListener("input", () => { if (touch && plot.value == null) return; show(plot.value); });
 if (touch && ref) show({...ref, kind: "ref"});
 if (!touch) plot.addEventListener("pointermove", (e) => {
   const box = wrap.getBoundingClientRect();

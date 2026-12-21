@@ -73,6 +73,8 @@ OUTCOMES = [
 ]
 SIDES_MODEL = "Home/away penalties"
 HEADLINE_TERMS = ["VAR", "No_Crowd", "Is_Home:VAR", "Is_Home:No_Crowd"]
+REVIEW_COUNTS = ["VAR_1H", "VAR_2H", "Goals_2H", "Subs_2H", "Cards_2H"]
+REVIEW_SEASONS = ["2019/20", "2020/21"]     # ESPN logged VAR reviews fully only in these
 RULE_2023 = "2023/24 rules (dissent crackdown + full added time)"
 BOUNDARIES = {**BOUNDARY_TYPES, 2023: "2023/24 rule changes"}
 
@@ -101,12 +103,25 @@ def match_extras(key_events: list[dict]) -> dict:
     A red is a second yellow if the text says so, or the same player was booked earlier
     in the match. Stoppage time = the "+n" of the LAST "End Regular Time" event in the
     second half (ESPN sometimes repeats it); None if the match has no such event.
+    Also counts, per half, the VAR review notes, and second-half goals, subs and cards
+    (for the "how long does a review add?" model).
     """
     booked: set[tuple[str | None, str | None]] = set()
     teams: dict[str, dict[str, int]] = {}
     added = None
+    counts = {"VAR_1H": 0, "VAR_2H": 0, "Goals_2H": 0, "Subs_2H": 0, "Cards_2H": 0}
     for k in key_events:
         kind, team = k.get("type") or "", TEAM_MAP.get(k.get("team"), k.get("team"))
+        half = k.get("period")
+        if kind.startswith("VAR") and half in (1, 2):
+            counts[f"VAR_{half}H"] += 1
+        elif half == 2:
+            if kind.startswith(("Goal", "Own Goal", "Penalty - Scored")):
+                counts["Goals_2H"] += 1
+            elif kind == "Substitution":
+                counts["Subs_2H"] += 1
+            elif kind in ("Yellow Card", "Red Card"):
+                counts["Cards_2H"] += 1
         if kind == "End Regular Time" and k.get("period") == 2:
             base, plus = _clock(k.get("clock"))
             if base is not None:
@@ -120,7 +135,7 @@ def match_extras(key_events: list[dict]) -> dict:
         second = "second yellow" in (k.get("text") or "").lower() or (who is not None and (team, who) in booked)
         t = teams.setdefault(team, {"Straight": 0, "Second": 0})
         t["Second" if second else "Straight"] += 1
-    return {"teams": teams, "added_2h": added}
+    return {"teams": teams, "added_2h": added, **counts}
 
 
 def load_extras(game_ids, cache_dir: Path = CACHE_DIR) -> pd.DataFrame:
@@ -131,8 +146,9 @@ def load_extras(game_ids, cache_dir: Path = CACHE_DIR) -> pd.DataFrame:
         if not path.exists():
             continue
         ex = match_extras(json.loads(path.read_text())["keyEvents"])
-        rows.append({"game_id": gid, "Added_2H": ex["added_2h"], "teams": ex["teams"]})
-    return pd.DataFrame(rows, columns=["game_id", "Added_2H", "teams"])
+        rows.append({"game_id": gid, "Added_2H": ex["added_2h"], "teams": ex["teams"],
+                     **{c: ex[c] for c in REVIEW_COUNTS}})
+    return pd.DataFrame(rows, columns=["game_id", "Added_2H", "teams", *REVIEW_COUNTS])
 
 
 def attach_extras(fd: pd.DataFrame, extras: pd.DataFrame) -> pd.DataFrame:
@@ -238,6 +254,41 @@ def summer_ranking(df: pd.DataFrame, sides: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def review_time(df: pd.DataFrame) -> pd.DataFrame:
+    """How many minutes of second-half stoppage does one VAR review add?
+
+    Only 2019/20 and 2020/21, the seasons ESPN logged reviews in full (the counts fade
+    to zero after that). Linear model, one row per match:
+        stoppage ~ second-half reviews + first-half reviews + second-half goals, subs
+                   and cards + season + empty stadiums
+    Goals, subs and cards stop at the main reasons for stoppage, so a review is not
+    credited with the time its goal celebration took anyway. First-half reviews act as a
+    NEGATIVE CONTROL: the second-half clock should not pay for them, so their coefficient
+    should be near zero. If it isn't, "busy" matches simply run longer and the review
+    estimate is inflated. Any review ESPN missed sits in the "no review" group and pulls
+    the estimate towards zero, so treat it as a lower bound. Robust (HC1) errors.
+    """
+    if not set(REVIEW_COUNTS) <= set(df.columns):
+        return pd.DataFrame()
+    import statsmodels.formula.api as smf
+    d = df[df["Season"].isin(REVIEW_SEASONS) & df["Added_2H"].notna()]
+    res = smf.ols("Added_2H ~ VAR_2H + VAR_1H + Goals_2H + Subs_2H + Cards_2H + C(Season) + No_Crowd",
+                  d).fit(cov_type="HC1")
+    ci = res.conf_int()
+    labels = {"VAR_2H": "Each second-half VAR review", "VAR_1H": "Each first-half review (should be ~0)",
+              "Goals_2H": "Each second-half goal", "Subs_2H": "Each second-half substitution",
+              "Cards_2H": "Each second-half card"}
+    rows = [{"model": "Stoppage per event", "term": t, "meaning": m, "scale": "minutes",
+             "estimate": res.params[t], "CI_low": ci.loc[t, 0], "CI_high": ci.loc[t, 1],
+             "p_value": res.pvalues[t], "n_obs": int(res.nobs)} for t, m in labels.items()]
+    with_review = d["VAR_2H"] > 0
+    rows.append({"model": "Raw averages", "term": "with_review", "meaning":
+                 f"Matches with a 2nd-half review: {with_review.sum()}, avg stoppage "
+                 f"{d.loc[with_review, 'Added_2H'].mean():.2f} min vs {d.loc[~with_review, 'Added_2H'].mean():.2f} "
+                 f"without ({(~with_review).sum()} matches)"})
+    return pd.DataFrame(rows)
+
+
 def season_table(df: pd.DataFrame) -> pd.DataFrame:
     """Plain per-season (and VAR period) averages: what fans would see. Dashboard input."""
     out = df.assign(_first=df["MatchDate"]).groupby(["Season", "VAR_Period"], sort=False).agg(
@@ -259,6 +310,7 @@ class Results:
     placebo: pd.DataFrame
     summers: pd.DataFrame
     seasons: pd.DataFrame
+    reviews: pd.DataFrame = field(default_factory=pd.DataFrame)
     notes: dict = field(default_factory=dict)
 
 
@@ -272,7 +324,7 @@ def run(joined: pd.DataFrame, notes: dict | None = None, with_placebo: bool = Tr
                                                    != df["Total_Reds"]).sum())}
     sides = pen_sides(df)
     return Results(its_effects(df, sides), placebo(df, sides) if with_placebo else pd.DataFrame(),
-                   summer_ranking(df, sides), season_table(df), notes)
+                   summer_ranking(df, sides), season_table(df), review_time(df), notes)
 
 
 def _fmt(row: pd.Series) -> str:
@@ -315,6 +367,11 @@ def format_report(r: Results) -> str:
         for _, row in g[g["boundary"] != "Normal summer"].iterrows():
             out.append(f"     {row['boundary']:<22} {row['jump']:+.2f}{u}  rank {int(row['rank'])} of "
                        f"{len(normal) + 1}, p = {row['empirical_p']:.3f}")
+    if not r.reviews.empty:
+        out += ["", "CHECK 3: how much stoppage does a VAR review add? (2019/20 and 2020/21 only,",
+                "the seasons ESPN logged reviews; missed reviews make this a lower bound)"]
+        for _, row in r.reviews.iterrows():
+            out.append(f"   {row['meaning']}" if row["model"] == "Raw averages" else _fmt(row))
     out += ["", "Season averages per match (no model):",
             r.seasons.to_string(index=False, float_format=lambda x: f"{x:.2f}")]
     return "\n".join(out)
@@ -327,6 +384,8 @@ def save(r: Results, results_dir: Path = RESULTS_DIR) -> None:
         r.placebo.to_csv(results_dir / "its_placebo.csv", index=False)
     r.summers.to_csv(results_dir / "summer_jumps.csv", index=False)
     r.seasons.to_csv(results_dir / "season_summary.csv", index=False)
+    if not r.reviews.empty:
+        r.reviews.to_csv(results_dir / "review_time.csv", index=False)
 
 
 def build_joined(input_file: Path = INPUT_FILE, raw_dir: Path = RAW_DIR) -> tuple[pd.DataFrame, dict]:

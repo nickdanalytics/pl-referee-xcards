@@ -106,3 +106,33 @@ def test_outputs(planted):
     t = s[(s["model"] == "Stoppage time (2nd half)") & (s["boundary"] == "2023/24 rule changes")].iloc[0]
     assert t["rank"] == 1
     assert len(planted.seasons) == 13
+
+
+def test_half_counts():
+    ev = [
+        {"type": "VAR - Goal Awarded", "period": 1},
+        {"type": "Goal - Header", "period": 2},
+        {"type": "Penalty - Scored", "period": 2},
+        {"type": "VAR - Penalty Awarded", "period": 2},
+        {"type": "Substitution", "period": 2},
+        {"type": "Yellow Card", "period": 2, "team": "Arsenal", "text": "A B (Arsenal) is shown the yellow card."},
+    ]
+    ex = match_extras(ev)
+    assert (ex["VAR_1H"], ex["VAR_2H"], ex["Goals_2H"], ex["Subs_2H"], ex["Cards_2H"]) == (1, 1, 2, 1, 1)
+
+
+def test_review_time_finds_planted_minutes():
+    """Each second-half review adds 1.5 min; first-half reviews add nothing."""
+    df = planted_league(seed=4)
+    rng = np.random.default_rng(4)
+    n = len(df)
+    df["VAR_1H"] = rng.poisson(0.3, n)
+    df["VAR_2H"] = rng.poisson(0.3, n)
+    df["Goals_2H"] = rng.poisson(1.5, n)
+    df["Subs_2H"] = rng.poisson(5, n)
+    df["Cards_2H"] = rng.poisson(2, n)
+    df["Added_2H"] = (df["Added_2H"] + 1.5 * df["VAR_2H"] + 0.4 * df["Goals_2H"]).round()
+    rv = run(df, {}, with_placebo=False).reviews.set_index("term")
+    assert 1.2 < rv.loc["VAR_2H", "estimate"] < 1.8
+    assert rv.loc["VAR_1H", "CI_low"] < 0 < rv.loc["VAR_1H", "CI_high"]
+    assert rv.loc["VAR_2H", "n_obs"] == 760

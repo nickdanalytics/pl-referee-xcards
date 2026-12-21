@@ -4,9 +4,11 @@ title: Referees and clubs
 
 ```js
 import {CORAL, TEAL, GREY, INK} from "./components/common.js";
+import {refName} from "./components/clubs.js";
+import {optaBars} from "./components/opta.js";
 
 const refs = (await FileAttachment("data/referees.csv").csv({typed: true}))
-  .map((d) => ({...d, pct: 100 * (d.Shrunk_Ratio - 1), lo: 100 * (d.Shrunk_CI_low - 1), hi: 100 * (d.Shrunk_CI_high - 1),
+  .map((d) => ({...d, Referee: refName(d.Referee), pct: 100 * (d.Shrunk_Ratio - 1), lo: 100 * (d.Shrunk_CI_low - 1), hi: 100 * (d.Shrunk_CI_high - 1),
                 verdict: d.q_value < 0.05 ? (d.Shrunk_Ratio > 1 ? "Stricter than expected" : "More lenient than expected") : "Within the normal range"}))
   .sort((a, b) => b.Shrunk_Ratio - a.Shrunk_Ratio);
 const luck = (await FileAttachment("data/club_var_luck.csv").csv({typed: true})).filter((d) => d.n > 0);
@@ -18,11 +20,11 @@ const verdictColour = {domain: ["Stricter than expected", "Within the normal ran
 
 # The fans matter more than the referee
 
-<p class="lede">Every card judged against what those two teams normally pick up (the xCards baseline). Referees do differ a little, but the clearest effect in the data is the crowd.</p>
+<p class="lede">Every card judged against what those two teams normally pick up (the xCards baseline). Referees do differ a little, but the clearest effect in the data is the crowd. Want your own club? See <a href="./clubs">your club's referees</a>.</p>
 
 ## Away teams get extra cards, until the fans disappear
 
-<p class="caption">How many more cards the away side got than the home side, per match. In the empty-stadium games of 2020 and 2021 the gap all but vanished.</p>
+<p class="caption">How many more cards the away side got than the home side, per match. In the Covid matches played behind closed doors, the gap all but vanished. Referees, it seems, hear the crowd more than they'd like to admit.</p>
 
 ```js
 Plot.plot({
@@ -39,25 +41,24 @@ Plot.plot({
 })
 ```
 
-## Referees: one strict, two lenient, the rest normal
+## Referees: a real spread, but only three stand out for sure
 
-<p class="caption">Cards each referee gives compared with what the fixture would normally produce (0 % = exactly as expected), with a 95 % range. Only Mike Dean stands out as strict. Graham Scott and Lee Probert stand out as lenient, though Probert has just 36 matches. Referees with 30+ Premier League games, 2015/16 to 2025/26.</p>
+<p class="caption">Cards each referee gives compared with what the fixture would normally produce (0 % = exactly as expected). Coral bars are stricter and teal bars more lenient, and the stronger the colour, the bigger the gap. The thin line is the 95 % range. A dark outline marks the three referees who stay clearly different even after allowing for testing 32 referees at once. Referees with 30+ Premier League games, 2015/16 to 2025/26.</p>
 
 ```js
-Plot.plot({
-  width,
-  height: 640, marginLeft: 110,
-  x: {label: "Cards vs expected (%)", grid: true, domain: [-20, 20]},
-  y: {label: null, domain: refs.map((d) => d.Referee)},
-  color: {...verdictColour, legend: true},
-  marks: [
-    Plot.ruleX([0], {stroke: INK, strokeOpacity: 0.5}),
-    Plot.ruleY(refs, {y: "Referee", x1: "lo", x2: "hi", stroke: "verdict", strokeWidth: 2, strokeOpacity: 0.6}),
-    Plot.dot(refs, {y: "Referee", x: "pct", fill: "verdict", stroke: "white", strokeWidth: 2, r: 6}),
-    Plot.tip(refs, Plot.pointerY({y: "Referee", x: "pct", title: (d) => `${d.Referee} (${d.Matches} matches)\n${d.pct >= 0 ? "+" : ""}${d.pct.toFixed(1)} % cards vs expected\n95 % range ${d.lo.toFixed(1)} to ${d.hi.toFixed(1)} %\n${d.verdict}`}))
-  ]
-})
+const currentOnly = view(Inputs.toggle({label: "Only referees active in 2025/26"}));
 ```
+
+```js
+const shown = currentOnly ? refs.filter((d) => new Date(d.Last) >= new Date("2025-08-01")) : refs;
+display(optaBars(shown, {y: "Referee", x: "pct", lo: "lo", hi: "hi", n: "Matches", domain: [-24, 24], width, rowH: 28,
+  xLabel: "Cards vs expected (%)", ring: (d) => d.q_value < 0.05,
+  tip: (d) => `${d.Referee} (${d.Matches} matches)\n${d.pct >= 0 ? "+" : ""}${d.pct.toFixed(1)} % cards vs expected\n95 % range ${d.lo.toFixed(1)} to ${d.hi.toFixed(1)} %\n${d.q_value < 0.05 ? "Clearly different, even after allowing for 32 tests" : "Not clearly different from average on its own"}`}));
+```
+
+<div class="small">${currentOnly
+  ? "Among the referees still working in 2025/26, none stands out clearly. Stuart Attwell is the strictest (+6 %) and Andy Madley the most lenient (−6 %), both within the normal range. Mike Dean, Graham Scott and Lee Probert, the three clear cases, have all left the Premier League list."
+  : "Read it like this: Mike Dean (+11 %), Graham Scott (−9 %) and Lee Probert (−9 %, only 36 games) are the clear cases. But the spread in between is real too. David Coote (+7 %) and Martin Atkinson (−7 %) are each not quite clear of average on their own, yet compared with each other Coote gave about 15 % more cards in a like-for-like fixture."}</div>
 
 <details class="table-view"><summary>Show the numbers</summary>
 

@@ -4,7 +4,8 @@ export default {
   title: "Premier League refereeing, measured",
   pages: [
     {name: "VAR and stoppage time", path: "/"},
-    {name: "Referees and clubs", path: "/referees"}
+    {name: "Referees and clubs", path: "/referees"},
+    {name: "Your club's referees", path: "/clubs"}
   ],
   root: "src",
   theme: "air",          // light only: the colours were checked against a white background

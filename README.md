@@ -1,6 +1,6 @@
 # Premier League Referee Discipline: xCards, Club Bias and VAR
 
-> **Status: Stage 1 (core analysis and dashboard) complete. Stage 2 (VAR) results are in; its Alteryx step is in progress.** Stages 3 and 4 are listed under [Future work](#future-work).
+> **Status: Stages 1 (core analysis and dashboard) and 2 (VAR) complete.** Stages 3 and 4 are listed under [Future work](#future-work).
 
 Are Premier League referees biased? Rather than counting cards, this project compares every match from **2015/16 to 2025/26** with the cards those two teams would normally pick up, then asks who and what pushes a game above or below that.
 
@@ -16,7 +16,7 @@ Are Premier League referees biased? Rather than counting cards, this project com
 - **The fixture matters more than the referee:** core derbies +15 %, Big Six meetings +14 %, while referees ease off once a team is 3+ goals ahead at half time and a comeback looks unlikely (−18 %).
 - **VAR barely changed how many cards referees give; empty stadiums changed refereeing far more.** The summer VAR arrived looks like any other summer for cards, fouls and home advantage (stoppages and penalties are not in this data). The summer fans left brought the biggest drop of the twelve seasons in home teams' card and goal advantage. Red cards did jump, but in 2023/24 (the dissent crackdown), not in 2019.
 
-**Tools:** Alteryx Designer (ETL) · Python (pandas, statsmodels, SciPy, pytest) · Tableau Public · GitHub Codespaces
+**Tools:** Alteryx Designer and KNIME (ETL) · Python (pandas, statsmodels, SciPy, pytest) · Tableau Public · GitHub Codespaces
 
 ## Contents
 
@@ -78,7 +78,7 @@ Each stage is finished completely, then reviewed, before the next begins.
 | Stage | Scope | Status |
 |---|---|---|
 | **1. Core** | All 20 clubs; Football-Data CSVs incl. odds; Alteryx ETL; Python schema check and QA script; xCards; bias analysis (count models, mixed effects, Benjamini-Hochberg); one Tableau dashboard | **Complete** ([dashboard](https://public.tableau.com/app/profile/nicholas.dartford/viz/PremierLeagueRefereeBias/RefereeBiasDashboard)) |
-| 2. VAR | Interrupted time series on reds, yellows and home advantage across the three periods | Results in ([findings](docs/var_findings.md)); Alteryx step in progress |
+| 2. VAR | Interrupted time series on reds, yellows and home advantage across the three periods | **Complete** ([findings](docs/var_findings.md); monthly table also built in [KNIME](knime/)) |
 | 3. Machine learning | Small Random Forest compared with the count model | Planned |
 | 4. Extensions | FBref penalties; "Did VAR make games longer?" (Opta ball-in-play time per season since 2006/07, stoppage-time goals per match from FBref); full Linear Regression vs Random Forest, recent-form xCards, second dashboard, PGMOL Key Match Incidents validation | Planned |
 
@@ -155,7 +155,7 @@ docs/           decision log and write-ups
 
 ## Future work
 
-Stage 2's Alteryx step, then Stages 3 and 4 in the [build order](#build-order). This section will be updated as each stage is completed.
+Stages 3 and 4 in the [build order](#build-order). This section will be updated as each stage is completed.
 
 ## Licensing and credits
 

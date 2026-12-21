@@ -35,3 +35,14 @@ details.table-view summary { cursor: pointer; color: #4B5563; font-size: 0.9rem;
 .tile .stats { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin-top: 0.6rem; font-size: 0.9rem; color: #374151; }
 .fan-note { background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 12px; padding: 0.4rem 1.2rem; max-width: 75ch; margin: 1.2rem 0; }
 .fan-note p { margin: 0.7rem 0; }
+
+/* Referee map hover card */
+.ref-card { position: absolute; z-index: 5; width: 250px; background: white; border: 1px solid #E5E7EB; border-radius: 12px; box-shadow: 0 6px 20px rgba(31,41,55,0.12); padding: 0.7rem 0.8rem; pointer-events: none; font-size: 0.85rem; color: #374151; }
+.ref-card-top { display: flex; gap: 0.7rem; align-items: center; margin-bottom: 0.45rem; }
+.ref-card img, .ref-initials { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; }
+.ref-initials { display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 1.1rem; }
+.ref-name { font-weight: 800; color: #1F2937; font-size: 1rem; }
+.ref-from { color: #6B7280; }
+.ref-line { margin-top: 0.15rem; }
+.ref-hint { margin-top: 0.4rem; color: #9CA3AF; font-size: 0.78rem; }
+.ref-credit { margin-top: 0.3rem; color: #9CA3AF; font-size: 0.7rem; }

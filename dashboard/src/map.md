@@ -5,6 +5,7 @@ title: "Referee map: home towns"
 ```js
 import {CORAL, TEAL, INK} from "./components/common.js";
 import {CLUBS, fullName} from "./components/clubs.js";
+import {PHOTOS} from "./components/photos.js";
 
 const uk = await FileAttachment("data/uk_ireland.geojson").json();
 const regions = await FileAttachment("data/regions.geojson").json();
@@ -99,13 +100,8 @@ const plot = Plot.plot({
     ref ? Plot.dot([ref], {x: "lon", y: "lat", r: 19, fill: "none", stroke: INK, strokeWidth: 2}) : null,
     ground ? Plot.dot([ground], {x: "lon", y: "lat", r: 15, fill: badge.bg, stroke: INK, strokeOpacity: 0.3, strokeWidth: 2}) : null,
     ground ? Plot.text([ground], {x: "lon", y: "lat", text: () => badge.code, fill: badge.fg, fontWeight: 800, fontSize: 9}) : null,
-    Plot.tip(withDist, Plot.pointer({x: "lon", y: "lat", maxRadius: 30, title: (d) => [
-      `${d.full_name}`,
-      d.detail,
-      `${d.matches} Premier League games, ${sign(d.pct)} cards vs expected`,
-      ground ? `${Math.round(d.miles)} miles from ${ground.stadium}` : null,
-      d.referee === refPick ? "Click again to clear" : "Click to see the grounds they visit most"
-    ].filter(Boolean).join("\n")}))
+    // Invisible pointer layer: drives the hover card below
+    Plot.dot(withDist, Plot.pointer({x: "lon", y: "lat", maxRadius: 30, r: (d) => d.matches, fill: "none", stroke: INK, strokeWidth: 1}))
   ]
 });
 // Clicking a referee's dot picks them in the Referee menu (clicking them again clears it)
@@ -115,7 +111,33 @@ plot.addEventListener("click", () => {
   refInput.dispatchEvent(new Event("input", {bubbles: true}));
 });
 plot.style.cursor = "pointer";
-display(plot);
+
+// Hover card: photo (or initials), name, home town, record
+const card = html`<div class="ref-card" style="display:none"></div>`;
+const initials = (n) => n.split(" ").map((w) => w[0]).join("").slice(0, 2);
+plot.addEventListener("input", () => {
+  const d = plot.value;
+  if (!d) return void (card.style.display = "none");
+  const photo = PHOTOS[d.referee];
+  card.innerHTML = "";
+  card.append(html`<div class="ref-card-top">
+    ${photo ? html`<img src=${photo.src} alt="">` : html`<div class="ref-initials" style="background:${d.pct >= 0 ? CORAL : TEAL}">${initials(d.full_name)}</div>`}
+    <div><div class="ref-name">${d.full_name}</div><div class="ref-from">${where(d)}</div></div></div>
+    <div class="ref-line">${d.matches} Premier League games, ${sign(d.pct)} cards vs expected</div>
+    ${ground ? html`<div class="ref-line">${Math.round(d.miles)} miles from ${ground.stadium}</div>` : ""}
+    <div class="ref-hint">${d.referee === refPick ? "Click again to clear" : "Click to see the grounds they visit most"}</div>
+    ${photo ? html`<div class="ref-credit">Photo: ${photo.credit}</div>` : ""}`);
+  card.style.display = "block";
+});
+plot.addEventListener("pointermove", (e) => {
+  const box = wrap.getBoundingClientRect();
+  const left = e.clientX - box.left + 16, top = e.clientY - box.top + 16;
+  card.style.left = Math.min(left, box.width - 270) + "px";
+  card.style.top = top + "px";
+});
+plot.addEventListener("pointerleave", () => (card.style.display = "none"));
+const wrap = html`<div style="position:relative">${plot}${card}</div>`;
+display(wrap);
 ```
 
 <p class="caption">Each dot is a referee. Bigger dots have refereed more Premier League games. Coral means they give more cards than expected and teal fewer, and the stronger the colour, the bigger the gap. A solid white edge means we know where they grew up; a dotted edge means we only know where they were born. Pick a referee and lines run to the grounds of every club they've refereed eight or more times: thicker for more games, coral if that club gets more cards than normal under them, teal if fewer.</p>

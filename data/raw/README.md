@@ -24,11 +24,12 @@ python src/schema_check.py    # checks them before they go into Alteryx
 
 Used later for penalties and for splitting second yellows from straight reds. **Raw FBref files must never be committed**, even outside this folder; `.gitignore` blocks anything with `fbref` in its name.
 
-## Understat (oddities hunt, part 2)
+## ESPN (oddities hunt, part 2)
 
-Penalties (scored or missed) and goal minutes, which Football-Data does not have. Downloaded with the `soccerdata` package from [Understat](https://understat.com); the raw files stay in this folder and are **not committed**.
+Goals and penalties (scored or missed) with the minute, which Football-Data does not have. Taken from ESPN's public match feed (the one behind [espn.co.uk](https://www.espn.co.uk/football/) match pages). The raw files stay in this folder and are **not committed**.
 
 ```bash
-pip install soccerdata
-python src/download_understat.py    # saves understat_matches.csv and understat_events.csv
+python src/download_espn.py    # saves espn/<id>.json, espn_matches.csv and espn_events.csv
 ```
+
+(Understat was tried first, on 21 Dec 2026, but its data address had changed and returned only its homepage.)

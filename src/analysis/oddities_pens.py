@@ -1,4 +1,4 @@
-"""Oddities hunt, part 2: penalties and stoppage-time goals (Understat + Football-Data).
+"""Oddities hunt, part 2: penalties and stoppage-time goals (ESPN + Football-Data).
 
   9. Penalty droughts    longest run of home games / away games without being given
                          a penalty, per club
@@ -10,7 +10,7 @@
  12. Late drama          goals after the 90th minute, per club (scored, conceded) and
                          per referee (all goals in their games)
 
-Run from the repository root, after `python src/download_understat.py`:
+Run from the repository root, after `python src/download_espn.py`:
 
     python src/analysis/oddities_pens.py           # print the report
     python src/analysis/oddities_pens.py --save    # ...and save results/oddities/pens_*.csv
@@ -30,8 +30,9 @@ The luck test is the same as part 1 (see src/analysis/oddities.py): thousands of
 simulated histories with nothing odd going on; "Chance_anyone" is the honest
 look-elsewhere number and an oddity survives only if it is below 5 %.
 
-Understat records each penalty as a shot (scored, saved or missed), so a penalty
-"given" here means a penalty taken. Retaken penalties count once.
+ESPN lists penalties scored and missed as key events, so a penalty "given" here means
+a penalty taken. A goal counts as "late" when ESPN's clock shows 90'+ (minute > 90).
+Referees come from Football-Data (ESPN's referee field is only a cross-check).
 """
 
 from __future__ import annotations
@@ -53,7 +54,7 @@ REPORT_FILE = REPO_ROOT / "docs" / "oddities_pens_report.txt"
 SEED = 20261222
 LATE_MINUTE = 90          # a goal with minute > 90 = scored in second-half stoppage time
 
-# Understat team names -> Football-Data team names (only those that differ)
+# ESPN team names -> Football-Data team names (only those that differ)
 TEAM_MAP = {
     "Manchester City": "Man City", "Manchester United": "Man United",
     "Newcastle United": "Newcastle", "Nottingham Forest": "Nott'm Forest",
@@ -72,11 +73,10 @@ TEAM_MAP = {
 # Loading and joining
 # ---------------------------------------------------------------------------
 
-def load_understat(raw_dir: Path = RAW_DIR) -> tuple[pd.DataFrame, pd.DataFrame]:
-    matches = pd.read_csv(raw_dir / "understat_matches.csv")
-    events = pd.read_csv(raw_dir / "understat_events.csv")
-    for t in (matches, events):
-        t["date"] = pd.to_datetime(t["date"])
+def load_espn(raw_dir: Path = RAW_DIR) -> tuple[pd.DataFrame, pd.DataFrame]:
+    matches = pd.read_csv(raw_dir / "espn_matches.csv")
+    events = pd.read_csv(raw_dir / "espn_events.csv")
+    matches["date"] = pd.to_datetime(matches["date"]).dt.tz_localize(None)
     for col in ("home_team", "away_team"):
         matches[col] = matches[col].replace(TEAM_MAP)
     events["team"] = events["team"].replace(TEAM_MAP)
@@ -87,7 +87,7 @@ def join(fd: pd.DataFrame, matches: pd.DataFrame, events: pd.DataFrame) -> tuple
     """Add penalty and late-goal counts per side to the Football-Data matches.
 
     Matched on home team + away team + season-start year (each pairing happens once
-    a season at each ground), which survives Understat dates in UTC.
+    a season at each ground), which survives ESPN dates being in UTC.
     """
     def season_start(d: pd.Series) -> pd.Series:
         return np.where(d.dt.month >= 7, d.dt.year, d.dt.year - 1)
@@ -99,7 +99,7 @@ def join(fd: pd.DataFrame, matches: pd.DataFrame, events: pd.DataFrame) -> tuple
     fd = fd.merge(m, how="left", left_on=["HomeTeam", "AwayTeam", "Start"],
                   right_on=["home_team", "away_team", "Start"])
     notes = {"fd_matches": len(fd), "matched": int(fd["game_id"].notna().sum()),
-             "understat_teams_not_in_fd": sorted(
+             "source_teams_not_in_fd": sorted(
                  set(m["home_team"]) - set(fd["HomeTeam"]))}
     fd = fd[fd["game_id"].notna()].copy()
     fd["game_id"] = fd["game_id"].astype(int)
@@ -329,11 +329,11 @@ def run(fd: pd.DataFrame, matches: pd.DataFrame, events: pd.DataFrame,
 # ---------------------------------------------------------------------------
 
 def report(res: dict[str, pd.DataFrame], notes: dict) -> str:
-    out = ["ODDITIES HUNT, PART 2 (penalties and late goals; Understat + Football-Data)",
+    out = ["ODDITIES HUNT, PART 2 (penalties and late goals; ESPN + Football-Data)",
            f"Matched {notes['matched']} of {notes['fd_matches']} matches. "
            f"Penalties {notes['penalties']}, goals after 90' {notes['late_goals']}, "
            f"latest minute recorded {notes['max_minute']}.",
-           f"Understat team names not matched: {notes['understat_teams_not_in_fd'] or 'none'}",
+           f"ESPN team names not matched: {notes['source_teams_not_in_fd'] or 'none'}",
            f"Survives = Chance_anyone < {SURVIVE_AT:.0%}. Expected penalties allow for team "
            "strength (odds), home/away and season.", ""]
     d = res["pens_droughts"]
@@ -391,11 +391,11 @@ def main() -> int:
     parser.add_argument("--sims", type=int, default=N_SIMS)
     parser.add_argument("--save", action="store_true")
     args = parser.parse_args()
-    for f in (args.input, RAW_DIR / "understat_matches.csv", RAW_DIR / "understat_events.csv"):
+    for f in (args.input, RAW_DIR / "espn_matches.csv", RAW_DIR / "espn_events.csv"):
         if not f.exists():
             print(f"Missing {f}. See data/raw/README.md.")
             return 1
-    matches, events = load_understat()
+    matches, events = load_espn()
     res, notes = run(load(args.input), matches, events, n_sims=args.sims)
     text = report(res, notes)
     print(text)

@@ -4,7 +4,8 @@ export default {
   title: "Premier League refereeing, measured",
   pages: [
     {name: "Referees and clubs", path: "/referees"},
-    {name: "Your club's referees", path: "/clubs"}
+    {name: "Your club's referees", path: "/clubs"},
+    {name: "Where referees come from", path: "/map"}
   ],
   root: "src",
   theme: "air",          // light only: the colours were checked against a white background

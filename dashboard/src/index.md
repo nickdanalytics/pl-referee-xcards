@@ -18,12 +18,12 @@ const s2223 = seasons.find((d) => d.year === 2022), s2324 = seasons.find((d) => 
 
 // Summer markers: drawn between seasons (2018/19 -> 2019/20 is x = 2018.5)
 const rules = [
-  {x: 2018.5, label: "VAR arrives"},
-  {x: 2022.5, label: "Stoppage-time change (2023)"}
+  {x: 2018.5, label: "VAR arrives", color: TEAL},
+  {x: 2022.5, label: "Stoppage-time change (2023)", color: CORAL}
 ];
 function ruleMarks(yTop) {
   return [
-    Plot.ruleX(rules, {x: "x", stroke: INK, strokeOpacity: 0.35, strokeDasharray: "3,3"}),
+    Plot.ruleX(rules, {x: "x", stroke: (d) => d.color, strokeOpacity: 0.9, strokeWidth: 1.5, strokeDasharray: "4,3"}),
     Plot.text(rules, {x: "x", y: yTop, text: "label", dx: 4, textAnchor: "start", fill: "#4B5563", fontSize: 11})
   ];
 }
@@ -38,9 +38,9 @@ function ruleMarks(yTop) {
 <p class="caption">VAR checks are now timed too, so VAR is part of the two minutes, but by our estimate only a small part. Most of it is goals, substitutions and injuries being timed properly.</p>
 
 <div class="tiles">
-  <div class="tile teal"><div class="big">+${Math.round(perReview.estimate * 60)} s</div><div class="what">extra second-half stoppage for each VAR review (2019/20 to 2020/21, likely ${Math.round(perReview.CI_low * 60)} to ${Math.round(perReview.CI_high * 60)} s)</div></div>
-  <div class="tile coral"><div class="big">+${(s2324.Added_2H - s2223.Added_2H).toFixed(1)} min</div><div class="what">second-half stoppage, 2022/23 to 2023/24, the first season of the stoppage-time change</div></div>
-  <div class="tile coral"><div class="big">${s2223.Late_Goals.toFixed(2)} → ${s2324.Late_Goals.toFixed(2)}</div><div class="what">goals after the 90th minute per match, 2022/23 to 2023/24</div></div>
+  <div class="tile teal"><div class="eyebrow">VAR</div><div class="big">+${Math.round(perReview.estimate * 60)} s</div><div class="what">extra stoppage time for each VAR review. Total stoppage then jumped from 2023 onwards (see next tile).</div></div>
+  <div class="tile coral"><div class="eyebrow">2023 change</div><div class="big">+${(s2324.Added_2H - s2223.Added_2H).toFixed(1)} min</div><div class="what">second-half stoppage, 2022/23 to 2023/24, the first season of the stoppage-time change</div></div>
+  <div class="tile coral"><div class="eyebrow">2023 change</div><div class="big">${s2223.Late_Goals.toFixed(2)} → ${s2324.Late_Goals.toFixed(2)}</div><div class="what">goals after the 90th minute per match, 2022/23 to 2023/24</div></div>
 </div>
 
 ## Second-half stoppage time
@@ -177,4 +177,4 @@ Inputs.table(seasons.map((d) => ({Season: d.Season, "Penalties": d.Pens.toFixed(
 
 </details>
 
-<p class="small">Method: interrupted time series with separate steps for VAR (Aug 2019), empty stadiums (Jun 2020 to May 2021) and the 2023/24 changes (the stoppage-time change and the dissent crackdown), each checked against the jumps across seven ordinary summers. Seasons run August to May; 2019/20 combines the with-crowds and empty-stadium parts. Full write-up and code on <a href="https://github.com/nickdanalytics/pl-referee-xcards">GitHub</a>.</p>
+<p class="small">Method: interrupted time series with separate steps for VAR (Aug 2019), empty stadiums (Jun 2020 to May 2021) and the 2023/24 changes (the stoppage-time change and the dissent crackdown), each checked against the jumps across seven ordinary summers. Seasons run August to May; 2019/20 combines the with-crowds and empty-stadium parts. The VAR estimate uses 2019/20 and 2020/21, the only seasons where our match feed logs every VAR review. Full write-up and code on <a href="https://github.com/nickdanalytics/pl-referee-xcards">GitHub</a>.</p>

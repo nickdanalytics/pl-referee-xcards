@@ -19,7 +19,7 @@ const s2223 = seasons.find((d) => d.year === 2022), s2324 = seasons.find((d) => 
 // Summer markers: drawn between seasons (2018/19 -> 2019/20 is x = 2018.5)
 const rules = [
   {x: 2018.5, label: "VAR arrives"},
-  {x: 2022.5, label: "Every stoppage timed (2023)"}
+  {x: 2022.5, label: "Stoppage-time change (2023)"}
 ];
 function ruleMarks(yTop) {
   return [
@@ -29,7 +29,7 @@ function ruleMarks(yTop) {
 }
 ```
 
-# VAR adds a little time. Timing every stoppage added a lot.
+# Matches are now longer: the big jump in stoppage time came in 2023, not when VAR arrived.
 
 <p class="lede">This page covers twelve Premier League seasons (4,560 matches), using the minute each match ended. A VAR review adds about half a minute of stoppage time. The much bigger change came in 2023/24, and it added about two minutes a match.</p>
 

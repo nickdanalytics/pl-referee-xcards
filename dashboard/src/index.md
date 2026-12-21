@@ -40,7 +40,7 @@ function ruleMarks(yTop) {
 <div class="tiles">
   <div class="tile teal"><div class="big">+${Math.round(perReview.estimate * 60)} s</div><div class="what">extra second-half stoppage for each VAR review (2019/20 to 2020/21, likely ${Math.round(perReview.CI_low * 60)} to ${Math.round(perReview.CI_high * 60)} s)</div></div>
   <div class="tile coral"><div class="big">+${(s2324.Added_2H - s2223.Added_2H).toFixed(1)} min</div><div class="what">second-half stoppage, 2022/23 to 2023/24, the first season of the stoppage-time change</div></div>
-  <div class="tile coral"><div class="big">${s2223.Late_Goals.toFixed(2)} → ${s2324.Late_Goals.toFixed(2)}</div><div class="what">goals after the 90th minute per match, same summer</div></div>
+  <div class="tile coral"><div class="big">${s2223.Late_Goals.toFixed(2)} → ${s2324.Late_Goals.toFixed(2)}</div><div class="what">goals after the 90th minute per match, 2022/23 to 2023/24</div></div>
 </div>
 
 ## Second-half stoppage time

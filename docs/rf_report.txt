@@ -1,0 +1,167 @@
+STAGE 3: PREDICTING A MATCH'S CARDS BEFORE KICK-OFF (MACHINE LEARNING)
+========================================================================
+Matches analysed: 4180 (2014/15 burn-in excluded)
+Walk-forward test seasons: 2022/23, 2023/24, 2024/25, 2025/26 (1520 matches). Each is predicted by
+models fitted only on earlier seasons (first fold trains on 2015/16 - 2020/21).
+
+1. SCORES, ALL TEST SEASONS POOLED
+   model                            avg miss   RMSE Poisson dev.   skill mean pred
+   Training average                    1.725  2.192        1.318    0.0%      3.45
+   xCards                              1.657  2.093        1.204    8.7%      3.96
+   Poisson (core)                      1.654  2.077        1.186   10.1%      4.11
+   Poisson (all inputs)                1.661  2.083        1.191    9.6%      4.10
+   Random Forest (core)                1.658  2.101        1.215    7.9%      3.91
+   Random Forest (all inputs)          1.651  2.097        1.210    8.3%      3.89
+   Gradient boosting (all inputs)      1.650  2.106        1.223    7.2%      3.74
+   Actual mean cards per match: 4.01. skill = % of the training-average deviance removed.
+
+   Per season (Poisson deviance; lower is better):
+                                     2022/23  2023/24  2024/25  2025/26
+   Training average                    1.200    1.412    1.451    1.211
+   xCards                              1.145    1.193    1.309    1.168
+   Poisson (core)                      1.140    1.128    1.298    1.179
+   Poisson (all inputs)                1.152    1.143    1.290    1.180
+   Random Forest (core)                1.146    1.250    1.296    1.166
+   Random Forest (all inputs)          1.149    1.253    1.276    1.161
+   Gradient boosting (all inputs)      1.152    1.296    1.267    1.178
+   (actual mean cards)                  3.66     4.32     4.19     3.85
+
+2. IS THE DIFFERENCE REAL? (a minus b; negative = a is better; 95% interval,
+   resampling whole matchdays)
+   Random Forest (all inputs) vs xCards:
+      deviance +0.0059 [-0.0191, +0.0310]   avg miss -0.006 [-0.025, +0.013]
+   Random Forest (all inputs) vs Poisson (all inputs):
+      deviance +0.0182 [-0.0047, +0.0449]   avg miss -0.010 [-0.032, +0.014]
+   Gradient boosting (all inputs) vs Random Forest (all inputs):
+      deviance +0.0137 [-0.0049, +0.0324]   avg miss -0.001 [-0.017, +0.015]
+   Random Forest (all inputs) vs Random Forest (core):
+      deviance -0.0051 [-0.0131, +0.0023]   avg miss -0.007 [-0.014, +0.000]
+   Poisson (all inputs) vs Poisson (core):
+      deviance +0.0055 [-0.0012, +0.0121]   avg miss +0.006 [-0.000, +0.013]
+   Poisson (core) vs xCards:
+      deviance -0.0177 [-0.0434, +0.0081]   avg miss -0.003 [-0.027, +0.021]
+   xCards vs Training average:
+      deviance -0.1149 [-0.1530, -0.0783]   avg miss -0.068 [-0.096, -0.039]
+
+3. THE LUCK CEILING
+   If the Poisson model's predictions were exactly right, cards would still vary by chance (extra spread alpha ~ 0.021).
+   A perfect model would still miss by 1.668 cards a match on average (Poisson deviance 1.141).
+
+4. PROBABILITIES (Brier score: lower is better; skill vs always saying the base rate)
+   5+ cards          Base rate                        Brier 0.2458  skill  +0.0%  (said 27.9% on average, happened 38.0%)
+   5+ cards          Training average                 Brier 0.2470  skill  -0.5%  (said 27.4% on average, happened 38.0%)
+   5+ cards          xCards                           Brier 0.2315  skill  +5.8%  (said 36.4% on average, happened 38.0%)
+   5+ cards          Poisson (core)                   Brier 0.2292  skill  +6.8%  (said 39.1% on average, happened 38.0%)
+   5+ cards          Poisson (all inputs)             Brier 0.2301  skill  +6.4%  (said 38.9% on average, happened 38.0%)
+   5+ cards          Random Forest (core)             Brier 0.2332  skill  +5.1%  (said 35.4% on average, happened 38.0%)
+   5+ cards          Random Forest (all inputs)       Brier 0.2324  skill  +5.5%  (said 35.0% on average, happened 38.0%)
+   5+ cards          Gradient boosting (all inputs)   Brier 0.2339  skill  +4.9%  (said 32.2% on average, happened 38.0%)
+   at least one red  Base rate                        Brier 0.0943  skill  +0.0%  (said 11.1% on average, happened 10.5%)
+   at least one red  logistic                         Brier 0.0957  skill  -1.4%  (said 12.6% on average, happened 10.5%)
+   at least one red  Random Forest                    Brier 0.0949  skill  -0.6%  (said 13.1% on average, happened 10.5%)
+   Calibration (test matches in five equal groups by predicted chance):
+     5+ cards, Random Forest (all inputs): said 21%, happened 28%; said 30%, happened 35%; said 35%, happened 39%; said 40%, happened 42%; said 48%, happened 46%
+     5+ cards, Poisson (all inputs): said 24%, happened 26%; said 33%, happened 31%; said 38%, happened 40%; said 45%, happened 46%; said 55%, happened 46%
+     at least one red, logistic: said 7%, happened 10%; said 10%, happened 10%; said 12%, happened 12%; said 15%, happened 10%; said 20%, happened 12%
+
+5. WHAT MATTERS (shuffle a group of inputs in the test seasons; how much worse does it get?)
+   Random Forest (all inputs):
+     Team card history (xCards)                 +0.0310 (+2.56% of deviance; worse in 4/4 seasons)
+     Betting odds                               +0.0221 (+1.83% of deviance; worse in 4/4 seasons)
+     League table and stakes                    +0.0048 (+0.40% of deviance; worse in 2/4 seasons)
+     Recent card form (last 5)                  +0.0031 (+0.25% of deviance; worse in 3/4 seasons)
+     Derby / Big Six                            +0.0029 (+0.24% of deviance; worse in 4/4 seasons)
+     Referee strictness                         +0.0026 (+0.21% of deviance; worse in 3/4 seasons)
+     Rest days                                  +0.0003 (+0.02% of deviance; worse in 2/4 seasons)
+     Time of season                             +0.0003 (+0.02% of deviance; worse in 2/4 seasons)
+     Era (VAR, empty stadiums, dissent rule)    +0.0000 (+0.00% of deviance; worse in 1/4 seasons)
+   Gradient boosting (all inputs):
+     Betting odds                               +0.0271 (+2.22% of deviance; worse in 4/4 seasons)
+     Team card history (xCards)                 +0.0251 (+2.05% of deviance; worse in 4/4 seasons)
+     Referee strictness                         +0.0139 (+1.14% of deviance; worse in 3/4 seasons)
+     Derby / Big Six                            +0.0130 (+1.06% of deviance; worse in 4/4 seasons)
+     League table and stakes                    +0.0064 (+0.52% of deviance; worse in 3/4 seasons)
+     Time of season                             +0.0028 (+0.23% of deviance; worse in 3/4 seasons)
+     Recent card form (last 5)                  +0.0014 (+0.12% of deviance; worse in 2/4 seasons)
+     Era (VAR, empty stadiums, dissent rule)    +0.0000 (+0.00% of deviance; worse in 0/4 seasons)
+     Rest days                                  -0.0006 (-0.05% of deviance; worse in 2/4 seasons)
+   Poisson (all inputs):
+     League table and stakes                    +0.0441 (+3.70% of deviance; worse in 4/4 seasons)
+     Team card history (xCards)                 +0.0319 (+2.68% of deviance; worse in 4/4 seasons)
+     Betting odds                               +0.0262 (+2.20% of deviance; worse in 4/4 seasons)
+     Derby / Big Six                            +0.0261 (+2.19% of deviance; worse in 4/4 seasons)
+     Time of season                             +0.0085 (+0.71% of deviance; worse in 2/4 seasons)
+     Referee strictness                         +0.0045 (+0.38% of deviance; worse in 3/4 seasons)
+     Recent card form (last 5)                  +0.0005 (+0.04% of deviance; worse in 3/4 seasons)
+     Rest days                                  +0.0002 (+0.02% of deviance; worse in 2/4 seasons)
+     Era (VAR, empty stadiums, dissent rule)    +0.0000 (+0.00% of deviance; worse in 0/4 seasons)
+
+   SHAP, Random Forest (all inputs), last test season: average size of each group's push (cards)
+     Team card history (xCards)                 0.350
+     League table and stakes                    0.151
+     Betting odds                               0.125
+     Era (VAR, empty stadiums, dissent rule)    0.076
+     Referee strictness                         0.067
+     Time of season                             0.056
+     Recent card form (last 5)                  0.056
+     Derby / Big Six                            0.029
+     Rest days                                  0.010
+
+6. TIPPING POINTS (partial dependence, last test season; biggest jump between neighbours)
+   xCards            Random Forest (all inputs)  step +0.182 between 3.629 and 3.673; low-to-high +0.341; range 0.341
+   xCards            Poisson (all inputs)        step +0.138 between 4.247 and 4.379; low-to-high +0.853; range 0.853
+   Strength_Gap_Abs  Random Forest (all inputs)  step -0.204 between 0.500 and 0.564; low-to-high -0.319; range 0.340
+   Strength_Gap_Abs  Poisson (all inputs)        step -0.045 between 0.500 and 0.564; low-to-high -0.439; range 0.439
+   Ref_Strictness    Random Forest (all inputs)  step +0.041 between 1.082 and 1.096; low-to-high +0.119; range 0.127
+   Ref_Strictness    Poisson (all inputs)        step +0.047 between 0.928 and 0.954; low-to-high +0.296; range 0.296
+   Season_Month      Random Forest (all inputs)  step -0.163 between 2.000 and 3.000; low-to-high -0.259; range 0.283
+   Season_Month      Poisson (all inputs)        step +0.398 between 6.000 and 7.000; low-to-high +0.244; range 0.713
+   Rest_Min          Random Forest (all inputs)  step -0.008 between 6.000 and 7.000; low-to-high +0.010; range 0.011
+   Rest_Min          Poisson (all inputs)        step -0.010 between 3.000 and 4.000; low-to-high -0.110; range 0.110
+   Games_Left_Min    Random Forest (all inputs)  step +0.181 between 31.000 and 33.000; low-to-high +0.476; range 0.506
+   Games_Left_Min    Poisson (all inputs)        step +0.037 between 35.000 and 37.000; low-to-high +0.602; range 0.602
+   Position_Gap      Random Forest (all inputs)  step +0.012 between 1.000 and 2.000; low-to-high +0.010; range 0.023
+   Position_Gap      Poisson (all inputs)        step +0.003 between 18.000 and 19.000; low-to-high +0.051; range 0.051
+   Home_Form5_Diff   Random Forest (all inputs)  step +0.038 between -0.332 and -0.260; low-to-high +0.107; range 0.119
+   Home_Form5_Diff   Poisson (all inputs)        step +0.027 between 0.362 and 0.486; low-to-high +0.255; range 0.255
+
+7. SINGLE-MATCH EXPLANATIONS (Random Forest (all inputs), 2025/26)
+   Average match: 3.56 cards. The five matches it expected most cards in:
+   13 Sep 2025 Bournemouth v Brighton (P Bankes): predicted 5.67 (65% chance of 5+), actual 8.
+      Biggest pushes: Team card history (xCards) +0.90, League table and stakes +0.49, Time of season +0.23
+   18 Oct 2025 Nott'm Forest v Chelsea (C Kavanagh): predicted 5.53 (63% chance of 5+), actual 5.
+      Biggest pushes: Team card history (xCards) +0.97, League table and stakes +0.40, Betting odds +0.17
+   13 Sep 2025 Brentford v Chelsea (S Attwell): predicted 5.45 (62% chance of 5+), actual 5.
+      Biggest pushes: Team card history (xCards) +0.88, League table and stakes +0.55, Time of season +0.22
+   31 Aug 2025 Aston Villa v Crystal Palace (S Attwell): predicted 5.41 (61% chance of 5+), actual 5.
+      Biggest pushes: Team card history (xCards) +0.86, League table and stakes +0.42, Time of season +0.24
+   27 Sep 2025 Chelsea v Brighton (S Hooper): predicted 5.39 (61% chance of 5+), actual 9.
+      Biggest pushes: Team card history (xCards) +0.70, League table and stakes +0.47, Time of season +0.24
+
+8. HOME SIDE vs AWAY SIDE (two rows per match, same test seasons)
+   xCards (side)          avg miss 1.088, Poisson deviance 1.092
+   Poisson (side)         avg miss 1.082, Poisson deviance 1.060
+   Random Forest (side)   avg miss 1.078, Poisson deviance 1.072
+   Away sides' extra cards, actual in the test seasons: +16.9%
+   ... as learned by Poisson (side), all else equal: +5.9%
+   ... as learned by Random Forest (side), all else equal: +1.5%
+   Empty-stadium matches (forest fitted on all seasons; descriptive): away extra cards +1.0% as played,
+   +1.2% with the crowd flag switched back on (actual gap in those matches +2.0%)
+
+9. WHY LEAKAGE MATTERS (demonstration only, never a result)
+   2025/26: the honest forest misses by 1.608 cards a match. Given the match's fouls as well, it 'improves' to 1.493
+   (Poisson deviance 1.028). That gain comes from knowing part of the answer.
+
+10. SETTINGS CHOSEN ON EACH TUNE SEASON
+   2022/23 Random Forest (core)             min_samples_leaf=30, max_features=0.33
+   2022/23 Random Forest (all inputs)       min_samples_leaf=30, max_features=0.6
+   2022/23 Gradient boosting (all inputs)   min_samples_leaf=50, learning_rate=0.05, max_iter=100, max_leaf_nodes=7
+   2023/24 Random Forest (core)             min_samples_leaf=100, max_features=0.33
+   2023/24 Random Forest (all inputs)       min_samples_leaf=100, max_features=0.33
+   2023/24 Gradient boosting (all inputs)   min_samples_leaf=50, learning_rate=0.05, max_iter=100, max_leaf_nodes=7
+   2024/25 Random Forest (core)             min_samples_leaf=30, max_features=0.33
+   2024/25 Random Forest (all inputs)       min_samples_leaf=30, max_features=0.33
+   2024/25 Gradient boosting (all inputs)   min_samples_leaf=20, learning_rate=0.05, max_iter=100, max_leaf_nodes=7
+   2025/26 Random Forest (core)             min_samples_leaf=10, max_features=0.33
+   2025/26 Random Forest (all inputs)       min_samples_leaf=10, max_features=0.6
+   2025/26 Gradient boosting (all inputs)   min_samples_leaf=20, learning_rate=0.05, max_iter=300, max_leaf_nodes=7

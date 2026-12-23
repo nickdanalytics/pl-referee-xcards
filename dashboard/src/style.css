@@ -463,3 +463,10 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .kicker .nw { white-space: nowrap; }
 .section-cta { margin-top: 0.9rem; font-weight: 650; color: #1F2937; font-size: 1.02rem; }
 .section-cta::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--coral); margin-right: 0.55rem; vertical-align: 0.1rem; }
+/* Club header: quiet swap when a club is picked */
+@keyframes ch-badge { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: none; } }
+@keyframes ch-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.club-head > span { animation: ch-badge 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.club-head .club-name { animation: ch-rise 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s both; }
+.club-head .small { animation: ch-rise 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both; }
+@media (prefers-reduced-motion: reduce) { .club-head > span, .club-head .club-name, .club-head .small { animation: none; } }

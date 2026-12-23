@@ -44,13 +44,15 @@ const sign = (x) => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(0) + " %";
 const perMatch = (x, n) => (x / n).toFixed(2);
 ```
 
-<div class="club-head">
+```js
+display(html`<div class="club-head">
   ${Object.assign(document.createElement("span"), {innerHTML: badge(CLUBS[club] ?? {code: club.slice(0, 3).toUpperCase(), bg: "#E5E7EB", fg: INK})})}
   <div>
     <div class="club-name">${fullName(club)}</div>
     <div class="small">${mine.length} current referee${mine.length === 1 ? " has" : "s have"} taken charge of 8+ ${fullName(club)} games</div>
   </div>
-</div>
+</div>`);
+```
 
 <div class="tiles">
   ${top.map((d, i) => html`<div class="tile ${d.pct > 0 ? "coral" : "teal"}">

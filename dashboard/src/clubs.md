@@ -1,5 +1,5 @@
 ---
-title: Your club's referees
+title: How your club is refereed
 ---
 
 ```js

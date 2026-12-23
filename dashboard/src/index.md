@@ -210,7 +210,7 @@ const SHIRTS = [
   {name: "REFEREES", num: 1, href: "./referees", body: "#1C2A4E", trim: "#ECDDBF", accent: "#FF3A1F", text: "#FBF7EE", graphic: "whistle",
    title: "Referees and clubs", blurb: "Who's strict, who's lenient, and whether the crowd sways them."},
   {name: "YOUR CLUB", num: 12, href: "./clubs", body: "#F0442A", trim: "#1C2A4E", accent: "#ECDDBF", text: "#FFFFFF", graphic: "sash",
-   title: "Your club's referees", blurb: "Choose your club for a detailed look at how current referees treat it."},
+   title: "How your club is refereed", blurb: "Choose your club for a detailed look at how current referees treat it."},
   {name: "MAP", num: 9, href: "./map", body: "#0E4743", trim: "#ECDDBF", accent: "#FF3A1F", text: "#FBF7EE", graphic: "contours",
    title: "Referee map", blurb: "Where the referees come from, and how they've refereed each club."},
   {name: "VAR", num: 23, href: "./var", body: "#ECDDBF", trim: "#1C2A4E", accent: "#FF3A1F", text: "#1C2A4E", light: true, graphic: "pixels",

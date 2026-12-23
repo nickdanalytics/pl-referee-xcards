@@ -10,7 +10,7 @@ export default {
   title: "Premier League refereeing, measured",
   pages: [
     {name: "Referees and clubs", path: "/referees"},
-    {name: "Your club's referees", path: "/clubs"},
+    {name: "How your club is refereed", path: "/clubs"},
     {name: "Referee map: home towns", path: "/map"},
     {name: "VAR and stoppage time", path: "/var"}
   ],

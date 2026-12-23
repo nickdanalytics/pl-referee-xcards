@@ -326,3 +326,13 @@ html:has(.room) { overflow-x: clip; }
 @media (max-width: 699.98px) {
   #observablehq-sidebar-toggle.sb-nudge { animation: sb-nudge 1.4s cubic-bezier(.34,1.56,.64,1) 2; }
 }
+
+/* Shirts v3: fitted cut, fine type, all hanging at once with light and scale for depth */
+.kit { opacity: 1 !important; filter: brightness(calc(1 - var(--a) * 0.07)) !important; }
+.kit-svg { filter: drop-shadow(0 22px 18px rgba(15,31,28,0.20)) drop-shadow(0 3px 4px rgba(15,31,28,0.12)) !important; }
+.kit-name { font-family: Inter, system-ui, sans-serif; font-weight: 700; font-size: 12.5px; letter-spacing: 0.32em; }
+.kit-num { font-family: "Barlow Condensed", Inter, sans-serif; font-weight: 600; font-size: 92px; letter-spacing: -0.01em; }
+.kit-track { -webkit-mask-image: none !important; mask-image: none !important; }
+.room-rail { height: 3px; top: 26px; background: linear-gradient(#EEF1F4, #9AA3AE); box-shadow: 0 3px 8px rgba(31,41,55,0.16); }
+.kit.is-active .kit-svg { animation: sway 4.5s ease-in-out infinite; }
+@keyframes sway { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(0.6deg); } }

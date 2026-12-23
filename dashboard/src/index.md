@@ -19,47 +19,70 @@ pager: null
 
 ```js
 const SHIRTS = [
-  {name: "REFEREES", num: 1, href: "./referees", body: "#2A3341", trim: "#FF5A36", text: "#FFFFFF",
+  {name: "REFEREES", num: 1, href: "./referees", body: "#1C2532", accent: "#FF5A36", text: "#F4F5F7",
    title: "Referees and clubs", blurb: "Who's strict, who's lenient, and whether the crowd sways them."},
-  {name: "YOUR CLUB", num: 12, href: "./clubs", body: "#FF5A36", trim: "#1F2937", text: "#FFFFFF",
+  {name: "YOUR CLUB", num: 12, href: "./clubs", body: "#E8502E", accent: "#1C2532", text: "#FFFFFF",
    title: "Your club's referees", blurb: "Current referees ranked by how they treat your club."},
-  {name: "MAP", num: 9, href: "./map", body: "#0D9488", trim: "#F2F3F5", text: "#FFFFFF",
+  {name: "MAP", num: 9, href: "./map", body: "#0E4743", accent: "#5EEAD4", text: "#F4F5F7",
    title: "Referee map", blurb: "Where every referee grew up, and how far they are from each ground."},
-  {name: "VAR", num: 23, href: "./var", body: "#EEF0F3", trim: "#0D9488", text: "#1F2937",
+  {name: "VAR", num: 23, href: "./var", body: "#ECEAE4", accent: "#0D9488", text: "#1C2532",
    title: "VAR and stoppage time", blurb: "What VAR changed, and why games got longer in 2023."}
 ];
 
-const SHIRT_PATH = "M84 34 C98 42 142 42 156 34 L203 50 C213 54 219 60 223 70 L238 114 L201 129 L191 106 L191 236 C150 246 90 246 49 236 L49 106 L39 129 L2 114 L17 70 C21 60 27 54 37 50 Z";
+// A modern fitted cut: sloped shoulders, tapered sleeves, slight waist and a curved hem
+const SHIRT_PATH = "M96 30 C106 44 134 44 144 30 L186 41 C199 45 207 51 213 61 L233 99 C235 103 233 106 229 108 L207 117 C203 119 200 117 198 114 L185 93 C183 130 181 172 185 247 C150 258 90 258 55 247 C59 172 57 130 55 93 L42 114 C40 117 37 119 33 117 L11 108 C7 106 5 103 7 99 L27 61 C33 51 41 45 54 41 Z";
 
 function kit(s, i) {
-  const g = `k${i}`;
-  return `<svg viewBox="0 -8 240 262" class="kit-svg" aria-hidden="true">
+  const g = `k${i}`, light = s.body === "#ECEAE4";
+  const ink = light ? "0,0,0" : "255,255,255";
+  return `<svg viewBox="0 -6 240 268" class="kit-svg" aria-hidden="true">
     <defs>
-      <linearGradient id="${g}l" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#fff" stop-opacity="0.22"/>
-        <stop offset="0.45" stop-color="#fff" stop-opacity="0"/>
-        <stop offset="1" stop-color="#000" stop-opacity="0.28"/>
+      <linearGradient id="${g}side" x1="0" x2="1">
+        <stop offset="0.16" stop-color="#000" stop-opacity="${light ? 0.16 : 0.34}"/>
+        <stop offset="0.34" stop-color="#000" stop-opacity="0"/>
+        <stop offset="0.5" stop-color="#fff" stop-opacity="${light ? 0.25 : 0.07}"/>
+        <stop offset="0.68" stop-color="#000" stop-opacity="0"/>
+        <stop offset="0.86" stop-color="#000" stop-opacity="${light ? 0.18 : 0.38}"/>
       </linearGradient>
-      <linearGradient id="${g}s" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0.17" stop-color="#000" stop-opacity="0.28"/>
-        <stop offset="0.3" stop-color="#000" stop-opacity="0"/>
-        <stop offset="0.7" stop-color="#000" stop-opacity="0"/>
-        <stop offset="0.83" stop-color="#000" stop-opacity="0.28"/>
+      <linearGradient id="${g}top" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity="${light ? 0.3 : 0.08}"/>
+        <stop offset="0.35" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity="${light ? 0.1 : 0.25}"/>
       </linearGradient>
+      <pattern id="${g}knit" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="1" height="3" fill="rgb(${ink})" fill-opacity="${light ? 0.035 : 0.045}"/>
+      </pattern>
+      <linearGradient id="${g}metal" x1="0" x2="1">
+        <stop offset="0" stop-color="#8E98A4"/><stop offset="0.5" stop-color="#E4E8EC"/><stop offset="1" stop-color="#8E98A4"/>
+      </linearGradient>
+      <filter id="${g}soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
       <clipPath id="${g}c"><path d="${SHIRT_PATH}"/></clipPath>
     </defs>
-    <path class="hook" d="M120 36 V14 a8 8 0 1 0 -8 -8" fill="none" stroke="#C9D0D8" stroke-width="3" stroke-linecap="round"/>
-    <path class="hanger-bar" d="M34 54 L120 26 L206 54" fill="none" stroke="#C9D0D8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M120 31 V10 a6.5 6.5 0 1 0 -6.5 -6.5" fill="none" stroke="url(#${g}metal)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M60 44 C84 33 104 29 120 29 C136 29 156 33 180 44" fill="none" stroke="url(#${g}metal)" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M96 30 C106 37 134 37 144 30 Z" fill="${s.body}"/>
+    <path d="M96 30 C106 37 134 37 144 30" fill="none" stroke="#000" stroke-opacity="0.35" stroke-width="7"/>
     <g clip-path="url(#${g}c)">
-      <rect x="0" y="0" width="240" height="260" fill="${s.body}"/>
-      <rect x="0" y="0" width="240" height="260" fill="url(#${g}s)"/>
-      <rect x="0" y="0" width="240" height="260" fill="url(#${g}l)"/>
-      <path d="M2 114 L39 129 L41 122 L5 107 Z M238 114 L201 129 L199 122 L235 107 Z" fill="${s.trim}"/>
-      <path d="M84 34 C98 42 142 42 156 34 L160 36 C144 48 96 48 80 36 Z" fill="${s.trim}"/>
+      <rect x="0" y="0" width="240" height="262" fill="${s.body}"/>
+      <rect x="0" y="0" width="240" height="262" fill="url(#${g}knit)"/>
+      <rect x="0" y="0" width="240" height="262" fill="url(#${g}side)"/>
+      <rect x="0" y="0" width="240" height="262" fill="url(#${g}top)"/>
+      <g filter="url(#${g}soft)" fill="none" stroke-linecap="round">
+        <path d="M62 100 C74 132 70 170 64 214" stroke="#000" stroke-opacity="${light ? 0.08 : 0.22}" stroke-width="9"/>
+        <path d="M178 100 C166 132 170 170 176 214" stroke="#000" stroke-opacity="${light ? 0.08 : 0.22}" stroke-width="9"/>
+        <path d="M104 150 C112 180 110 210 104 240" stroke="#fff" stroke-opacity="${light ? 0.35 : 0.06}" stroke-width="10"/>
+        <path d="M58 52 C80 66 92 78 98 96" stroke="#000" stroke-opacity="${light ? 0.06 : 0.16}" stroke-width="8"/>
+        <path d="M182 52 C160 66 148 78 142 96" stroke="#000" stroke-opacity="${light ? 0.06 : 0.16}" stroke-width="8"/>
+      </g>
+      <path d="M90 26 C104 46 136 46 150 26" fill="none" stroke="${s.body}" stroke-width="9"/>
+      <path d="M90 26 C104 46 136 46 150 26" fill="none" stroke="rgb(${ink})" stroke-opacity="0.08" stroke-width="9"/>
+      <path d="M93 32 C105 47 135 47 147 32" fill="none" stroke="${s.accent}" stroke-width="1.6"/>
+      <path d="M200 112 L224 101 M40 112 L16 101" stroke="${s.accent}" stroke-width="1.6"/>
+      <path d="M198 108 L222 97 M42 108 L18 97" stroke="rgb(${ink})" stroke-opacity="0.12" stroke-width="1"/>
     </g>
-    <path d="${SHIRT_PATH}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
-    <text x="120" y="96" text-anchor="middle" fill="${s.text}" class="kit-name" font-size="${s.name.length > 6 ? 24 : 28}">${s.name}</text>
-    <text x="120" y="205" text-anchor="middle" fill="${s.text}" class="kit-num">${s.num}</text>
+    <path d="${SHIRT_PATH}" fill="none" stroke="rgb(${ink})" stroke-opacity="${light ? 0.12 : 0.1}" stroke-width="1"/>
+    <text x="120" y="88" text-anchor="middle" fill="${s.text}" class="kit-name">${s.name}</text>
+    <text x="120" y="190" text-anchor="middle" fill="${s.text}" class="kit-num">${s.num}</text>
   </svg>`;
 }
 
@@ -93,7 +116,7 @@ function measure() {
   const w = slides[0].offsetWidth || 240;
   const wide = innerWidth >= 640;
   const anchor = wide ? col.left - rr.left + w / 2 : rr.width / 2;
-  geo = {w, wide, anchor, gap: w * (wide ? 0.98 : 0.92), colLeft: col.left - rr.left};
+  geo = {w, wide, anchor, gap: w * (wide ? 1.02 : 0.96), colLeft: col.left - rr.left};
   room.style.setProperty("--col", `${geo.colLeft}px`);
   room.classList.toggle("is-wide", wide);
   track.style.height = `${w * 262 / 240 + 70}px`;
@@ -104,12 +127,11 @@ function place() {
   slides.forEach((el, j) => {
     const d = wrap(j - pos, -M / 2 + (geo.wide ? 2 : 0));
     const a = Math.min(Math.abs(d), 1.6);
-    const s = 1 - Math.min(Math.abs(d), 1) * 0.2;
+    const s = 1 - Math.min(Math.abs(d), 1) * 0.1;
     // side shirts slide in a little closer as they shrink, hooks stay on the rail
-    const x = anchor - w / 2 + d * gap - Math.sign(d) * Math.min(Math.abs(d), 1) * w * 0.08;
-    el.style.transform = `translateX(${x.toFixed(1)}px) scale(${s.toFixed(3)}) rotateY(${(-14 * Math.max(-1, Math.min(1, d))).toFixed(1)}deg)`;
+    const x = anchor - w / 2 + d * gap - Math.sign(d) * Math.min(Math.abs(d), 1) * w * 0.03;
+    el.style.transform = `translateX(${x.toFixed(1)}px) scale(${s.toFixed(3)})`;
     el.style.setProperty("--a", a.toFixed(3));
-    el.style.visibility = Math.abs(d) > 3.2 ? "hidden" : "";
     el.style.zIndex = String(10 - Math.round(Math.abs(d) * 2));
   });
   const i = ((Math.round(pos) % N) + N) % N;
@@ -132,7 +154,7 @@ function animateTo(t) {
   cancelAnimationFrame(raf);
   const step = () => {
     const diff = target - pos;
-    pos = Math.abs(diff) < 0.002 ? target : pos + diff * 0.16;
+    pos = Math.abs(diff) < 0.002 ? target : pos + diff * 0.11;
     place();
     if (pos !== target) raf = requestAnimationFrame(step);
     else slides.forEach((el, j) => el.classList.toggle("is-active", Math.abs(wrap(j - pos, -M / 2)) < 0.01));
@@ -158,7 +180,7 @@ track.addEventListener("pointermove", (e) => {
 const end = () => {
   if (!drag) return;
   const moved = drag.moved, v = drag.v; drag = null;
-  if (moved) animateTo(Math.round(pos - Math.max(-1, Math.min(1, v * 0.35))));
+  if (moved) animateTo(Math.round(pos - Math.max(-2, Math.min(2, v * 0.5 * 200 / geo.gap))));
 };
 track.addEventListener("pointerup", end); track.addEventListener("pointercancel", end);
 // Trackpads: sideways scrolling moves the rail too

@@ -107,7 +107,7 @@ function kit(s, i) {
     <text class="kit-name" style="font-size:17px" fill="${light ? s.text : "#FFFFFF"}" stroke="${light ? "#FFFFFF" : "#0B1220"}" stroke-width="1" paint-order="stroke" stroke-linejoin="round">
       <textPath href="#${g}arc" startOffset="50%" text-anchor="middle">${s.name}</textPath>
     </text>
-    <text x="120" y="170" text-anchor="middle" class="kit-num" fill="url(#${g}num)" stroke="${light ? "#FFFFFF" : "#0B1220"}" stroke-width="${light ? 1.6 : 1.1}" paint-order="stroke" stroke-linejoin="round">${s.num}</text>
+    <text x="120" y="170" text-anchor="middle" class="kit-num${String(s.num).length > 1 ? " two" : ""}" fill="url(#${g}num)" stroke="${light ? "#FFFFFF" : "#0B1220"}" stroke-width="${light ? 1.6 : 1.1}" paint-order="stroke" stroke-linejoin="round">${s.num}</text>
   </svg>`;
 }
 
@@ -139,10 +139,11 @@ function measure() {
   const col = room.parentElement.getBoundingClientRect();     // the page column
   const w = slides[0].offsetWidth || 240;
   const wide = innerWidth >= 640;
-  const anchor = wide ? col.left - rr.left + w / 2 : rr.width / 2;
   const gap = w * (wide ? 1.02 : 0.96);
-  // How many shirts fit from the heading to the right edge: the rail only moves if some don't
-  const fit = wide ? Math.max(1, Math.floor((rr.width - (anchor - w / 2) - 16) / gap)) : 1;
+  // If every shirt fits across the screen, the row sits centred; otherwise it starts under the heading and slides
+  const allFit = wide && (N - 1) * gap + w <= rr.width - 48;
+  const anchor = !wide ? rr.width / 2 : allFit ? rr.width / 2 - ((N - 1) * gap) / 2 : col.left - rr.left + w / 2;
+  const fit = !wide ? 1 : allFit ? N : Math.max(1, Math.floor((rr.width - (anchor - w / 2) - 16) / gap));
   geo = {w, wide, anchor, gap, colLeft: col.left - rr.left, roomW: rr.width, maxOff: Math.max(0, N - fit)};
   room.style.setProperty("--col", `${geo.colLeft}px`);
   room.classList.toggle("is-wide", wide);
@@ -161,10 +162,11 @@ function place() {
     el._near = 1 - Math.min(Math.abs(d), 1);
     el.style.zIndex = String(10 - Math.round(Math.abs(d) * 2));
   });
-  // On wide screens the page name and button sit under the chosen shirt
+  // On wide screens the page name and button sit centred under the chosen shirt
   if (geo.wide) {
-    const shift = Math.max(0, Math.min(geo.roomW - geo.colLeft - 480, (pos - off) * gap));
-    floor.style.transform = `translate3d(${shift.toFixed(2)}px,0,0)`;
+    const FW = 400, cx = geo.anchor + (pos - off) * gap;
+    const x = Math.max(24, Math.min(geo.roomW - 24 - FW, cx - FW / 2));
+    floor.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
   } else floor.style.transform = "";
   setInfo(clampI(Math.round(pos)));
 }

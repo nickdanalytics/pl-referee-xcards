@@ -361,3 +361,8 @@ html:has(.room) { overflow-x: clip; }
 .kit-num { font-family: Archivo, Inter, sans-serif !important; font-weight: 600 !important; font-stretch: 78% !important; font-variation-settings: "wdth" 78 !important; font-size: 98px !important; letter-spacing: -0.01em !important; }
 .kit-name { font-family: Archivo, Inter, sans-serif !important; font-weight: 800 !important; font-stretch: 90% !important; font-variation-settings: "wdth" 90 !important; letter-spacing: 0.01em !important; }
 .kit-svg text { text-rendering: geometricPrecision; }
+
+/* Wide screens: the page text under the chosen shirt is one fixed width, so it never runs into the edge */
+.room.is-wide .room-floor { width: 400px; padding: 0 0 30px; text-align: center; }
+.room.is-wide .kit-nav { justify-content: center; }
+.room.is-wide .kit-blurb { margin: 6px auto 0; max-width: 100%; }

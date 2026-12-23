@@ -103,7 +103,9 @@ const plot = Plot.plot({
     ref ? Plot.text(clubs, {x: "blon", y: "blat", text: "code", fill: "fg", fontWeight: 800, fontSize: 6.5 * k, className: "badge"}) : null,
     // Invisible pointer layer over referees and grounds: drives the hover card below
     Plot.dot([...visibleRefs.map((d) => ({...d, kind: "ref"})), ...clubs.map((d) => ({...d, lon: d.blon, lat: d.blat}))], Plot.pointer({x: "lon", y: "lat", maxRadius: 30,
-      r: (d) => (d.kind === "club" ? 9 * k : d.matches), fill: "none", stroke: INK, strokeWidth: 1}))
+      // r runs through the size scale (sqrt, 4k to 16k px over 0 to 330 games), so a club's value is
+      // chosen to come out at 9k + 4 px: a ring just outside the badge rather than across it
+      r: (d) => (d.kind === "club" ? 330 * Math.pow((5 * k + 4) / (12 * k), 2) : d.matches), fill: "none", stroke: INK, strokeWidth: 1.5}))
   ]
 });
 // Entrance: referee dots pop in the first time the map is drawn; picking a referee

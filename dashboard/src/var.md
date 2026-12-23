@@ -4,7 +4,7 @@ title: VAR and stoppage time
 
 ```js
 import {animate, countUp} from "./components/animate.js";
-import {CORAL, TEAL, GREY, INK, bySeason, seasonAxis, seasonLabel, mmssToMin, minToMmss, startYear} from "./components/common.js";
+import {CORAL, TEAL, GREY, INK, bySeason, seasonAxisFor, seasonLabel, mmssToMin, minToMmss, startYear} from "./components/common.js";
 
 const espnRaw = await FileAttachment("data/season_espn.csv").csv({typed: true});
 const bip = (await FileAttachment("data/ball_in_play.csv").csv())
@@ -20,13 +20,14 @@ const s2223 = seasons.find((d) => d.year === 2022), s2324 = seasons.find((d) => 
 
 // Summer markers: drawn between seasons (2018/19 -> 2019/20 is x = 2018.5)
 const rules = [
-  {x: 2018.5, label: "VAR arrives", color: TEAL},
-  {x: 2022.5, label: "Stoppage-time change (2023)", color: CORAL}
+  {x: 2018.5, label: "VAR arrives", short: "VAR", color: TEAL},
+  {x: 2022.5, label: "Stoppage-time change (2023)", short: "2023 change", color: CORAL}
 ];
+const narrow = (w) => w < 560;
 function ruleMarks(yTop) {
   return [
     Plot.ruleX(rules, {x: "x", stroke: (d) => d.color, strokeOpacity: 0.9, strokeWidth: 1.5, strokeDasharray: "4,3"}),
-    Plot.text(rules, {x: "x", y: yTop, text: "label", dx: 4, textAnchor: "start", fill: "#4B5563", fontSize: 11})
+    Plot.text(rules, {x: "x", y: yTop, text: narrow(width) ? "short" : "label", dx: 4, textAnchor: "start", fill: "#4B5563", fontSize: 11})
   ];
 }
 ```
@@ -53,7 +54,7 @@ function ruleMarks(yTop) {
 animate(Plot.plot({
   width,
   height: 320, marginTop: 30,
-  x: seasonAxis,
+  x: seasonAxisFor(width),
   y: {label: "Minutes", domain: [4, 9], grid: true},
   marks: [
     ...ruleMarks(8.9),
@@ -82,14 +83,14 @@ Inputs.table(seasons.map((d) => ({Season: d.Season, "Matches": d.Matches, "2nd-h
 animate(Plot.plot({
   width,
   height: 300, marginTop: 30,
-  x: seasonAxis,
+  x: seasonAxisFor(width),
   y: {label: "Minutes of ball in play", domain: [54, 59], grid: true},
   marks: [
     ...ruleMarks(58.9),
     Plot.lineY(bip.filter((d) => d.year >= 2016), {x: "year", y: "bip", stroke: TEAL, strokeWidth: 2}),
     Plot.dot(bip, {x: "year", y: "bip", fill: TEAL, stroke: "white", strokeWidth: 2, r: 4.5}),
     Plot.text(bip.filter((d) => d.year === 2023), {x: "year", y: "bip", text: "ball_in_play_mmss", dy: -14, fill: INK, fontWeight: 600}),
-    Plot.text(bip.filter((d) => d.year === 2013), {x: "year", y: "bip", text: (d) => `${d.ball_in_play_mmss} (record high until 2023/24)`, dx: 10, textAnchor: "start", fill: INK, fontWeight: 600}),
+    Plot.text(bip.filter((d) => d.year === 2013), {x: "year", y: "bip", text: (d) => narrow(width) ? d.ball_in_play_mmss : `${d.ball_in_play_mmss} (record high until 2023/24)`, dx: 10, textAnchor: "start", fill: INK, fontWeight: 600}),
     Plot.tip(bip, Plot.pointerX({x: "year", y: "bip", title: (d) => `${d.season}\n${d.ball_in_play_mmss} of ball in play${d.match_length_mmss ? `\nmatch length ${d.match_length_mmss}` : ""}`}))
   ]
 }))
@@ -111,7 +112,7 @@ Inputs.table(bip.map((d) => ({Season: d.season, "Ball in play": d.ball_in_play_m
 animate(Plot.plot({
   width,
   height: 280, marginTop: 30,
-  x: seasonAxis,
+  x: seasonAxisFor(width),
   y: {label: "Goals after 90' per match", domain: [0, 0.32], grid: true},
   marks: [
     ...ruleMarks(0.31),
@@ -132,15 +133,15 @@ const reds = seasons.flatMap((d) => [
 ]);
 display(animate(Plot.plot({
   width,
-  height: 300, marginTop: 30, marginRight: 100,
-  x: seasonAxis,
+  height: 300, marginTop: 30, marginRight: narrow(width) ? 16 : 100,
+  x: seasonAxisFor(width),
   y: {label: "Per match", domain: [0, 0.1], grid: true},
   color: {domain: ["Straight red", "Second yellow"], range: [TEAL, CORAL], legend: true},
   marks: [
     ...ruleMarks(0.098),
     Plot.lineY(reds, {x: "year", y: "value", stroke: "kind", strokeWidth: 2}),
     Plot.dot(reds, {x: "year", y: "value", fill: "kind", stroke: "white", strokeWidth: 2, r: 4}),
-    Plot.text(reds, Plot.selectLast({x: "year", y: "value", z: "kind", text: "kind", dx: 8, textAnchor: "start", fill: INK})),
+    narrow(width) ? null : Plot.text(reds, Plot.selectLast({x: "year", y: "value", z: "kind", text: "kind", dx: 8, textAnchor: "start", fill: INK})),
     Plot.tip(reds, Plot.pointer({x: "year", y: "value", title: (d) => `${d.Season}\n${d.kind}: ${d.value.toFixed(3)} per match`}))
   ]
 })));
@@ -157,15 +158,15 @@ const pens = seasons.flatMap((d) => [
 ]);
 display(animate(Plot.plot({
   width,
-  height: 300, marginTop: 30, marginRight: 90,
-  x: seasonAxis,
+  height: 300, marginTop: 30, marginRight: narrow(width) ? 16 : 90,
+  x: seasonAxisFor(width),
   y: {label: "Penalties per match", domain: [0, 0.2], grid: true},
   color: {domain: ["Home side", "Away side"], range: [TEAL, CORAL], legend: true},
   marks: [
     ...ruleMarks(0.197),
     Plot.lineY(pens, {x: "year", y: "value", stroke: "side", strokeWidth: 2}),
     Plot.dot(pens, {x: "year", y: "value", fill: "side", stroke: "white", strokeWidth: 2, r: 4}),
-    Plot.text(pens, Plot.selectLast({x: "year", y: "value", z: "side", text: "side", dx: 8, textAnchor: "start", fill: INK})),
+    narrow(width) ? null : Plot.text(pens, Plot.selectLast({x: "year", y: "value", z: "side", text: "side", dx: 8, textAnchor: "start", fill: INK})),
     Plot.tip(pens, Plot.pointer({x: "year", y: "value", title: (d) => `${d.Season}\n${d.side}: ${d.value.toFixed(3)} penalties per match`}))
   ]
 })));

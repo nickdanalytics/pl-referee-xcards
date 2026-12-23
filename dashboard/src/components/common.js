@@ -29,7 +29,13 @@ export function bySeason(rows, cols) {
 }
 
 // Shared x axis for season charts: one tick per season, labelled "15/16"
-export const seasonAxis = {label: null, tickFormat: (y) => `${String(y % 100).padStart(2, "0")}/${String((y + 1) % 100).padStart(2, "0")}`, ticks: 12};
+const shortSeason = (y) => `${String(y % 100).padStart(2, "0")}/${String((y + 1) % 100).padStart(2, "0")}`;
+export const seasonAxis = {label: null, tickFormat: shortSeason, ticks: 12};
+// On narrow screens label every other season, keeping 2019/20 (VAR) and 2023/24 (the
+// stoppage-time change) among them
+export const seasonAxisFor = (width) => width < 560
+  ? {label: null, tickFormat: shortSeason, ticks: [2015, 2017, 2019, 2021, 2023, 2025]}
+  : seasonAxis;
 
 // Vertical markers for the two changes the page is about
 export const markers = [

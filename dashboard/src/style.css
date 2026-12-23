@@ -226,3 +226,9 @@ details.table-view summary { cursor: pointer; color: #4B5563; font-size: 0.9rem;
 @media (min-width: 700px) and (max-width: calc(640px + 6rem + 272px - 1px)) {
   #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar .sb-brand-mark { margin-left: 8px; }
 }
+
+/* Phones: the closed sidebar's open button sits on the white page, so give it ink and a pill */
+@media (max-width: 699.98px) {
+  #observablehq-sidebar-toggle:not(:checked) { color: #1F2937; }
+  #observablehq-sidebar-toggle:not(:checked)::before { opacity: 1; }
+}

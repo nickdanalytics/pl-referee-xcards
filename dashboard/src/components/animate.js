@@ -28,19 +28,26 @@ function whenReady(el, fn) {
   };
   requestAnimationFrame(wait);
 }
-function onVisible(el, play) {
+// `edge`: how far down the screen the element's top must be before it plays (1 = anywhere
+// on screen). Phone browsers report a shorter window while their toolbars settle, and
+// some only report the first intersection after a touch, so check directly as well
+function onVisible(el, play, edge = 0.9) {
   let done = false;
-  const go = () => { if (done) return; done = true; io.disconnect(); removeEventListener("scroll", check); play(); };
-  // Some phones only report the first intersection after a touch, so also check directly
+  const stop = () => { io.disconnect(); removeEventListener("scroll", check); removeEventListener("resize", check); visualViewport?.removeEventListener("resize", check); };
+  const go = () => { if (done) return; done = true; stop(); play(); };
   const check = () => {
+    if (done || !el.isConnected) return;
     const r = el.getBoundingClientRect();
-    if (r.height > 0 && r.top < innerHeight * 0.9 && r.bottom > 0) go();
+    const h = Math.max(innerHeight, document.documentElement.clientHeight, visualViewport?.height || 0);
+    if (r.height > 0 && r.top < h * edge && r.bottom > 0) go();
   };
   const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) go(); },
-    {threshold: 0, rootMargin: "0px 0px -10% 0px"});
+    {threshold: 0, rootMargin: `0px 0px -${Math.round((1 - edge) * 100)}% 0px`});
   io.observe(el);
   addEventListener("scroll", check, {passive: true});
-  [0, 250, 800, 1600].forEach((t) => setTimeout(check, t));
+  addEventListener("resize", check);
+  visualViewport?.addEventListener("resize", check);
+  [0, 100, 250, 500, 800, 1200, 1600, 2500, 4000].forEach((t) => setTimeout(check, t));
 }
 
 const centre = (b) => ({x: b.x + b.width / 2, y: b.y + b.height / 2});
@@ -168,6 +175,8 @@ export function countUp(text, {duration = 900} = {}) {
     span.textContent = parts.map((p, i) => (i % 2 ? (nums[i].v * t).toFixed(nums[i].dp) : p)).join("");
   };
   render(0);
+  // Big numbers play as soon as any part is on screen (the first card is often just
+  // above a phone's floating toolbar)
   whenReady(span, () => onVisible(span, () => {
     const start = performance.now();
     const tick = (now) => {
@@ -176,6 +185,6 @@ export function countUp(text, {duration = 900} = {}) {
       if (t < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
-  }));
+  }, 1));
   return span;
 }

@@ -42,6 +42,11 @@ const mine = rows.filter((d) => d.Team === club).sort((a, b) => b.pct - a.pct);
 const top = mine.slice(0, 3);
 const sign = (x) => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(0) + " %";
 const perMatch = (x, n) => (x / n).toFixed(2);
+const perGame = (d) => {
+  const x = (d.Cards - d.expectedForClub) / d.Matches, v = Math.abs(x);
+  const t = v >= 0.95 && v < 1.05 ? "1" : v.toFixed(1);
+  return `About ${t} ${x >= 0 ? "extra" : "fewer"} card${t === "1" ? "" : "s"} a game`;
+};
 ```
 
 ```js
@@ -54,11 +59,14 @@ display(html`<div class="club-head">
 </div>`);
 ```
 
+<p class="small pairs-note">These percentages can look dramatic, but most referees have taken charge of a club fewer than 20 times, so even a few extra cards can push the percentage up sharply. Across all 415 referee and club pairings, none stands out from what chance alone would produce.</p>
+
 <div class="tiles">
   ${top.map((d, i) => html`<div class="tile ${d.pct > 0 ? "coral" : "teal"}">
     <div class="rank">${i === 0 ? "Toughest" : i === 1 ? "Second toughest" : "Third toughest"}</div>
     <div class="ref">${d.name}</div>
     <div class="big">${countUp(sign(d.pct))}</div>
+    <div class="per-game">${perGame(d)}</div>
     <div class="what">${d.Cards} cards in ${d.Matches} games, where ${fullName(club)} would normally get about ${Math.round(d.expectedForClub)}</div>
     ${hasSplit ? html`<div class="stats"><span><b>${perMatch(d.Yellows, d.Matches)}</b> yellows a game</span><span><b>${d.Reds}</b> red${d.Reds === 1 ? "" : "s"} in ${d.Matches} games</span><span><b>${perMatch(d.Fouls, d.Matches)}</b> fouls a game</span></div>` : ""}
     <div class="what small">Against other clubs, ${d.name.split(" ").slice(-1)} gives ${Math.abs(d.general) < 0.5 ? "about as many cards as expected" : `${Math.abs(Math.round(d.general))} % ${d.general > 0 ? "more" : "fewer"} cards than expected`}.</div>

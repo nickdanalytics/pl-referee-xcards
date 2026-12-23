@@ -19,13 +19,13 @@ pager: null
 
 ```js
 const SHIRTS = [
-  {name: "REFEREES", num: 1, href: "./referees", body: "#1C2532", accent: "#FF5A36", text: "#F4F5F7",
+  {name: "REFEREES", num: 1, href: "./referees", body: "#1C2A4E", accent: "#FF3A1F", text: "#FBF7EE",
    title: "Referees and clubs", blurb: "Who's strict, who's lenient, and whether the crowd sways them."},
-  {name: "YOUR CLUB", num: 12, href: "./clubs", body: "#E8502E", accent: "#1C2532", text: "#FFFFFF",
+  {name: "YOUR CLUB", num: 12, href: "./clubs", body: "#F0442A", accent: "#1C2A4E", text: "#FFFFFF",
    title: "Your club's referees", blurb: "Current referees ranked by how they treat your club."},
-  {name: "MAP", num: 9, href: "./map", body: "#0E4743", accent: "#5EEAD4", text: "#F4F5F7",
+  {name: "MAP", num: 9, href: "./map", body: "#0E4743", accent: "#ECDDBF", text: "#FBF7EE",
    title: "Referee map", blurb: "Where every referee grew up, and how far they are from each ground."},
-  {name: "VAR", num: 23, href: "./var", body: "#ECEAE4", accent: "#0D9488", text: "#1C2532",
+  {name: "VAR", num: 23, href: "./var", body: "#ECDDBF", accent: "#FF3A1F", text: "#1C2A4E", light: true,
    title: "VAR and stoppage time", blurb: "What VAR changed, and why games got longer in 2023."}
 ];
 
@@ -33,7 +33,7 @@ const SHIRTS = [
 const SHIRT_PATH = "M96 30 C106 44 134 44 144 30 L186 41 C199 45 207 51 213 61 L233 99 C235 103 233 106 229 108 L207 117 C203 119 200 117 198 114 L185 93 C183 130 181 172 185 247 C150 258 90 258 55 247 C59 172 57 130 55 93 L42 114 C40 117 37 119 33 117 L11 108 C7 106 5 103 7 99 L27 61 C33 51 41 45 54 41 Z";
 
 function kit(s, i) {
-  const g = `k${i}`, light = s.body === "#ECEAE4";
+  const g = `k${i}`, light = !!s.light;
   const ink = light ? "0,0,0" : "255,255,255";
   return `<svg viewBox="0 -6 240 268" class="kit-svg" aria-hidden="true">
     <defs>
@@ -86,13 +86,12 @@ function kit(s, i) {
   </svg>`;
 }
 
-// Endless rail: two copies of the shirts on a loop, placed by a continuous position so the
-// first shirt follows the last with no rewind. Desktop: the current shirt lines up under the
+// The rail holds one shirt per page, placed by a continuous position so it glides as one piece. Desktop: the current shirt lines up under the
 // heading; phones: it sits in the middle.
-const N = SHIRTS.length, COPIES = 2, M = N * COPIES;
+const N = SHIRTS.length, M = N;   // one shirt per page: add a page, add a shirt
 const slides = d3.range(M).map((j) => {
   const s = SHIRTS[j % N];
-  const a = html`<a class="kit" href=${s.href} data-i=${j % N} aria-label=${s.title} tabindex=${j < N ? 0 : -1}></a>`;
+  const a = html`<a class="kit" href=${s.href} data-i=${j % N} aria-label=${s.title} tabindex=0></a>`;
   a.innerHTML = kit(s, j);
   return a;
 });
@@ -116,26 +115,34 @@ function measure() {
   const w = slides[0].offsetWidth || 240;
   const wide = innerWidth >= 640;
   const anchor = wide ? col.left - rr.left + w / 2 : rr.width / 2;
-  geo = {w, wide, anchor, gap: w * (wide ? 1.02 : 0.96), colLeft: col.left - rr.left};
+  const gap = w * (wide ? 1.02 : 0.96);
+  // How many shirts fit from the heading to the right edge: the rail only moves if some don't
+  const fit = wide ? Math.max(1, Math.floor((rr.width - (anchor - w / 2) - 16) / gap)) : 1;
+  geo = {w, wide, anchor, gap, colLeft: col.left - rr.left, roomW: rr.width, maxOff: Math.max(0, N - fit)};
   room.style.setProperty("--col", `${geo.colLeft}px`);
   room.classList.toggle("is-wide", wide);
   track.style.height = `${w * 262 / 240 + 70}px`;
 }
+const floor = room.querySelector(".room-floor");
 function place() {
   if (!geo) measure();
-  const {w, anchor, gap} = geo;
+  const {w, anchor, gap, maxOff} = geo;
+  const off = Math.max(0, Math.min(maxOff, pos));       // where the rail sits
   slides.forEach((el, j) => {
-    const d = wrap(j - pos, -M / 2 + (geo.wide ? 2 : 0));
+    const d = j - pos;                                   // distance from the chosen shirt
     const a = Math.min(Math.abs(d), 1.6);
     const s = 1 - Math.min(Math.abs(d), 1) * 0.1;
-    // side shirts slide in a little closer as they shrink, hooks stay on the rail
-    const x = anchor - w / 2 + d * gap - Math.sign(d) * Math.min(Math.abs(d), 1) * w * 0.03;
+    const x = anchor - w / 2 + (j - off) * gap;
     el.style.transform = `translateX(${x.toFixed(1)}px) scale(${s.toFixed(3)})`;
     el.style.setProperty("--a", a.toFixed(3));
     el.style.zIndex = String(10 - Math.round(Math.abs(d) * 2));
   });
-  const i = ((Math.round(pos) % N) + N) % N;
-  setInfo(i);
+  // On wide screens the page name and button sit under the chosen shirt
+  if (geo.wide) {
+    const shift = Math.max(0, Math.min(geo.roomW - geo.colLeft - 480, (pos - off) * gap));
+    floor.style.transform = `translateX(${shift.toFixed(1)}px)`;
+  } else floor.style.transform = "";
+  setInfo(clampI(Math.round(pos)));
 }
 function setInfo(i) {
   if (i === active) return;
@@ -148,23 +155,28 @@ function setInfo(i) {
     <a class="kit-open" href=${s.href}>Open page <span>→</span></a>
   </div>`);
   dots.querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", j === i));
+  prev.disabled = i === 0; next.disabled = i === N - 1;
 }
 function animateTo(t) {
+  const from = pos, start = performance.now();
   target = t;
+  const dur = Math.min(900, 420 + Math.abs(t - from) * 160);
   cancelAnimationFrame(raf);
-  const step = () => {
-    const diff = target - pos;
-    pos = Math.abs(diff) < 0.002 ? target : pos + diff * 0.11;
+  const ease = (x) => 1 - Math.pow(1 - x, 4);
+  const step = (now) => {
+    const k = Math.min(1, (now - start) / dur);
+    pos = from + (target - from) * ease(k);
     place();
-    if (pos !== target) raf = requestAnimationFrame(step);
-    else slides.forEach((el, j) => el.classList.toggle("is-active", Math.abs(wrap(j - pos, -M / 2)) < 0.01));
+    if (k < 1) raf = requestAnimationFrame(step);
+    else slides.forEach((el, j) => el.classList.toggle("is-active", Math.abs(j - pos) < 0.01));
   };
   slides.forEach((el) => el.classList.remove("is-active"));
   raf = requestAnimationFrame(step);
 }
-const go = (delta) => animateTo(Math.round(target) + delta);
+const clampI = (i) => Math.max(0, Math.min(N - 1, i));
+const go = (delta) => animateTo(clampI(Math.round(target) + delta));
 // Shortest way round to shirt i
-const goTo = (i) => { const cur = ((Math.round(target) % N) + N) % N; let d = i - cur; if (d > N / 2) d -= N; if (d < -N / 2) d += N; go(d); };
+const goTo = (i) => animateTo(clampI(i));
 
 // Swipe and drag: horizontal moves steer the rail, vertical ones scroll the page as normal
 let drag = null;
@@ -175,12 +187,14 @@ track.addEventListener("pointermove", (e) => {
   if (!drag.moved) { if (Math.abs(dx) < 6) return; if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; } drag.moved = true; track.setPointerCapture(drag.id); cancelAnimationFrame(raf); }
   const now = performance.now();
   drag.v = (e.clientX - drag.lx) / Math.max(1, now - drag.t); drag.lx = e.clientX; drag.t = now;
-  pos = drag.p - dx / geo.gap; target = pos; place();
+  let p = drag.p - dx / geo.gap;
+  if (p < 0) p = -Math.pow(-p, 0.6) * 0.35; else if (p > N - 1) p = N - 1 + Math.pow(p - N + 1, 0.6) * 0.35;
+  pos = p; target = pos; place();
 });
 const end = () => {
   if (!drag) return;
   const moved = drag.moved, v = drag.v; drag = null;
-  if (moved) animateTo(Math.round(pos - Math.max(-2, Math.min(2, v * 0.5 * 200 / geo.gap))));
+  if (moved) animateTo(clampI(Math.round(pos - Math.max(-2, Math.min(2, v * 0.5 * 200 / geo.gap)))));
 };
 track.addEventListener("pointerup", end); track.addEventListener("pointercancel", end);
 // Trackpads: sideways scrolling moves the rail too
@@ -192,7 +206,7 @@ track.addEventListener("wheel", (e) => {
   if (now - wheelT > 350 && Math.abs(e.deltaX) > 4) { wheelT = now; go(e.deltaX > 0 ? 1 : -1); }
 }, {passive: false});
 slides.forEach((el, j) => el.addEventListener("click", (e) => {
-  const d = wrap(j - pos, -M / 2);
+  const d = j - pos;
   if (Math.abs(d) > 0.3) { e.preventDefault(); go(Math.round(d)); }
 }));
 track.addEventListener("dragstart", (e) => e.preventDefault());
@@ -206,6 +220,37 @@ track.addEventListener("keydown", (e) => {
 const ro = new ResizeObserver(() => { measure(); place(); }); ro.observe(room);
 invalidation.then(() => { ro.disconnect(); cancelAnimationFrame(raf); });
 requestAnimationFrame(() => { measure(); place(); slides[0].classList.add("is-active"); });
+
+// Hanger physics: each shirt swings from its hook, pushed by how fast the rail moves, and
+// lifts and sways when you hover over it. A damped spring brings it back to rest.
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const svgs = slides.map((el) => el.querySelector(".kit-svg"));
+const phys = slides.map(() => ({th: 0, om: 0, lift: 0, hover: false}));
+slides.forEach((el, j) => {
+  el.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { phys[j].hover = true; phys[j].om += 0.9 * (Math.random() < 0.5 ? -1 : 1); } });
+  el.addEventListener("pointerleave", () => { phys[j].hover = false; });
+});
+let lastPos = pos, lastT = performance.now(), vel = 0, physRaf = 0;
+function physics(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000) || 0.016;
+  lastT = now;
+  const v = ((pos - lastPos) * (geo?.gap || 250)) / dt;      // rail speed, px per second
+  lastPos = pos;
+  const acc = (v - vel) / dt; vel = v;
+  phys.forEach((p, j) => {
+    // the rail's acceleration tips the shirt the other way, like a real hanger
+    const drive = -acc * 0.012;
+    p.om += (-(34 + (j % 4) * 5) * p.th - 2.6 * p.om + drive) * dt;
+    p.th += p.om * dt;
+    p.th = Math.max(-9, Math.min(9, p.th));
+    const idle = j >= 0 && slides[j].classList.contains("is-active") ? Math.sin(now / 900) * 0.5 : 0;
+    p.lift += ((p.hover ? -10 : 0) - p.lift) * Math.min(1, dt * 10);
+    svgs[j].style.transform = `translateY(${p.lift.toFixed(2)}px) rotate(${(p.th + idle).toFixed(3)}deg)`;
+  });
+  physRaf = requestAnimationFrame(physics);
+}
+if (!reduceMotion) physRaf = requestAnimationFrame(physics);
+invalidation.then(() => cancelAnimationFrame(physRaf));
 ```
 
 ## How it was built
@@ -309,17 +354,25 @@ function render(cur) {
   lanes.forEach((l, i) => {
     const node = l.path.node(), len = node.getTotalLength();
     const solid = i + 2 <= reached, upcoming = i + 2 === reached + 1;
-    l.path.classed("solid", solid).classed("upcoming", upcoming).classed("hidden", !solid && !upcoming)
+    const was = node.dataset.state || "hidden", now = solid ? "solid" : upcoming ? "upcoming" : "hidden";
+    node.dataset.state = now;
+    if (now === "hidden" && was !== "hidden") {
+      // going back a step: the pass rolls back up towards the earlier player
+      node.getAnimations().forEach((a) => a.cancel());
+      node.animate([{strokeDasharray: `${len} ${len}`, strokeDashoffset: 0, opacity: 1}, {strokeDasharray: `${len} ${len}`, strokeDashoffset: len, opacity: 1}],
+        {duration: 420, easing: "cubic-bezier(.4,0,.2,1)"}).onfinish = () => l.path.classed("hidden", true);
+      l.path.classed("solid", false).classed("upcoming", false);
+      return;
+    }
+    l.path.classed("solid", solid).classed("upcoming", upcoming).classed("hidden", now === "hidden")
       .attr("stroke", solid ? "rgba(255,255,255,0.75)" : l.grad);
-    if (upcoming && !node.dataset.drawn) {
-      node.dataset.drawn = "1";
-      node.animate([{strokeDasharray: `0 ${len}`}, {strokeDasharray: `${len} 0`}], {duration: 700, easing: "cubic-bezier(.22,1,.36,1)"})
-        .onfinish = () => node.style.removeProperty("stroke-dasharray");
+    if (now === "upcoming" && was !== "upcoming" && was !== "solid") {
+      node.animate([{strokeDasharray: `0 ${len}`}, {strokeDasharray: `${len} 0`}], {duration: 700, easing: "cubic-bezier(.22,1,.36,1)"});
     }
   });
 }
 function pick(d, user) {
-  if (user) reached = Math.max(reached, d.n);
+  if (user) reached = d.n;
   render(d.n);
   note.replaceChildren(html`<div class="board-step">Step ${d.n} of 6</div><div class="board-head">${d.head}</div><p>${d.text}</p>`);
   // On phones the note sits above the pitch: bring it back into view if a tap left it off screen

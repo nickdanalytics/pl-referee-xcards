@@ -88,8 +88,8 @@ const plot = Plot.plot({
   projection: {type: "mercator", domain: frame, inset: 10},
   r: {range: [4 * k, 16 * k], domain: [0, 330]},
   marks: [
-    Plot.geo(uk, {fill: "#F1F2F4", stroke: "#D5D9DF", strokeWidth: 0.8}),
-    Plot.geo(regions, {fill: "#EDEFF2", stroke: "white", strokeWidth: 1.4}),
+    Plot.geo(uk, {fill: "#EFE6D2", stroke: "#D8CBB0", strokeWidth: 0.8}),
+    Plot.geo(regions, {fill: "#E9DFC8", stroke: "#FBF7EE", strokeWidth: 1.4}),
     Plot.dot(shownCities, {x: "lon", y: "lat", r: 1.6, fill: "#9AA1AB"}),
     Plot.text(shownCities, {x: "lon", y: "lat", text: "name", fill: "#9AA1AB", fontSize: 9 * k, dy: 9 * k}),
     ref ? Plot.link(clubs, {x1: ref.lon, y1: ref.lat, x2: "blon", y2: "blat", stroke: INK, strokeOpacity: 0.16, strokeWidth: 1, curve: "linear"}) : null,

@@ -19,13 +19,13 @@ pager: null
 
 ```js
 const SHIRTS = [
-  {name: "REFEREES", num: 1, href: "./referees", body: "#2A3341", trim: "#FF5A36", text: "#FFFFFF",
+  {name: "REFEREES", num: 1, href: "./referees", body: "#1C2A4E", trim: "#FF3A1F", text: "#FFFFFF",
    title: "Referees and clubs", blurb: "Who's strict, who's lenient, and whether the crowd sways them."},
-  {name: "YOUR CLUB", num: 12, href: "./clubs", body: "#FF5A36", trim: "#1F2937", text: "#FFFFFF",
+  {name: "YOUR CLUB", num: 12, href: "./clubs", body: "#FF3A1F", trim: "#1C2A4E", text: "#FFFFFF",
    title: "Your club's referees", blurb: "Current referees ranked by how they treat your club."},
-  {name: "MAP", num: 9, href: "./map", body: "#0D9488", trim: "#F2F3F5", text: "#FFFFFF",
+  {name: "MAP", num: 9, href: "./map", body: "#2F5DA8", trim: "#ECDDBF", text: "#FFFFFF",
    title: "Referee map", blurb: "Where every referee grew up, and how far they are from each ground."},
-  {name: "VAR", num: 23, href: "./var", body: "#EEF0F3", trim: "#0D9488", text: "#1F2937",
+  {name: "VAR", num: 23, href: "./var", body: "#ECDDBF", trim: "#1C2A4E", text: "#1C2A4E",
    title: "VAR and stoppage time", blurb: "What VAR changed, and why games got longer in 2023."}
 ];
 

@@ -175,45 +175,24 @@ details.table-view summary { cursor: pointer; color: #4B5563; font-size: 0.9rem;
     width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,0.8); box-shadow: 0 4px 12px -4px rgba(15,23,42,0.2); cursor: e-resize; }
   #observablehq-sidebar-toggle:not(:checked):not(:indeterminate) ~ #observablehq-sidebar #observablehq-sidebar-close::before { transform: none; }
 }
+/* Medium screens (laptop windows under ~1000px): Observable would hide the sidebar
+   completely, so keep the slim icon rail showing instead; the button at the bottom opens it */
+@media (min-width: 700px) and (max-width: calc(640px + 6rem + 272px - 1px)) {
+  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar {
+    left: 0; visibility: visible; width: calc(76px + var(--observablehq-sidebar-padding-left)); overflow: visible; }
+  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar .sb-label { opacity: 0; width: 0; }
+  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar .sb-list a { justify-content: center; gap: 0; }
+  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar .sb-list a:hover::after {
+    content: attr(data-tip); position: absolute; left: calc(100% + 12px); top: 50%; transform: translateY(-50%); white-space: nowrap;
+    background: #1F2937; color: #fff; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 8px; box-shadow: 0 8px 20px -6px rgba(15,23,42,0.4); }
+  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-center {
+    padding-left: calc(76px + 1.5rem); }
+  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar > ol:first-child a { justify-content: center; }
+  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar #observablehq-sidebar-close {
+    position: fixed; top: auto; bottom: 1.2rem; right: auto; left: calc(var(--observablehq-sidebar-padding-left) + 22px);
+    width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,0.8); box-shadow: 0 4px 12px -4px rgba(15,23,42,0.2); cursor: e-resize; }
+  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar #observablehq-sidebar-close::before { transform: none; }
+}
 #observablehq-sidebar > ol:first-child { padding-bottom: 0.9rem; }
 #observablehq-sidebar > ol:first-child > li > a { height: auto; padding: 2px 0; font-size: 15px; line-height: 1.25; }
 #observablehq-sidebar > ol:first-child > li > a { padding-left: 8px; }
-
-/* ================= Colour scheme: Toasted Rice 60 / Admiral Navy 30 / Chili Flash 10 ================= */
-:root {
-  --rice: #ECDDBF; --paper: #FBF7EE; --navy: #1C2A4E; --chili: #FF3A1F;
-  --theme-background: var(--rice); --theme-background-alt: var(--rice);
-  --theme-foreground: var(--navy); --theme-foreground-focus: var(--chili);
-  --coral: #E0442B; --teal: #2F5DA8; --grey: #B3AC9F;
-}
-body { background: var(--rice); color: var(--navy); }
-h1, h2, h3, .tile .big, .tile .ref, .club-name, .board-head, .hero-title, .shirt-title { color: var(--navy); }
-.lede, .hero-intro, .board-note p { color: #3A4565; }
-.caption, .section-intro { color: #4E587A; }
-.small, .kicker { color: #6B7290; }
-a, a:visited { color: #C8321A; }
-.hero-title span { color: var(--chili); }
-/* Charts and cards sit on paper so the data colours keep their contrast */
-svg[class^="plot-"]:not([class*="swatch"]) { background: var(--paper); border-radius: 14px; box-shadow: 0 0 0 12px var(--paper); margin: 12px 0; overflow: visible; }
-.tile, .board-note, .fan-note, .ref-card, details.table-view { background: var(--paper); border-color: #E2D3B2; }
-.fan-note { border-left-color: var(--navy); }
-.tile.coral { border-top-color: var(--chili); }
-.tile.teal { border-top-color: var(--teal); }
-/* Sidebar: Admiral Navy glass */
-#observablehq-sidebar { background: linear-gradient(180deg, rgba(28,42,78,0.97), rgba(20,31,60,0.97)); border-right: 0; box-shadow: none; color: rgba(236,221,191,0.78); }
-#observablehq-sidebar > ol { border-bottom-color: rgba(236,221,191,0.12); }
-#observablehq-sidebar > ol:first-child a { color: var(--rice); }
-#observablehq-sidebar .sb-list .observablehq-link a { color: rgba(236,221,191,0.72); }
-#observablehq-sidebar .sb-list .observablehq-link a:hover, #observablehq-sidebar .sb-list .observablehq-link-active a { color: #FFF8EA; }
-#observablehq-sidebar .sb-list .observablehq-link-active .sb-icon { color: var(--chili); }
-.sb-pill { background: rgba(236,221,191,0.12); border-color: rgba(236,221,191,0.10); box-shadow: none; }
-.sb-pill.is-hover { background: rgba(236,221,191,0.07); }
-.sb-brand-mark { background: linear-gradient(135deg, var(--chili), #FF7A45); box-shadow: 0 6px 14px -4px rgba(255,58,31,0.6); }
-#observablehq-sidebar-close, #observablehq-sidebar-toggle { color: rgba(236,221,191,0.7); }
-/* Changing room and buttons */
-.room { background: radial-gradient(120% 80% at 50% 0%, #2A3B66 0%, #1C2A4E 55%, #141F3C 100%); }
-.kit-dots button.on, .kit-open { background: var(--chili); }
-.kit-open { box-shadow: 0 10px 24px -8px rgba(255,58,31,0.7); }
-.kit-arrow:hover { background: rgba(255,58,31,0.9); }
-#observablehq-footer, #observablehq-footer a { color: #6B7290; }
-#observablehq-sidebar .observablehq-link a, #observablehq-sidebar .observablehq-link-active a, #observablehq-sidebar .observablehq-link a:hover { background: transparent !important; }

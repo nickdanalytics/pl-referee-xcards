@@ -18,7 +18,7 @@ export function optaBars(rows, {y, x, lo, hi, n, nLabel = "games", domain, xLabe
     x: {label: xLabel, labelAnchor: "center", labelArrow: "none", labelOffset: 40, domain, grid: true, tickFormat: (d) => (d > 0 ? "+" : "") + d},
     y: {label: null, domain: rows.map((d) => d[y]), axis: null, padding: 0.18},
     marks: [
-      Plot.barX(rows, {y, x1: x0, x2: x1, fill: "#F3ECDC", className: "no-anim"}),
+      Plot.barX(rows, {y, x1: x0, x2: x1, fill: "#F6F7F9", className: "no-anim"}),
       Plot.barX(rows, {y, x1: x0, x2: x0, fill: "white", insetLeft: -146, className: "no-anim"}),
       Plot.text(rows, {y, x: x0, text: y, dx: -12, textAnchor: "end", fill: INK, fontSize: 13}),
       Plot.barX(rows, {y, x: x, fill: (d) => (d[x] >= 0 ? CORAL : TEAL), fillOpacity: strength, rx: 3,

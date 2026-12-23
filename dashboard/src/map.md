@@ -204,6 +204,17 @@ stage.addEventListener("wheel", (e) => {
   const r = stage.getBoundingClientRect();
   zoomAt(Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top, false);
 }, {passive: false});
+// Safari on a Mac doesn't send pinches as ctrl+wheel: it sends its own gesture events and, unless
+// they're caught, magnifies the whole page as a blurry bitmap. Catch them and zoom the map instead.
+let gesture = null;
+stage.addEventListener("gesturestart", (e) => { e.preventDefault(); gesture = {z: view.z}; });
+stage.addEventListener("gesturechange", (e) => {
+  if (!gesture) return;
+  e.preventDefault();
+  const r = svg.getBoundingClientRect();
+  zoomAt((gesture.z * e.scale) / view.z, e.clientX - r.left, e.clientY - r.top, false);
+});
+stage.addEventListener("gestureend", (e) => { e.preventDefault(); gesture = null; });
 // Pointers: one finger or the mouse drags once zoomed; two fingers pinch
 const pts = new Map(); let pan = null, pinch = null, dragged = false;
 stage.addEventListener("pointerdown", (e) => {

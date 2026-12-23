@@ -152,11 +152,71 @@ if (!touch) plot.addEventListener("pointermove", (e) => {
 });
 if (!touch) plot.addEventListener("pointerleave", () => (card.style.display = "none"));
 if (touch) card.classList.add("ref-card-static");
-const wrap = html`<div style="position:relative">${plot}${card}</div>`;
+// Gentle zoom (up to 2x): buttons, pinch on a trackpad or phone, drag to move once zoomed.
+// The zoom is kept when a referee is picked (the map redraws, the view stays).
+const view = (globalThis.__mapView ??= {z: 1, x: 0, y: 0});
+const ZMAX = 2;
+const stage = html`<div class="map-stage">${plot}</div>`;
+const zoomUI = html`<div class="map-zoom"><button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">−</button><button type="button" class="map-zoom-reset" aria-label="Reset zoom">Reset</button></div>`;
+const [zin, zout, zreset] = zoomUI.querySelectorAll("button");
+function apply(animate) {
+  const W = stage.clientWidth, H = stage.clientHeight;
+  if (!W) return;
+  view.z = Math.max(1, Math.min(ZMAX, view.z));
+  view.x = Math.max(W * (1 - view.z), Math.min(0, view.x));
+  view.y = Math.max(H * (1 - view.z), Math.min(0, view.y));
+  plot.style.transition = animate ? "transform 0.28s cubic-bezier(.2,.8,.2,1)" : "none";
+  plot.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.z})`;
+  stage.classList.toggle("zoomed", view.z > 1.001);
+  zout.disabled = zreset.disabled = view.z <= 1.001; zin.disabled = view.z >= ZMAX - 0.001;
+}
+function zoomAt(f, cx, cy, animate) {
+  const z = Math.max(1, Math.min(ZMAX, view.z * f)), k = z / view.z;
+  view.x = cx - (cx - view.x) * k; view.y = cy - (cy - view.y) * k; view.z = z; apply(animate);
+}
+const mid = () => [stage.clientWidth / 2, stage.clientHeight / 2];
+zin.onclick = () => zoomAt(1.4, ...mid(), true);
+zout.onclick = () => zoomAt(1 / 1.4, ...mid(), true);
+zreset.onclick = () => { view.z = 1; view.x = view.y = 0; apply(true); };
+// Trackpad pinch arrives as a wheel event with ctrlKey; plain scrolling still scrolls the page
+stage.addEventListener("wheel", (e) => {
+  if (!e.ctrlKey) return;
+  e.preventDefault();
+  const r = stage.getBoundingClientRect();
+  zoomAt(Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top, false);
+}, {passive: false});
+// Pointers: one finger or the mouse drags once zoomed; two fingers pinch
+const pts = new Map(); let pan = null, pinch = null, dragged = false;
+stage.addEventListener("pointerdown", (e) => {
+  pts.set(e.pointerId, [e.clientX, e.clientY]); dragged = false;
+  if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = {d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: view.z}; pan = null; }
+  else if (view.z > 1.001) pan = {x: e.clientX, y: e.clientY, vx: view.x, vy: view.y};
+});
+stage.addEventListener("pointermove", (e) => {
+  if (!pts.has(e.pointerId)) return;
+  pts.set(e.pointerId, [e.clientX, e.clientY]);
+  const r = stage.getBoundingClientRect();
+  if (pinch && pts.size === 2) {
+    const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    zoomAt((pinch.z * d / pinch.d) / view.z, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top, false);
+    dragged = true;
+  } else if (pan) {
+    const dx = e.clientX - pan.x, dy = e.clientY - pan.y;
+    if (Math.hypot(dx, dy) > 4) dragged = true;
+    view.x = pan.vx + dx; view.y = pan.vy + dy; apply(false);
+  }
+});
+const lift = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) pan = null; };
+stage.addEventListener("pointerup", lift); stage.addEventListener("pointercancel", lift);
+// A drag or pinch shouldn't also count as clicking a referee
+stage.addEventListener("click", (e) => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
+(function first() { if (!stage.isConnected || !stage.clientWidth) return requestAnimationFrame(first); apply(false); })();
+
+const wrap = html`<div style="position:relative">${stage}${zoomUI}${card}</div>`;
 display(wrap);
 ```
 
-<p class="caption">Each dot is a referee. Bigger dots have refereed more Premier League games. Coral means they give more cards than expected and teal fewer, and the stronger the colour, the bigger the gap. A solid white edge means we know where they grew up; a dotted edge means we only know where they were born. Pick a referee and the other referees fade, and every club's ground appears with a line back to where the referee grew up. Hover over a club to see the distance and how that club fares with them. Grounds shown are the 20 clubs from 2025/26, the last full season in our data. That's why West Ham, Burnley and Wolves are included and this season's promoted clubs aren't.</p>
+<p class="caption">Each dot is a referee. Bigger dots have refereed more Premier League games. Coral means they give more cards than expected and teal fewer, and the stronger the colour, the bigger the gap. A solid white edge means we know where they grew up; a dotted edge means we only know where they were born. Pick a referee and the others drop away, and every club's ground appears with a line back to where that referee grew up. Hover over a club to see how they've refereed it. Use + and − to zoom in a little, then drag to move around. Grounds shown are the 20 clubs from 2025/26, the last full season in our data. That's why West Ham, Burnley and Wolves are included and this season's promoted clubs aren't.</p>
 
 ```js
 if (ref) {

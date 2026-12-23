@@ -139,10 +139,11 @@ function measure() {
   const col = room.parentElement.getBoundingClientRect();     // the page column
   const w = slides[0].offsetWidth || 240;
   const wide = innerWidth >= 640;
-  const anchor = wide ? col.left - rr.left + w / 2 : rr.width / 2;
   const gap = w * (wide ? 1.02 : 0.96);
-  // How many shirts fit from the heading to the right edge: the rail only moves if some don't
-  const fit = wide ? Math.max(1, Math.floor((rr.width - (anchor - w / 2) - 16) / gap)) : 1;
+  // If every shirt fits across the screen, the row sits centred; otherwise it starts under the heading and slides
+  const allFit = wide && (N - 1) * gap + w <= rr.width - 48;
+  const anchor = !wide ? rr.width / 2 : allFit ? rr.width / 2 - ((N - 1) * gap) / 2 : col.left - rr.left + w / 2;
+  const fit = !wide ? 1 : allFit ? N : Math.max(1, Math.floor((rr.width - (anchor - w / 2) - 16) / gap));
   geo = {w, wide, anchor, gap, colLeft: col.left - rr.left, roomW: rr.width, maxOff: Math.max(0, N - fit)};
   room.style.setProperty("--col", `${geo.colLeft}px`);
   room.classList.toggle("is-wide", wide);

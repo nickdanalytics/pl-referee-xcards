@@ -48,7 +48,7 @@ const perMatch = (x, n) => (x / n).toFixed(2);
   ${Object.assign(document.createElement("span"), {innerHTML: badge(CLUBS[club] ?? {code: club.slice(0, 3).toUpperCase(), bg: "#E5E7EB", fg: INK})})}
   <div>
     <div class="club-name">${fullName(club)}</div>
-    <div class="small">${mine.length} current referee${mine.length === 1 ? "" : "s"} with 8+ games against ${fullName(club)}</div>
+    <div class="small">${mine.length} current referee${mine.length === 1 ? " has" : "s have"} taken charge of 8+ ${fullName(club)} games</div>
   </div>
 </div>
 
@@ -58,10 +58,12 @@ const perMatch = (x, n) => (x / n).toFixed(2);
     <div class="ref">${d.name}</div>
     <div class="big">${countUp(sign(d.pct))}</div>
     <div class="what">${d.Cards} cards in ${d.Matches} games, where ${fullName(club)} would normally get about ${Math.round(d.expectedForClub)}</div>
-    ${hasSplit ? html`<div class="stats"><span><b>${perMatch(d.Yellows, d.Matches)}</b> yellows a game</span><span><b>${d.Reds}</b> red${d.Reds === 1 ? "" : "s"}</span><span><b>${perMatch(d.Fouls, d.Matches)}</b> fouls a game</span></div>` : ""}
-    <div class="what small">With other clubs, ${d.name.split(" ").slice(-1)} is ${sign(d.general)} on cards overall.</div>
+    ${hasSplit ? html`<div class="stats"><span><b>${perMatch(d.Yellows, d.Matches)}</b> yellows a game</span><span><b>${d.Reds}</b> red${d.Reds === 1 ? "" : "s"} in ${d.Matches} games</span><span><b>${perMatch(d.Fouls, d.Matches)}</b> fouls a game</span></div>` : ""}
+    <div class="what small">Against other clubs, ${d.name.split(" ").slice(-1)} gives ${Math.abs(d.general) < 0.5 ? "about as many cards as expected" : `${Math.abs(Math.round(d.general))} % ${d.general > 0 ? "more" : "fewer"} cards than expected`}.</div>
   </div>`)}
 </div>
+
+<p class="small seasons-note">All figures are from Premier League games between 2015/16 and 2025/26.</p>
 
 ```js
 display(animate(optaBars(mine, {y: "name", x: "pct", lo: "lo", hi: "hi", n: "Matches", domain: [-90, 100], width,
@@ -71,7 +73,7 @@ display(animate(optaBars(mine, {y: "name", x: "pct", lo: "lo", hi: "hi", n: "Mat
       `${d.Cards} cards, about ${Math.round(d.expectedForClub)} expected (${sign(d.pct)})`,
       hasSplit ? `${d.Yellows} yellows, ${d.Reds} red${d.Reds === 1 ? "" : "s"}, ${d.Fouls} fouls given against them` : null,
       `Likely range ${sign(d.lo)} to ${sign(d.hi)}`,
-      `With other clubs: ${sign(d.general)} overall`
+      `Against other clubs: ${sign(d.general)}`
     ].filter(Boolean).join("\n")}), {mode: "rows"}));
 ```
 
@@ -86,7 +88,7 @@ display(animate(optaBars(mine, {y: "name", x: "pct", lo: "lo", hi: "hi", n: "Mat
 
 ```js
 Inputs.table(mine.map((d) => ({Referee: d.name, Games: d.Matches, Cards: d.Cards, "Normally expected": Math.round(d.expectedForClub), "vs normal": sign(d.pct), "Likely range": `${sign(d.lo)} to ${sign(d.hi)}`,
-  ...(hasSplit ? {Yellows: d.Yellows, Reds: d.Reds, Fouls: d.Fouls} : {}), "With other clubs": sign(d.general)})), {select: false})
+  ...(hasSplit ? {Yellows: d.Yellows, Reds: d.Reds, Fouls: d.Fouls} : {}), "Against other clubs": sign(d.general)})), {select: false})
 ```
 
 </details>

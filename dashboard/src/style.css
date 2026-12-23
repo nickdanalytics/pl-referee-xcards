@@ -96,15 +96,12 @@ details.table-view summary { cursor: pointer; color: #4B5563; font-size: 0.9rem;
 .kit-dots button { width: 8px; height: 8px; border-radius: 99px; border: 0; padding: 0; background: rgba(255,255,255,0.25); cursor: pointer;
   transition: width 0.4s cubic-bezier(.34,1.56,.64,1), background 0.3s; }
 .kit-dots button.on { width: 28px; background: var(--coral); }
-.kit-info { min-height: 168px; }
+.kit-info { min-height: 130px; }
 .kit-info-inner { animation: rise 0.45s cubic-bezier(.22,1,.36,1); }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .kit-count { font-family: "Barlow Condensed", Inter, sans-serif; font-weight: 700; letter-spacing: 0.2em; color: rgba(255,255,255,0.45); font-size: 0.85rem; }
 .kit-title { color: #fff; font-weight: 800; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em; margin-top: 2px; }
 .kit-blurb { color: rgba(255,255,255,0.7); max-width: 46ch; margin: 6px auto 0; line-height: 1.5; }
-.kit-facts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
-.kit-facts span { font-size: 0.78rem; color: rgba(255,255,255,0.8); padding: 5px 11px; border-radius: 99px;
-  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); }
 .kit-open { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 11px 22px; border-radius: 99px;
   background: var(--coral); color: #fff !important; font-weight: 700; text-decoration: none !important;
   box-shadow: 0 10px 24px -8px rgba(255,90,54,0.7); transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), box-shadow 0.3s; }

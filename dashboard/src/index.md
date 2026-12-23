@@ -20,17 +20,13 @@ pager: null
 ```js
 const SHIRTS = [
   {name: "REFEREES", num: 1, href: "./referees", body: "#2A3341", trim: "#FF5A36", text: "#FFFFFF",
-   title: "Referees and clubs", blurb: "Who's strict, who's lenient, and whether the crowd sways them.",
-   facts: ["32 referees", "Home and away", "Derbies and Big Six"]},
+   title: "Referees and clubs", blurb: "Who's strict, who's lenient, and whether the crowd sways them."},
   {name: "YOUR CLUB", num: 12, href: "./clubs", body: "#FF5A36", trim: "#1F2937", text: "#FFFFFF",
-   title: "Your club's referees", blurb: "Current referees ranked by how they treat your club.",
-   facts: ["Pick any club", "Toughest and kindest", "Cards, reds, fouls"]},
+   title: "Your club's referees", blurb: "Current referees ranked by how they treat your club."},
   {name: "MAP", num: 9, href: "./map", body: "#0D9488", trim: "#F2F3F5", text: "#FFFFFF",
-   title: "Referee map", blurb: "Where every referee grew up, and how far they are from each ground.",
-   facts: ["Home towns", "Distance to grounds", "Tap a referee"]},
+   title: "Referee map", blurb: "Where every referee grew up, and how far they are from each ground."},
   {name: "VAR", num: 23, href: "./var", body: "#EEF0F3", trim: "#0D9488", text: "#1F2937",
-   title: "VAR and stoppage time", blurb: "What VAR changed, and why games got longer in 2023.",
-   facts: ["Penalties and reds", "Stoppage time", "Late goals"]}
+   title: "VAR and stoppage time", blurb: "What VAR changed, and why games got longer in 2023."}
 ];
 
 const SHIRT_PATH = "M84 34 C98 42 142 42 156 34 L203 50 C213 54 219 60 223 70 L238 114 L201 129 L191 106 L191 236 C150 246 90 246 49 236 L49 106 L39 129 L2 114 L17 70 C21 60 27 54 37 50 Z";
@@ -90,7 +86,6 @@ function setInfo(i) {
     <div class="kit-count">${String(i + 1).padStart(2, "0")} / ${String(SHIRTS.length).padStart(2, "0")}</div>
     <div class="kit-title">${s.title}</div>
     <div class="kit-blurb">${s.blurb}</div>
-    <div class="kit-facts">${s.facts.map((f) => html`<span>${f}</span>`)}</div>
     <a class="kit-open" href=${s.href}>Open page <span>→</span></a>
   </div>`);
   dots.querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", j === i));

@@ -44,7 +44,7 @@ const frame = {type: "MultiPoint", coordinates: [[-5.6, 50.0], [1.8, 50.0], [-5.
 
 # Not one Premier League referee is a Londoner
 
-<p class="lede">Where the 32 referees in this project grew up, or where they were born if their upbringing isn't public. Most come from the North and the Midlands, and the North West alone produced a third of them. Click a referee, or pick one from the menu, to see how far they grew up from every Premier League ground.</p>
+<p class="lede">Where the 32 referees in this project grew up, or where they were born if their upbringing isn't public. Most come from the North and the Midlands, and the North West alone produced a third of them. Click a referee, or pick one from the list, to see every Premier League ground and how they've refereed each club.</p>
 
 ```js
 const currentOnly = view(Inputs.toggle({label: "Only referees active in 2025/26", value: true}));
@@ -66,7 +66,7 @@ const clubs = ref ? stadiums.filter((g) => !currentOnly || CURRENT_CLUBS.has(g.c
   const p = pairOf.get(g.club);
   const b = CLUBS[g.club] ?? {code: g.club.slice(0, 3).toUpperCase(), bg: "#E5E7EB", fg: INK};
   return {kind: "club", club: g.club, stadium: g.stadium, lat: g.lat, lon: g.lon, code: b.code, bg: b.bg, fg: b.fg,
-          miles: miles(ref, g), games: p ? p.Matches : null,
+          miles: miles(ref, g), games: p ? p.Matches : null, yellows: p ? p.Yellows / p.Matches : null,
           pct: p ? 100 * (p.Cards / (p.Expected / p.Referee_Strictness_Elsewhere) - 1) : null};
 }).sort((a, b) => a.miles - b.miles) : [];
 // Nudge badges apart where grounds sit close together (London, Merseyside, Manchester), keeping each near its ground
@@ -80,7 +80,9 @@ const sim = d3.forceSimulation(clubs).force("x", d3.forceX((d) => d.tx).strength
   .force("collide", d3.forceCollide(10.5 * k)).stop();
 for (let i = 0; i < 200; ++i) sim.tick();
 for (const c of clubs) [c.blon, c.blat] = proj.invert([c.x, c.y]);
-const dim = (d) => (ref && d.referee !== ref.referee ? 0.12 : 1);
+const dim = () => 1;
+// Once a referee is picked, the other referees drop out: the comparison is that referee against each club
+const visibleRefs = ref ? shown.filter((d) => d.referee === ref.referee) : shown;
 
 const plot = Plot.plot({
   width: W,
@@ -93,14 +95,14 @@ const plot = Plot.plot({
     Plot.dot(shownCities, {x: "lon", y: "lat", r: 1.6, fill: "#9AA1AB"}),
     Plot.text(shownCities, {x: "lon", y: "lat", text: "name", fill: "#9AA1AB", fontSize: 9 * k, dy: 9 * k}),
     ref ? Plot.link(clubs, {x1: ref.lon, y1: ref.lat, x2: "blon", y2: "blat", stroke: INK, strokeOpacity: 0.16, strokeWidth: 1, curve: "linear"}) : null,
-    ...["grew_up", "born"].map((b) => Plot.dot(shown.filter((d) => d.basis === b), {x: "lon", y: "lat", r: "matches",
+    ...["grew_up", "born"].map((b) => Plot.dot(visibleRefs.filter((d) => d.basis === b), {x: "lon", y: "lat", r: "matches",
       fill: (d) => (d.pct >= 0 ? CORAL : TEAL), fillOpacity: (d) => dim(d) * (0.35 + 0.65 * Math.min(1, Math.abs(d.pct) / maxAbs)),
       stroke: b === "born" ? INK : "white", strokeOpacity: dim, strokeWidth: 1.5, strokeDasharray: b === "born" ? "2,2" : null, className: "refdot"})),
     ref ? Plot.dot([ref], {x: "lon", y: "lat", r: 19 * k, fill: "none", stroke: INK, strokeWidth: 2}) : null,
     ref ? Plot.dot(clubs, {x: "blon", y: "blat", r: 9 * k, fill: "bg", stroke: "white", strokeWidth: 1.5, className: "badge"}) : null,
     ref ? Plot.text(clubs, {x: "blon", y: "blat", text: "code", fill: "fg", fontWeight: 800, fontSize: 6.5 * k, className: "badge"}) : null,
     // Invisible pointer layer over referees and grounds: drives the hover card below
-    Plot.dot([...shown.map((d) => ({...d, kind: "ref"})), ...clubs.map((d) => ({...d, lon: d.blon, lat: d.blat}))], Plot.pointer({x: "lon", y: "lat", maxRadius: 30,
+    Plot.dot([...visibleRefs.map((d) => ({...d, kind: "ref"})), ...clubs.map((d) => ({...d, lon: d.blon, lat: d.blat}))], Plot.pointer({x: "lon", y: "lat", maxRadius: 30,
       r: (d) => (d.kind === "club" ? 9 * k : d.matches), fill: "none", stroke: INK, strokeWidth: 1}))
   ]
 });
@@ -125,11 +127,11 @@ function show(d) {
   if (d.kind === "club") {
     card.style.setProperty("--accent", d.pct == null ? "#AEB4BE" : d.pct >= 0 ? CORAL : TEAL);
     card.replaceChildren(html`<div class="ref-name">${fullName(d.club)}</div>
-      <div class="ref-from">${d.stadium}</div>
+      <div class="ref-from">${d.stadium} · ${Math.round(d.miles)} miles from where ${ref.full_name.split(" ").at(-1)} ${ref.basis === "grew_up" ? "grew up" : "was born"}</div>
       <div class="ref-stats">
-        ${stat(Math.round(d.miles), `from ${ref.full_name.split(" ").at(-1)}'s home town`, "miles")}
-        ${d.games ? stat(sign(d.pct), `cards vs normal, ${d.games} games`) : stat("–", "fewer than 8 games together")}
-      </div>`);
+        ${d.games ? [stat(sign(d.pct), "cards vs normal"), stat(d.yellows.toFixed(2), "yellows a game")] : stat("–", "fewer than 8 games together")}
+      </div>
+      ${d.games ? html`<div class="ref-hint">${d.games} games with ${ref.full_name.split(" ").at(-1)} in charge</div>` : ""}`);
   } else {
     card.style.setProperty("--accent", d.pct >= 0 ? CORAL : TEAL);
     card.replaceChildren(html`<div class="ref-name">${d.full_name}</div>
@@ -150,11 +152,71 @@ if (!touch) plot.addEventListener("pointermove", (e) => {
 });
 if (!touch) plot.addEventListener("pointerleave", () => (card.style.display = "none"));
 if (touch) card.classList.add("ref-card-static");
-const wrap = html`<div style="position:relative">${plot}${card}</div>`;
+// Gentle zoom (up to 2x): buttons, pinch on a trackpad or phone, drag to move once zoomed.
+// The zoom is kept when a referee is picked (the map redraws, the view stays).
+const view = (globalThis.__mapView ??= {z: 1, x: 0, y: 0});
+const ZMAX = 2;
+const stage = html`<div class="map-stage">${plot}</div>`;
+const zoomUI = html`<div class="map-zoom"><button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">−</button><button type="button" class="map-zoom-reset" aria-label="Reset zoom" title="Reset zoom"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div>`;
+const [zin, zout, zreset] = zoomUI.querySelectorAll("button");
+function apply(animate) {
+  const W = stage.clientWidth, H = stage.clientHeight;
+  if (!W) return;
+  view.z = Math.max(1, Math.min(ZMAX, view.z));
+  view.x = Math.max(W * (1 - view.z), Math.min(0, view.x));
+  view.y = Math.max(H * (1 - view.z), Math.min(0, view.y));
+  plot.style.transition = animate ? "transform 0.28s cubic-bezier(.2,.8,.2,1)" : "none";
+  plot.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.z})`;
+  stage.classList.toggle("zoomed", view.z > 1.001);
+  zout.disabled = zreset.disabled = view.z <= 1.001; zin.disabled = view.z >= ZMAX - 0.001;
+}
+function zoomAt(f, cx, cy, animate) {
+  const z = Math.max(1, Math.min(ZMAX, view.z * f)), k = z / view.z;
+  view.x = cx - (cx - view.x) * k; view.y = cy - (cy - view.y) * k; view.z = z; apply(animate);
+}
+const mid = () => [stage.clientWidth / 2, stage.clientHeight / 2];
+zin.onclick = () => zoomAt(1.4, ...mid(), true);
+zout.onclick = () => zoomAt(1 / 1.4, ...mid(), true);
+zreset.onclick = () => { view.z = 1; view.x = view.y = 0; apply(true); };
+// Trackpad pinch arrives as a wheel event with ctrlKey; plain scrolling still scrolls the page
+stage.addEventListener("wheel", (e) => {
+  if (!e.ctrlKey) return;
+  e.preventDefault();
+  const r = stage.getBoundingClientRect();
+  zoomAt(Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top, false);
+}, {passive: false});
+// Pointers: one finger or the mouse drags once zoomed; two fingers pinch
+const pts = new Map(); let pan = null, pinch = null, dragged = false;
+stage.addEventListener("pointerdown", (e) => {
+  pts.set(e.pointerId, [e.clientX, e.clientY]); dragged = false;
+  if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = {d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: view.z}; pan = null; }
+  else if (view.z > 1.001) pan = {x: e.clientX, y: e.clientY, vx: view.x, vy: view.y};
+});
+stage.addEventListener("pointermove", (e) => {
+  if (!pts.has(e.pointerId)) return;
+  pts.set(e.pointerId, [e.clientX, e.clientY]);
+  const r = stage.getBoundingClientRect();
+  if (pinch && pts.size === 2) {
+    const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    zoomAt((pinch.z * d / pinch.d) / view.z, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top, false);
+    dragged = true;
+  } else if (pan) {
+    const dx = e.clientX - pan.x, dy = e.clientY - pan.y;
+    if (Math.hypot(dx, dy) > 4) dragged = true;
+    view.x = pan.vx + dx; view.y = pan.vy + dy; apply(false);
+  }
+});
+const lift = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) pan = null; };
+stage.addEventListener("pointerup", lift); stage.addEventListener("pointercancel", lift);
+// A drag or pinch shouldn't also count as clicking a referee
+stage.addEventListener("click", (e) => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
+(function first() { if (!stage.isConnected || !stage.clientWidth) return requestAnimationFrame(first); apply(false); })();
+
+const wrap = html`<div style="position:relative">${stage}${zoomUI}${card}</div>`;
 display(wrap);
 ```
 
-<p class="caption">Each dot is a referee. Bigger dots have refereed more Premier League games. Coral means they give more cards than expected and teal fewer, and the stronger the colour, the bigger the gap. A solid white edge means we know where they grew up; a dotted edge means we only know where they were born. Pick a referee and the other referees fade, and every club's ground appears with a line back to where the referee grew up. Hover over a club to see the distance and how that club fares with them. Grounds shown are the 20 clubs from 2025/26, the last full season in our data. That's why West Ham, Burnley and Wolves are included and this season's promoted clubs aren't.</p>
+<p class="caption">Each dot is a referee. Bigger dots have refereed more Premier League games. Coral means they give more cards than expected and teal fewer, and the stronger the colour, the bigger the gap. A solid white edge means we know where they grew up; a dotted edge means we only know where they were born. Pick a referee and the others drop away, and every club's ground appears with a line back to where that referee grew up. Hover over a club to see how they've refereed it. Use + and − to zoom in a little, then drag to move around. Grounds shown are the 20 clubs from 2025/26, the last full season in our data. That's why West Ham, Burnley and Wolves are included and this season's promoted clubs aren't.</p>
 
 ```js
 if (ref) {

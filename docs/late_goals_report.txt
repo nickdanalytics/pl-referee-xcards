@@ -1,0 +1,50 @@
+LATE GOALS FOLLOW-UP (post hoc, 23 Dec 2026)
+
+Scores rebuilt from goal events: 4557 of 4560 matches (own goals read as: team listed = scorer)
+
+1. Late goals per stoppage minute, before and after 2023/24
+           Era  Matches  Stoppage_Min  Late_Goals  Goals_per_Match  Minutes_per_Goal  Avg_Stoppage
+    2023/24 on     1140      8634.000         280            0.246            30.836         7.574
+Before 2023/24     3418     18097.000         490            0.143            36.933         5.295
+
+2. Same, split by the score at 90 minutes
+           Era             State_90  Matches  Stoppage_Min  Late_Goals  Goals_per_Match  Minutes_per_Goal  Avg_Stoppage
+    2023/24 on         Level at 90'      289      2247.000          74            0.256            30.365         7.775
+    2023/24 on One-goal game at 90'      430      3468.000         121            0.281            28.661         8.065
+    2023/24 on      Two-plus at 90'      421      2919.000          85            0.202            34.341         6.933
+Before 2023/24         Level at 90'      832      4500.000         123            0.148            36.585         5.409
+Before 2023/24 One-goal game at 90'     1306      7598.000         211            0.162            36.009         5.818
+Before 2023/24      Two-plus at 90'     1280      5999.000         156            0.122            38.455         4.687
+
+3. Who scored the late goals (scorer's position just before the goal)
+           Era        State  Late_Goals  Share  Per_Match
+    2023/24 on Behind by 2+          36  0.125      0.032
+    2023/24 on  Behind by 1          68  0.237      0.060
+    2023/24 on        Level          78  0.272      0.068
+    2023/24 on   Ahead by 1          54  0.188      0.047
+    2023/24 on  Ahead by 2+          51  0.178      0.045
+Before 2023/24 Behind by 2+          60  0.120      0.018
+Before 2023/24  Behind by 1         100  0.199      0.029
+Before 2023/24        Level         130  0.259      0.038
+Before 2023/24   Ahead by 1         110  0.219      0.032
+Before 2023/24  Ahead by 2+         102  0.203      0.030
+
+4. Matches whose result changed after the 90th minute (per season)
+ Season  Matches  Late_Goals  Results_Changed_After_90
+2014/15      379          41                        19
+2015/16      380          45                        19
+2016/17      380          66                        23
+2017/18      380          49                        28
+2018/19      379          72                        24
+2019/20      380          50                        21
+2020/21      380          50                        23
+2021/22      380          70                        29
+2022/23      380          47                        21
+2023/24      380         100                        40
+2024/25      380          79                        37
+2025/26      380         101                        52
+
+5. Poisson check: rate ratio for 2023/24 onwards, exposure = stoppage minutes, SEs clustered by season
+                    Model  Rate_Ratio_Post  CI_Low  CI_High  p_value
+              All matches            1.198   1.010    1.421    0.038
+Allowing for score at 90'            1.199   1.011    1.423    0.037

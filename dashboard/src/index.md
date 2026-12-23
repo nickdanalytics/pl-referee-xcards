@@ -8,9 +8,9 @@ pager: null
 <div class="landing">
 
 <div class="hero">
-  <div class="kicker">A personal data project · 12 Premier League seasons · 4,560 matches</div>
   <h1 class="hero-title">Premier League refereeing, <span>measured</span></h1>
-  <p class="hero-intro">There's no shortage of football data, but almost all of it is about players and teams. Refereeing gets the arguments, not the analysis. This project takes twelve seasons of Premier League matches and tests the things fans shout about every weekend: are some referees harsher, does your club get a raw deal, does the crowd sway the ref, and what did VAR really change?</p>
+  <div class="kicker"><span class="nw">12 Premier League seasons</span> · <span class="nw">4,560 matches</span></div>
+  <p class="hero-intro">Player and team data is everywhere now, and it's been covered from just about every angle. Referees, from what I can tell, haven't had quite the same treatment, even though their decisions, and VAR's, come up in almost every conversation about the game. I wanted to look at refereeing properly, partly because it feels slightly overlooked, but mostly because a lot of what we believe about it isn't tested nearly as often. This project uses twelve seasons of Premier League matches to do that, and to get a clearer picture of the impact refereeing and rule changes are having on the game.</p>
 </div>
 
 
@@ -18,9 +18,11 @@ pager: null
 display(tacticsArrow(false));
 ```
 
-## How it was built
+## How it works
 
-<p class="section-intro">The game plan, from raw data to the charts. <span class="on-hover">Hover over</span><span class="on-touch">Tap</span> a player to see what happens at each step.</p>
+<p class="section-intro">Every finding here comes from the same pipeline. Raw match data from four sources is cleaned and joined in repeatable workflows, checked against a Python twin and an automated quality gate, then given a leakage-safe baseline of expected cards. Only then does any modelling start: count models, shrinkage and corrections for multiple testing, so a result has to beat chance before it appears on these pages.</p>
+
+<p class="section-cta"><span class="on-hover">Click</span><span class="on-touch">Tap</span> each stage to see what happens.</p>
 
 ```js
 const STEPS = [
@@ -184,7 +186,9 @@ function pick(d, user, clicked) {
   if (reached < 6) scored = false;
   if (clicked && d.n === 6 && prev >= 5) goal();   // the goal is a reward for clicking 6, not hovering
   render(d.n);
-  note.replaceChildren(html`<div class="board-step">Step ${d.n} of 6</div><div class="board-head">${d.head}</div><p>${d.text}</p>`);
+  // Every step sits in the same grid cell, so the card is always as tall as the longest step and nothing below it jumps
+  if (!note.childElementCount) note.replaceChildren(...STEPS.map((s) => html`<div class="board-slide" data-n=${s.n}><div class="board-step">Step ${s.n} of 6</div><div class="board-head">${s.head}</div><p>${s.text}</p></div>`));
+  for (const el of note.children) el.classList.toggle("on", +el.dataset.n === d.n);
   // On phones the note sits above the pitch: bring it back into view if a tap left it off screen
   if (user && phone) { const t = note.getBoundingClientRect().top; if (t < 0) note.scrollIntoView({behavior: "smooth", block: "start"}); }
 }
@@ -201,16 +205,16 @@ display(tacticsArrow(true));
 
 ## Pick a shirt
 
-<p class="section-intro">Swipe along the rail. Each shirt opens a part of the project, and the menu at the top takes you anywhere else.</p>
+<p class="section-intro">Swipe along the rail. Each shirt opens one part of the project, or use the menu in the top right to move between pages.</p>
 
 ```js
 const SHIRTS = [
   {name: "REFEREES", num: 1, href: "./referees", body: "#1C2A4E", trim: "#ECDDBF", accent: "#FF3A1F", text: "#FBF7EE", graphic: "whistle",
    title: "Referees and clubs", blurb: "Who's strict, who's lenient, and whether the crowd sways them."},
   {name: "YOUR CLUB", num: 12, href: "./clubs", body: "#F0442A", trim: "#1C2A4E", accent: "#ECDDBF", text: "#FFFFFF", graphic: "sash",
-   title: "Your club's referees", blurb: "Current referees ranked by how they treat your club."},
+   title: "How your club is refereed", blurb: "Choose your club for a detailed look at how current referees treat it."},
   {name: "MAP", num: 9, href: "./map", body: "#0E4743", trim: "#ECDDBF", accent: "#FF3A1F", text: "#FBF7EE", graphic: "contours",
-   title: "Referee map", blurb: "Where every referee grew up, and how far they are from each ground."},
+   title: "Referee map", blurb: "Where the referees come from, and how they've refereed each club."},
   {name: "VAR", num: 23, href: "./var", body: "#ECDDBF", trim: "#1C2A4E", accent: "#FF3A1F", text: "#1C2A4E", light: true, graphic: "pixels",
    title: "VAR and stoppage time", blurb: "What VAR changed, and why games got longer in 2023."}
 ];
@@ -372,9 +376,10 @@ function setInfo(i) {
 function animateTo(t) {
   const from = pos, start = performance.now();
   target = t;
-  const dur = Math.min(900, 420 + Math.abs(t - from) * 160);
+  // short and decisive: a long, slow tail reads as skidding
+  const dur = Math.min(560, 340 + Math.abs(t - from) * 90);
   cancelAnimationFrame(raf);
-  const ease = (x) => 1 - Math.pow(1 - x, 4);
+  const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2) * 0.35 + (1 - Math.pow(1 - x, 3)) * 0.65;
   const step = (now) => {
     const k = Math.min(1, (now - start) / dur);
     pos = from + (target - from) * ease(k);
@@ -458,10 +463,10 @@ function physics(now) {
   const acc = (v - vel) / dt; vel = v;
   phys.forEach((p, j) => {
     // the rail's acceleration tips the shirt the other way, like a real hanger
-    const drive = -acc * 0.012;
+    const drive = -acc * 0.005;
     p.om += (-(34 + (j % 4) * 5) * p.th - 2.6 * p.om + drive) * dt;
     p.th += p.om * dt;
-    p.th = Math.max(-9, Math.min(9, p.th));
+    p.th = Math.max(-4, Math.min(4, p.th));
     const idle = j >= 0 && slides[j].classList.contains("is-active") ? Math.sin(now / 900) * 0.5 : 0;
     p.lift += ((p.hover ? -3 : 0) - p.lift) * Math.min(1, dt * 4);
     const sc = 0.92 + 0.08 * (slides[j]._near ?? 1);

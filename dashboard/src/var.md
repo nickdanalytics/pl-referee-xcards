@@ -36,7 +36,7 @@ function ruleMarks(yTop) {
 
 <p class="lede">This page covers twelve Premier League seasons (4,560 matches), using the minute each match ended. A VAR review adds about half a minute of stoppage time. The much bigger change came in 2023/24, and it added about two minutes a match.</p>
 
-<div class="fan-note"><p><b>What changed in 2023/24:</b> referees used to add a set allowance for each stoppage, about 30 seconds for a substitution and very little for a goal. Since 2023/24 they add the actual time lost to every goal celebration, substitution, injury, penalty, red card and VAR check.</p></div>
+<div class="fan-note"><p><b>What changed in 2023/24:</b> referees used to add a set allowance for each stoppage, about 30 seconds for a substitution, while time lost to goal celebrations usually wasn't added at all. Since 2023/24 they add the actual time lost to every goal celebration, substitution, injury, penalty, red card and VAR check.</p></div>
 
 <p class="caption">VAR checks are now timed too, so VAR is part of the two minutes, but by our estimate only a small part. Most of it is goals, substitutions and injuries being timed properly.</p>
 
@@ -75,9 +75,9 @@ Inputs.table(seasons.map((d) => ({Season: d.Season, "Matches": d.Matches, "2nd-h
 
 </details>
 
-## How much football you actually see
+## VAR didn't reduce the time the ball is in play. The 2023 change added three minutes, but most of it has since gone.
 
-<p class="caption">Opta's average ball-in-play time per match. It barely moved when VAR arrived (55:26 to 55:40), then jumped more than three minutes in 2023/24, the most on record. With the real time lost now added back, matches simply run longer, so more football is played. Opta's figures are only published for these seasons, so no line is drawn across the gap before 2016/17.</p>
+<p class="caption">I wanted to know whether VAR was eating into the actual football, with the clock running down while reviews dragged on. It wasn't. Opta's average ball-in-play time barely moved when VAR arrived (55:26 to 55:40). The bigger change came in 2023/24, when the time lost to stoppages started being added back: ball-in-play jumped from 54:49 to 58:11, the most on record. It may sound obvious, but adding time back meant more football. That rise hasn't lasted, though. It fell to 56:59 the next season and 55:23 last season, close to where it was before. Opta only publishes these figures for the seasons shown, so the line breaks before 2016/17.</p>
 
 ```js
 animate(Plot.plot({
@@ -104,9 +104,9 @@ Inputs.table(bip.map((d) => ({Season: d.season, "Ball in play": d.ball_in_play_m
 
 </details>
 
-## More stoppage time, more late goals
+## Since 2023, about twice as many results change after the 90th minute.
 
-<p class="caption">Goals scored after the 90th minute, per match. They doubled in 2023/24, the first season of the stoppage-time change: longer stoppage time gives teams more time to score.</p>
+<p class="caption">Goals after the 90th minute, per match. Longer stoppage time explains just over half of the rise. The rest probably comes from teams scoring more often in each minute of stoppage, and that holds whether a game is level, one goal in it or more at 90 minutes. Between 37 and 52 matches a season have now changed result in stoppage time, against about 23 before 2023/24.</p>
 
 ```js
 animate(Plot.plot({
@@ -122,9 +122,9 @@ animate(Plot.plot({
 }))
 ```
 
-## Red cards: VAR can only review one kind
+## VAR didn't bring more red cards. The jump came in 2023/24, and it has since faded.
 
-<p class="caption">VAR can upgrade or cancel a straight red, but it can't touch a second yellow. If VAR had changed refereeing as much as fans often say, straight reds would have moved in 2019/20. They didn't. Red cards haven't risen since VAR: both kinds jumped in 2023/24, the season of the dissent crackdown, when second yellows more than doubled, and they've drifted back down since.</p>
+<p class="caption">In these seasons, VAR could upgrade or cancel a straight red but couldn't review a second yellow. If VAR had changed refereeing as much as fans often say, straight reds would have moved in 2019/20. They didn't. Red cards haven't risen since VAR: both kinds jumped in 2023/24, the season of the dissent crackdown, when second yellows more than doubled, and they've drifted back down since.</p>
 
 ```js
 const reds = seasons.flatMap((d) => [

@@ -1,5 +1,5 @@
 ---
-title: Your club's referees
+title: How your club is refereed
 ---
 
 ```js
@@ -42,26 +42,42 @@ const mine = rows.filter((d) => d.Team === club).sort((a, b) => b.pct - a.pct);
 const top = mine.slice(0, 3);
 const sign = (x) => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(0) + " %";
 const perMatch = (x, n) => (x / n).toFixed(2);
+const perGame = (d) => {
+  const x = (d.Cards - d.expectedForClub) / d.Matches, v = Math.abs(x);
+  const t = v >= 0.95 && v < 1.05 ? "1" : v.toFixed(1);
+  return `About ${t} ${x >= 0 ? "extra" : "fewer"} card${t === "1" ? "" : "s"} a game`;
+};
 ```
 
-<div class="club-head">
+```js
+display(html`<div class="club-head">
   ${Object.assign(document.createElement("span"), {innerHTML: badge(CLUBS[club] ?? {code: club.slice(0, 3).toUpperCase(), bg: "#E5E7EB", fg: INK})})}
   <div>
     <div class="club-name">${fullName(club)}</div>
-    <div class="small">${mine.length} current referee${mine.length === 1 ? "" : "s"} with 8+ games against ${fullName(club)}</div>
+    <div class="small">${mine.length} current referee${mine.length === 1 ? " has" : "s have"} taken charge of 8+ ${fullName(club)} games</div>
   </div>
-</div>
+</div>`);
+```
 
-<div class="tiles">
-  ${top.map((d, i) => html`<div class="tile ${d.pct > 0 ? "coral" : "teal"}">
-    <div class="rank">${i === 0 ? "Toughest" : i === 1 ? "Second toughest" : "Third toughest"}</div>
-    <div class="ref">${d.name}</div>
-    <div class="big">${countUp(sign(d.pct))}</div>
-    <div class="what">${d.Cards} cards in ${d.Matches} games, where ${fullName(club)} would normally get about ${Math.round(d.expectedForClub)}</div>
-    ${hasSplit ? html`<div class="stats"><span><b>${perMatch(d.Yellows, d.Matches)}</b> yellows a game</span><span><b>${d.Reds}</b> red${d.Reds === 1 ? "" : "s"}</span><span><b>${perMatch(d.Fouls, d.Matches)}</b> fouls a game</span></div>` : ""}
-    <div class="what small">With other clubs, ${d.name.split(" ").slice(-1)} is ${sign(d.general)} on cards overall.</div>
+<p class="small pairs-note">These percentages can look dramatic, but most referees have taken charge of a club fewer than 20 times, so even a few extra cards can push the percentage up sharply. Across all 415 referee and club pairings, none stands out from what chance alone would produce.</p>
+
+<div class="tiles rc-row">
+  ${top.map((d, i) => html`<div class="rc ${d.pct > 0 ? "coral" : "teal"}">
+    <div class="rc-rank"><span class="rc-dot"></span>${i === 0 ? "Toughest" : i === 1 ? "Second toughest" : "Third toughest"}</div>
+    <div class="rc-name">${d.name}</div>
+    <div class="rc-big">${countUp(sign(d.pct))}</div>
+    <div class="rc-chip">${perGame(d)}</div>
+    <div class="rc-sub">${d.Cards} cards in ${d.Matches} games, against about ${Math.round(d.expectedForClub)} expected</div>
+    ${hasSplit ? html`<div class="rc-stats">
+      <div><b>${perMatch(d.Yellows, d.Matches)}</b><span>yellows a game</span></div>
+      <div><b>${d.Reds}</b><span>red${d.Reds === 1 ? "" : "s"} in ${d.Matches} games</span></div>
+      <div><b>${perMatch(d.Fouls, d.Matches)}</b><span>fouls a game</span></div>
+    </div>` : ""}
+    <div class="rc-foot"><span>Against other clubs</span><b>${Math.abs(d.general) < 0.5 ? "as expected" : `${sign(d.general)} cards`}</b></div>
   </div>`)}
 </div>
+
+<p class="small seasons-note">All figures are from Premier League games between 2015/16 and 2025/26.</p>
 
 ```js
 display(animate(optaBars(mine, {y: "name", x: "pct", lo: "lo", hi: "hi", n: "Matches", domain: [-90, 100], width,
@@ -71,14 +87,13 @@ display(animate(optaBars(mine, {y: "name", x: "pct", lo: "lo", hi: "hi", n: "Mat
       `${d.Cards} cards, about ${Math.round(d.expectedForClub)} expected (${sign(d.pct)})`,
       hasSplit ? `${d.Yellows} yellows, ${d.Reds} red${d.Reds === 1 ? "" : "s"}, ${d.Fouls} fouls given against them` : null,
       `Likely range ${sign(d.lo)} to ${sign(d.hi)}`,
-      `With other clubs: ${sign(d.general)} overall`
+      `Against other clubs: ${sign(d.general)}`
     ].filter(Boolean).join("\n")}), {mode: "rows"}));
 ```
 
 <p class="caption">Coral bars mean more cards than normal and teal bars fewer, and the stronger the colour, the bigger the gap. The thin line is the likely range: with only 10 or 20 games, it's wide.</p>
 
 <div class="fan-note">
-<p><b>Your club's "bogey ref" probably isn't out to get you.</b> We checked 415 referee–club pairings with at least eight games together. Test that many and some will look harsh purely by coincidence, like a coin landing heads five times in a row. About 20 would look suspicious by luck alone, and we found 17. None stands out once that's allowed for, including every pairing on this page.</p>
 <p><b>One honest limit:</b> this only counts what referees gave. The decisions fans remember most are often the ones not given, like the foul that wasn't called or the booking that never came, and those leave no trace in the data. The only exception is the panel's verdicts on big incidents, and those show no club being favoured either.</p>
 </div>
 
@@ -86,7 +101,7 @@ display(animate(optaBars(mine, {y: "name", x: "pct", lo: "lo", hi: "hi", n: "Mat
 
 ```js
 Inputs.table(mine.map((d) => ({Referee: d.name, Games: d.Matches, Cards: d.Cards, "Normally expected": Math.round(d.expectedForClub), "vs normal": sign(d.pct), "Likely range": `${sign(d.lo)} to ${sign(d.hi)}`,
-  ...(hasSplit ? {Yellows: d.Yellows, Reds: d.Reds, Fouls: d.Fouls} : {}), "With other clubs": sign(d.general)})), {select: false})
+  ...(hasSplit ? {Yellows: d.Yellows, Reds: d.Reds, Fouls: d.Fouls} : {}), "Against other clubs": sign(d.general)})), {select: false})
 ```
 
 </details>

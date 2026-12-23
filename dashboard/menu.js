@@ -1,4 +1,4 @@
-// One menu for every page: an orange icon button, top right, that opens a small list of pages.
+// Landing page menu: an orange icon button, top right, that opens a small list of pages.
 // Injected into every page's <head> by observablehq.config.js (the sidebar is switched off).
 // On the landing page it fades in once you scroll past the intro; elsewhere it fades in as the page opens.
 (() => {
@@ -6,6 +6,7 @@
   function build() {
     if (document.querySelector(".lp-menu")) return;
     const here = location.pathname.replace(/\/$/, "/index").split("/").pop().replace(/\.html$/, "") || "index";
+    if (here !== "index") return;   // other pages keep the sidebar
     const nav = document.createElement("nav");
     nav.className = "lp-menu";
     nav.innerHTML = `<button class="lp-menu-btn" aria-expanded="false" aria-label="Menu"><span class="lp-ico"></span></button>

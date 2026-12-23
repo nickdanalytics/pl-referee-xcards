@@ -1,6 +1,7 @@
 import {readFileSync} from "node:fs";
 
-// One orange icon menu on every page (see menu.js); the sidebar is switched off.
+// Sidebar icons and highlight (sidebar-enhance.js); the landing page has its own icon menu instead (menu.js).
+const sidebarScript = readFileSync(new URL("./sidebar-enhance.js", import.meta.url), "utf8");
 const menuScript = readFileSync(new URL("./menu.js", import.meta.url), "utf8");
 
 // Observable Framework settings for the second dashboard (Stage 4).
@@ -15,11 +16,11 @@ export default {
   ],
   root: "src",
   theme: "air",          // light only: the colours were checked against a white background
-  sidebar: false,
+  sidebar: true,
   toc: false,
   search: false,
   pager: true,
   footer: 'Data: <a href="https://www.football-data.co.uk/">Football-Data.co.uk</a>, ESPN match feed, Opta (The Analyst), Key Match Incidents panel (via ESPN and GiveMeSport). Code: <a href="https://github.com/nickdanalytics/pl-referee-xcards">github.com/nickdanalytics/pl-referee-xcards</a>.',
-  head: '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">' + `<script type="module">${menuScript}</script>`,
+  head: '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">' + `<script type="module">${sidebarScript}</script><script type="module">${menuScript}</script>`,
   style: "style.css"
 };

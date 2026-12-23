@@ -482,25 +482,19 @@ invalidation.then(() => cancelAnimationFrame(physRaf));
 // Tactics arrows between the sections: a run from an O, round an X, to the next O.
 // They draw themselves once they come into view (only stroke offsets animate, so it stays smooth on phones).
 function tacticsArrow(flip) {
-  const w = Math.min(width, 1040), phone = width < 640, h = phone ? 140 : 170;
+  const w = Math.min(width, 1040), phone = width < 640, h = phone ? 130 : 160;
   const pitchMid = phone ? w / 2 : Math.min(500, width * 0.5) / 2;   // centre of the pitch below/above
-  const oR = phone ? 9 : 11, y0 = 22, y1 = h - 24;
-  // first arrow: from under the intro to the top of the pitch; second: from the goal to the shirts.
-  // The run is one smooth curve that bends away from a defender (the X) sitting on the direct line.
-  const x0 = flip ? pitchMid : (phone ? w * 0.2 : w * 0.56);
-  const x1 = flip ? (phone ? w * 0.16 : w * 0.06) : pitchMid;
-  const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
-  let nx = -uy, ny = ux; if (ny < 0) { nx = -nx; ny = -ny; }        // bend downwards, away from the text above
-  const bow = Math.min(90, L * 0.35);
-  const cx = (x0 + x1) / 2 + nx * bow, cy = (y0 + y1) / 2 + ny * bow; // control point
-  const q = (t) => [(1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * x1, (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * y1];
-  // trim the run so it starts and ends just clear of the two Os
-  const tA = (oR + 7) / L * 1.2, tB = 1 - (oR + 11) / L * 1.2;
-  const [sx, sy] = q(tA), [ex, ey] = q(tB);
-  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
-  const qcx = cx, qcy = cy;   // same control point keeps the trimmed curve on the same path closely enough
-  const d = `M${sx.toFixed(1)},${sy.toFixed(1)} Q${qcx.toFixed(1)},${qcy.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`;
-  const xx = mx - nx * 4, ay = my - ny * 4 + 14;   // defender on the direct line, the run bending round it
+  const oR = phone ? 9 : 11, y0 = 20, y1 = h - 22;
+  // first arrow: from under the intro, round a defender, to the top of the pitch;
+  // second: from the goal at the bottom of the pitch, round a defender, to the shirts
+  const x0 = flip ? pitchMid : (phone ? w * 0.18 : w * 0.56);
+  const x1 = flip ? (phone ? w * 0.2 : w * 0.06) : pitchMid;
+  const xx = flip ? (phone ? w * 0.8 : w * 0.42) : (phone ? w * 0.78 : w * 0.38), ay = h * 0.48;
+  const via = [xx + (flip ? -26 : -26), ay + 26];
+  const pts = [[x0, y0], via, [x1, y1]];
+  const trim = (a, b, k) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); return [a[0] + (dx / L) * k, a[1] + (dy / L) * k]; };
+  const pathPts = [trim(pts[0], [(x0 + via[0]) / 2, y0 + 40], oR + 6), via, trim(pts[2], [(x1 + via[0]) / 2, y1 - 40], oR + 10)];
+  const d = d3.line().curve(d3.curveBasis)([pathPts[0], [ (pathPts[0][0] * 0.6 + via[0] * 0.4), y0 + 44], via, [(via[0] * 0.4 + pathPts[2][0] * 0.6), y1 - 40], pathPts[2]]);
   const id = `ta${flip ? 1 : 0}${Math.random().toString(36).slice(2, 7)}`;
   const svg = html`<svg class="tactics" viewBox="0 0 ${w} ${h}" width="100%" height="${h}" aria-hidden="true">
     <defs><mask id="${id}"><path class="ta-reveal" d="${d}" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" /></mask>
@@ -511,6 +505,14 @@ function tacticsArrow(flip) {
     <circle class="ta-o ta-o2" cx="${x1}" cy="${y1}" r="${oR}" />
   </svg>`;
   const reveal = svg.querySelector(".ta-reveal"), run = svg.querySelector(".ta-run");
+  // pull the defender in close: 22px off the run, on the side it was drawn
+  {
+    const X = [xx, ay - 14], len = run.getTotalLength();
+    let best = null;
+    for (let k = 0; k <= 80; k++) { const p = run.getPointAtLength((len * k) / 80), dd = Math.hypot(p.x - X[0], p.y - X[1]); if (!best || dd < best.dd) best = {p, dd}; }
+    const ux = (X[0] - best.p.x) / best.dd, uy = (X[1] - best.p.y) / best.dd;
+    svg.querySelector(".ta-x").setAttribute("transform", `translate(${(best.p.x + ux * 22).toFixed(1)},${(best.p.y + uy * 22).toFixed(1)})`);
+  }
   requestAnimationFrame(() => {
     const len = reveal.getTotalLength();
     reveal.style.strokeDasharray = `${len} ${len}`; reveal.style.strokeDashoffset = len;

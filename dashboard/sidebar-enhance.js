@@ -49,3 +49,22 @@ function enhance() {
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", enhance);
 else enhance();
+
+// Phones: when the reader reaches the bottom of a page, nudge the Menu button once
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let nudged = false;
+  const check = () => {
+    if (nudged || innerWidth >= 700) return;
+    const toggle = document.getElementById("observablehq-sidebar-toggle");
+    if (!toggle || toggle.checked) return;
+    const end = document.documentElement.scrollHeight - innerHeight - 120;
+    if (scrollY > 200 && scrollY >= end) {
+      nudged = true;
+      toggle.classList.add("sb-nudge");
+      setTimeout(() => toggle.classList.remove("sb-nudge"), 2000);
+      removeEventListener("scroll", check);
+    }
+  };
+  addEventListener("scroll", check, {passive: true});
+})();

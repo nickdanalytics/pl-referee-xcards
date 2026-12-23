@@ -227,8 +227,54 @@ details.table-view summary { cursor: pointer; color: #4B5563; font-size: 0.9rem;
   #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar .sb-brand-mark { margin-left: 8px; }
 }
 
-/* Phones: the closed sidebar's open button sits on the white page, so give it ink and a pill */
+/* Phones: a proper Menu button, top right, always visible as you scroll */
 @media (max-width: 699.98px) {
-  #observablehq-sidebar-toggle:not(:checked) { color: #1F2937; }
-  #observablehq-sidebar-toggle:not(:checked)::before { opacity: 1; }
+  #observablehq-sidebar-toggle {
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+    left: auto;
+    width: auto;
+    height: 44px;
+    padding: 0 16px 0 14px;
+    gap: 8px;
+    border-radius: 999px;
+    background: linear-gradient(160deg, rgba(44,58,82,0.94), rgba(15,22,38,0.96));
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 18px rgba(15,22,38,0.28), inset 0 1px 0 rgba(255,255,255,0.08);
+    color: #FFFFFF !important;
+    cursor: pointer;
+    z-index: 3;
+    transition: transform 150ms ease, opacity 150ms ease;
+  }
+  #observablehq-sidebar-toggle::before {
+    width: 18px;
+    height: 18px;
+    opacity: 1;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h11'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h11'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  #observablehq-sidebar-toggle::after {
+    content: "Menu";
+    font: 600 15px/1 Inter, system-ui, sans-serif;
+    letter-spacing: 0.01em;
+    color: #FFFFFF;
+  }
+  #observablehq-sidebar-toggle:active { transform: scale(0.96); }
+  #observablehq-sidebar-toggle:checked { opacity: 0; pointer-events: none; }
+  /* keep the page title clear of the button */
+  #observablehq-main > h1:first-of-type, #observablehq-main h1:first-child { padding-right: 104px; }
+}
+
+/* Phones: one nudge of the Menu button when you reach the end of a page */
+@keyframes sb-nudge {
+  0%   { transform: scale(1);    box-shadow: 0 6px 18px rgba(15,22,38,0.28), 0 0 0 0 rgba(255,90,54,0.55); }
+  20%  { transform: scale(1.12); }
+  40%  { transform: scale(0.97); }
+  60%  { transform: scale(1.06); box-shadow: 0 6px 18px rgba(15,22,38,0.28), 0 0 0 12px rgba(255,90,54,0); }
+  80%  { transform: scale(1); }
+  100% { transform: scale(1);    box-shadow: 0 6px 18px rgba(15,22,38,0.28), 0 0 0 0 rgba(255,90,54,0); }
+}
+@media (max-width: 699.98px) {
+  #observablehq-sidebar-toggle.sb-nudge { animation: sb-nudge 1.4s cubic-bezier(.34,1.56,.64,1) 2; }
 }

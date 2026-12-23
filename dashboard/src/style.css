@@ -128,8 +128,6 @@ details.table-view summary { cursor: pointer; color: #4B5563; font-size: 0.9rem;
 @media (max-width: 640px) { .board-wrap { grid-template-columns: 1fr; } }
 
 /* ---------- Sidebar (every page except the landing page) ---------- */
-body::before { content: ""; position: fixed; left: -140px; top: -120px; width: 560px; height: 120vh; pointer-events: none; z-index: 0;
-  background: radial-gradient(40% 30% at 45% 20%, rgba(255,90,54,0.16), transparent 70%), radial-gradient(45% 35% at 40% 75%, rgba(13,148,136,0.14), transparent 70%); }
 #observablehq-sidebar { background: linear-gradient(180deg, rgba(255,255,255,0.74), rgba(248,249,251,0.62));
   backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%);
   border-right: 1px solid rgba(15,23,42,0.06); box-shadow: inset -1px 0 0 rgba(255,255,255,0.7); }
@@ -176,6 +174,24 @@ body::before { content: ""; position: fixed; left: -140px; top: -120px; width: 5
     position: fixed; top: auto; bottom: 1.2rem; right: auto; left: calc(var(--observablehq-sidebar-padding-left) + 22px);
     width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,0.8); box-shadow: 0 4px 12px -4px rgba(15,23,42,0.2); cursor: e-resize; }
   #observablehq-sidebar-toggle:not(:checked):not(:indeterminate) ~ #observablehq-sidebar #observablehq-sidebar-close::before { transform: none; }
+}
+/* Medium screens (laptop windows under ~1000px): Observable would hide the sidebar
+   completely, so keep the slim icon rail showing instead; the button at the bottom opens it */
+@media (min-width: 700px) and (max-width: calc(640px + 6rem + 272px - 1px)) {
+  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar {
+    left: 0; visibility: visible; width: calc(76px + var(--observablehq-sidebar-padding-left)); overflow: visible; }
+  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar .sb-label { opacity: 0; width: 0; }
+  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar .sb-list a { justify-content: center; gap: 0; }
+  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar .sb-list a:hover::after {
+    content: attr(data-tip); position: absolute; left: calc(100% + 12px); top: 50%; transform: translateY(-50%); white-space: nowrap;
+    background: #1F2937; color: #fff; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 8px; box-shadow: 0 8px 20px -6px rgba(15,23,42,0.4); }
+  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-center {
+    padding-left: calc(76px + 1.5rem); }
+  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar > ol:first-child a { justify-content: center; }
+  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar #observablehq-sidebar-close {
+    position: fixed; top: auto; bottom: 1.2rem; right: auto; left: calc(var(--observablehq-sidebar-padding-left) + 22px);
+    width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,0.8); box-shadow: 0 4px 12px -4px rgba(15,23,42,0.2); cursor: e-resize; }
+  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar #observablehq-sidebar-close::before { transform: none; }
 }
 #observablehq-sidebar > ol:first-child { padding-bottom: 0.9rem; }
 #observablehq-sidebar > ol:first-child > li > a { height: auto; padding: 2px 0; font-size: 15px; line-height: 1.25; }

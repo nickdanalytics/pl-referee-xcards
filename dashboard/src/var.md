@@ -122,9 +122,9 @@ animate(Plot.plot({
 }))
 ```
 
-## Red cards: VAR can only review one kind
+## VAR didn't bring more red cards. The jump came in 2023/24, and it has since faded.
 
-<p class="caption">VAR can upgrade or cancel a straight red, but it can't touch a second yellow. If VAR had changed refereeing as much as fans often say, straight reds would have moved in 2019/20. They didn't. Red cards haven't risen since VAR: both kinds jumped in 2023/24, the season of the dissent crackdown, when second yellows more than doubled, and they've drifted back down since.</p>
+<p class="caption">In these seasons, VAR could upgrade or cancel a straight red but couldn't review a second yellow. If VAR had changed refereeing as much as fans often say, straight reds would have moved in 2019/20. They didn't. Red cards haven't risen since VAR: both kinds jumped in 2023/24, the season of the dissent crackdown, when second yellows more than doubled, and they've drifted back down since.</p>
 
 ```js
 const reds = seasons.flatMap((d) => [

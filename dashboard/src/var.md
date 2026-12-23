@@ -1,0 +1,181 @@
+---
+title: VAR and stoppage time
+---
+
+```js
+import {CORAL, TEAL, GREY, INK, bySeason, seasonAxis, seasonLabel, mmssToMin, minToMmss, startYear} from "./components/common.js";
+
+const espnRaw = await FileAttachment("data/season_espn.csv").csv({typed: true});
+const bip = (await FileAttachment("data/ball_in_play.csv").csv())
+  .map((d) => ({...d, year: startYear(d.season), bip: mmssToMin(d.ball_in_play_mmss)}));
+const review = await FileAttachment("data/review_time.csv").csv({typed: true});
+
+const seasons = bySeason(espnRaw, ["Pens", "Home_Pens", "Away_Pens", "Straight_Reds", "Second_Yellows", "Added_2H", "Late_Goals"]);
+const perReview = review.find((d) => d.term === "VAR_2H");
+const pre = seasons.filter((d) => d.year <= 2018);
+const avg = (rows, c) => rows.reduce((s, d) => s + d[c], 0) / rows.length;
+const lateBefore = avg(seasons.filter((d) => d.year <= 2022), "Late_Goals"), lateSince = avg(seasons.filter((d) => d.year >= 2023), "Late_Goals");
+const s2223 = seasons.find((d) => d.year === 2022), s2324 = seasons.find((d) => d.year === 2023);
+
+// Summer markers: drawn between seasons (2018/19 -> 2019/20 is x = 2018.5)
+const rules = [
+  {x: 2018.5, label: "VAR arrives", color: TEAL},
+  {x: 2022.5, label: "Stoppage-time change (2023)", color: CORAL}
+];
+function ruleMarks(yTop) {
+  return [
+    Plot.ruleX(rules, {x: "x", stroke: (d) => d.color, strokeOpacity: 0.9, strokeWidth: 1.5, strokeDasharray: "4,3"}),
+    Plot.text(rules, {x: "x", y: yTop, text: "label", dx: 4, textAnchor: "start", fill: "#4B5563", fontSize: 11})
+  ];
+}
+```
+
+# Matches are now longer: the big jump in stoppage time came in 2023, not when VAR arrived.
+
+<p class="lede">This page covers twelve Premier League seasons (4,560 matches), using the minute each match ended. A VAR review adds about half a minute of stoppage time. The much bigger change came in 2023/24, and it added about two minutes a match.</p>
+
+<div class="fan-note"><p><b>What changed in 2023/24:</b> referees used to add a set allowance for each stoppage, about 30 seconds for a substitution and very little for a goal. Since 2023/24 they add the actual time lost to every goal celebration, substitution, injury, penalty, red card and VAR check.</p></div>
+
+<p class="caption">VAR checks are now timed too, so VAR is part of the two minutes, but by our estimate only a small part. Most of it is goals, substitutions and injuries being timed properly.</p>
+
+<div class="tiles">
+  <div class="tile teal"><div class="eyebrow">VAR</div><div class="big">+${Math.round(perReview.estimate * 60)} s</div><div class="what">extra stoppage time for each VAR review. Total stoppage then jumped from 2023 onwards (see next tile).</div></div>
+  <div class="tile coral"><div class="eyebrow">2023 change</div><div class="big">+${(s2324.Added_2H - s2223.Added_2H).toFixed(1)} min</div><div class="what">second-half stoppage, 2022/23 to 2023/24, the first season of the stoppage-time change</div></div>
+  <div class="tile coral"><div class="eyebrow">2023 change</div><div class="big">${lateBefore.toFixed(2)} → ${lateSince.toFixed(2)}</div><div class="what">goals after the 90th minute per match, before 2023 vs since</div></div>
+</div>
+
+## Second-half stoppage time
+
+<p class="caption">Average stoppage time at the end of the second half. It barely moved when VAR arrived, no more than it often changes from one season to the next. The stoppage-time change then added two minutes in 2023/24. It dropped back a little in 2024/25, when referees stopped adding the first 30 seconds of goal celebrations.</p>
+
+```js
+Plot.plot({
+  width,
+  height: 320, marginTop: 30,
+  x: seasonAxis,
+  y: {label: "Minutes", domain: [4, 9], grid: true},
+  marks: [
+    ...ruleMarks(8.9),
+    Plot.lineY(seasons, {x: "year", y: "Added_2H", stroke: CORAL, strokeWidth: 2}),
+    Plot.dot(seasons, {x: "year", y: "Added_2H", fill: CORAL, stroke: "white", strokeWidth: 2, r: 4.5}),
+    Plot.text(seasons.filter((d) => d.year === 2023), {x: "year", y: "Added_2H", text: (d) => `${d.Added_2H.toFixed(1)} min`, dy: -14, fill: INK, fontWeight: 600}),
+    Plot.text(seasons.filter((d) => d.year === 2014), {x: "year", y: "Added_2H", text: (d) => `${d.Added_2H.toFixed(1)} min`, dy: -14, dx: 14, fill: INK, fontWeight: 600}),
+    Plot.tip(seasons, Plot.pointerX({x: "year", y: "Added_2H", title: (d) => `${d.Season}\n${d.Added_2H.toFixed(2)} min of second-half stoppage\n${d.Matches} matches`}))
+  ]
+})
+```
+
+<details class="table-view"><summary>Show the numbers</summary>
+
+```js
+Inputs.table(seasons.map((d) => ({Season: d.Season, "Matches": d.Matches, "2nd-half stoppage (min)": d.Added_2H.toFixed(2), "Goals after 90'": d.Late_Goals.toFixed(2)})), {select: false})
+```
+
+</details>
+
+## How much football you actually see
+
+<p class="caption">Opta's average ball-in-play time per match. It barely moved when VAR arrived (55:26 to 55:40), then jumped more than three minutes in 2023/24, the most on record. With the real time lost now added back, matches simply run longer, so more football is played. Opta's figures are only published for these seasons, so no line is drawn across the gap before 2016/17.</p>
+
+```js
+Plot.plot({
+  width,
+  height: 300, marginTop: 30,
+  x: seasonAxis,
+  y: {label: "Minutes of ball in play", domain: [54, 59], grid: true},
+  marks: [
+    ...ruleMarks(58.9),
+    Plot.lineY(bip.filter((d) => d.year >= 2016), {x: "year", y: "bip", stroke: TEAL, strokeWidth: 2}),
+    Plot.dot(bip, {x: "year", y: "bip", fill: TEAL, stroke: "white", strokeWidth: 2, r: 4.5}),
+    Plot.text(bip.filter((d) => d.year === 2023), {x: "year", y: "bip", text: "ball_in_play_mmss", dy: -14, fill: INK, fontWeight: 600}),
+    Plot.text(bip.filter((d) => d.year === 2013), {x: "year", y: "bip", text: (d) => `${d.ball_in_play_mmss} (record high until 2023/24)`, dx: 10, textAnchor: "start", fill: INK, fontWeight: 600}),
+    Plot.tip(bip, Plot.pointerX({x: "year", y: "bip", title: (d) => `${d.season}\n${d.ball_in_play_mmss} of ball in play${d.match_length_mmss ? `\nmatch length ${d.match_length_mmss}` : ""}`}))
+  ]
+})
+```
+
+<details class="table-view"><summary>Show the numbers and sources</summary>
+
+```js
+Inputs.table(bip.map((d) => ({Season: d.season, "Ball in play": d.ball_in_play_mmss, "Match length": d.match_length_mmss || "", Source: d.source})), {select: false})
+```
+
+</details>
+
+## More stoppage time, more late goals
+
+<p class="caption">Goals scored after the 90th minute, per match. They doubled in 2023/24, the first season of the stoppage-time change: longer stoppage time gives teams more time to score.</p>
+
+```js
+Plot.plot({
+  width,
+  height: 280, marginTop: 30,
+  x: seasonAxis,
+  y: {label: "Goals after 90' per match", domain: [0, 0.32], grid: true},
+  marks: [
+    ...ruleMarks(0.31),
+    Plot.rectY(seasons, {x1: (d) => d.year - 0.32, x2: (d) => d.year + 0.32, y: "Late_Goals", fill: (d) => d.year >= 2023 ? CORAL : GREY, rx: 4}),
+    Plot.tip(seasons, Plot.pointerX({x: "year", y: "Late_Goals", title: (d) => `${d.Season}\n${d.Late_Goals.toFixed(2)} goals after 90' per match`}))
+  ]
+})
+```
+
+## Red cards: VAR can only review one kind
+
+<p class="caption">VAR can upgrade or cancel a straight red, but it can't touch a second yellow. If VAR had changed refereeing as much as fans often say, straight reds would have moved in 2019/20. They didn't. Red cards haven't risen since VAR: both kinds jumped in 2023/24, the season of the dissent crackdown, when second yellows more than doubled, and they've drifted back down since.</p>
+
+```js
+const reds = seasons.flatMap((d) => [
+  {year: d.year, Season: d.Season, kind: "Straight red", value: d.Straight_Reds},
+  {year: d.year, Season: d.Season, kind: "Second yellow", value: d.Second_Yellows}
+]);
+display(Plot.plot({
+  width,
+  height: 300, marginTop: 30, marginRight: 100,
+  x: seasonAxis,
+  y: {label: "Per match", domain: [0, 0.1], grid: true},
+  color: {domain: ["Straight red", "Second yellow"], range: [TEAL, CORAL], legend: true},
+  marks: [
+    ...ruleMarks(0.098),
+    Plot.lineY(reds, {x: "year", y: "value", stroke: "kind", strokeWidth: 2}),
+    Plot.dot(reds, {x: "year", y: "value", fill: "kind", stroke: "white", strokeWidth: 2, r: 4}),
+    Plot.text(reds, Plot.selectLast({x: "year", y: "value", z: "kind", text: "kind", dx: 8, textAnchor: "start", fill: INK})),
+    Plot.tip(reds, Plot.pointer({x: "year", y: "value", title: (d) => `${d.Season}\n${d.kind}: ${d.value.toFixed(3)} per match`}))
+  ]
+}));
+```
+
+## Penalties: no VAR bump
+
+<p class="caption">Penalties taken per match. VAR's arrival changed nothing measurable. The empty-stadium season (2020/21) had the most, mainly because away sides got more, but penalties swing a lot between ordinary seasons too.</p>
+
+```js
+const pens = seasons.flatMap((d) => [
+  {year: d.year, Season: d.Season, side: "Home side", value: d.Home_Pens},
+  {year: d.year, Season: d.Season, side: "Away side", value: d.Away_Pens}
+]);
+display(Plot.plot({
+  width,
+  height: 300, marginTop: 30, marginRight: 90,
+  x: seasonAxis,
+  y: {label: "Penalties per match", domain: [0, 0.2], grid: true},
+  color: {domain: ["Home side", "Away side"], range: [TEAL, CORAL], legend: true},
+  marks: [
+    ...ruleMarks(0.197),
+    Plot.lineY(pens, {x: "year", y: "value", stroke: "side", strokeWidth: 2}),
+    Plot.dot(pens, {x: "year", y: "value", fill: "side", stroke: "white", strokeWidth: 2, r: 4}),
+    Plot.text(pens, Plot.selectLast({x: "year", y: "value", z: "side", text: "side", dx: 8, textAnchor: "start", fill: INK})),
+    Plot.tip(pens, Plot.pointer({x: "year", y: "value", title: (d) => `${d.Season}\n${d.side}: ${d.value.toFixed(3)} penalties per match`}))
+  ]
+}));
+```
+
+<details class="table-view"><summary>Show the numbers</summary>
+
+```js
+Inputs.table(seasons.map((d) => ({Season: d.Season, "Penalties": d.Pens.toFixed(2), "Home": d.Home_Pens.toFixed(2), "Away": d.Away_Pens.toFixed(2), "Straight reds": d.Straight_Reds.toFixed(3), "Second yellows": d.Second_Yellows.toFixed(3)})), {select: false})
+```
+
+</details>
+
+<p class="small">Method: interrupted time series with separate steps for VAR (Aug 2019), empty stadiums (Jun 2020 to May 2021) and the 2023/24 changes (the stoppage-time change and the dissent crackdown), each checked against the jumps across seven ordinary summers. Seasons run August to May; 2019/20 combines the with-crowds and empty-stadium parts. The VAR estimate uses 2019/20 and 2020/21, the only seasons where our match feed logs every VAR review. Full write-up and code on <a href="https://github.com/nickdanalytics/pl-referee-xcards">GitHub</a>.</p>

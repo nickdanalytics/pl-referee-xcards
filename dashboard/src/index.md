@@ -203,7 +203,7 @@ display(tacticsArrow(true));
 
 ## Pick a shirt
 
-<p class="section-intro">Swipe along the rail. Each shirt opens a part of the project, and the menu at the top takes you anywhere else.</p>
+<p class="section-intro">Swipe along the rail. Each shirt opens one part of the project, or use the menu in the top right to move between pages.</p>
 
 ```js
 const SHIRTS = [

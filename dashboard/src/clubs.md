@@ -90,7 +90,6 @@ display(animate(optaBars(mine, {y: "name", x: "pct", lo: "lo", hi: "hi", n: "Mat
 <p class="caption">Coral bars mean more cards than normal and teal bars fewer, and the stronger the colour, the bigger the gap. The thin line is the likely range: with only 10 or 20 games, it's wide.</p>
 
 <div class="fan-note">
-<p><b>Your club's "bogey ref" probably isn't out to get you.</b> We checked 415 referee–club pairings with at least eight games together. Test that many and some will look harsh purely by coincidence, like a coin landing heads five times in a row. About 20 would look suspicious by luck alone, and we found 17. None stands out once that's allowed for, including every pairing on this page.</p>
 <p><b>One honest limit:</b> this only counts what referees gave. The decisions fans remember most are often the ones not given, like the foul that wasn't called or the booking that never came, and those leave no trace in the data. The only exception is the panel's verdicts on big incidents, and those show no club being favoured either.</p>
 </div>
 

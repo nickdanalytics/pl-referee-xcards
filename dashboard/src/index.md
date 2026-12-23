@@ -8,8 +8,8 @@ pager: null
 <div class="landing">
 
 <div class="hero">
-  <div class="kicker">A personal data project · 12 Premier League seasons · 4,560 matches</div>
   <h1 class="hero-title">Premier League refereeing, <span>measured</span></h1>
+  <div class="kicker"><span class="nw">12 Premier League seasons</span> · <span class="nw">4,560 matches</span></div>
   <p class="hero-intro">There's no shortage of football data, but almost all of it is about players and teams. Refereeing gets the arguments, not the analysis. This project takes twelve seasons of Premier League matches and tests the things fans shout about every weekend: are some referees harsher, does your club get a raw deal, does the crowd sway the ref, and what did VAR really change?</p>
 </div>
 

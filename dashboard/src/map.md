@@ -157,7 +157,7 @@ if (touch) card.classList.add("ref-card-static");
 const view = (globalThis.__mapView ??= {z: 1, x: 0, y: 0});
 const ZMAX = 2;
 const stage = html`<div class="map-stage">${plot}</div>`;
-const zoomUI = html`<div class="map-zoom"><button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">−</button><button type="button" class="map-zoom-reset" aria-label="Reset zoom">Reset</button></div>`;
+const zoomUI = html`<div class="map-zoom"><button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">−</button><button type="button" class="map-zoom-reset" aria-label="Reset zoom" title="Reset zoom"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div>`;
 const [zin, zout, zreset] = zoomUI.querySelectorAll("button");
 function apply(animate) {
   const W = stage.clientWidth, H = stage.clientHeight;

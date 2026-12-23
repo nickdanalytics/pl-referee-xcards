@@ -104,9 +104,9 @@ Inputs.table(bip.map((d) => ({Season: d.season, "Ball in play": d.ball_in_play_m
 
 </details>
 
-## More stoppage time, more late goals
+## Since 2023, about twice as many results change after the 90th minute.
 
-<p class="caption">Goals scored after the 90th minute, per match. They doubled in 2023/24, the first season of the stoppage-time change: longer stoppage time gives teams more time to score.</p>
+<p class="caption">Goals after the 90th minute, per match. Longer stoppage time explains just over half of the rise. The rest probably comes from teams scoring more often in each minute of stoppage, and that holds whether a game is level, one goal in it or more at 90 minutes. Between 37 and 52 matches a season have now changed result in stoppage time, against about 23 before 2023/24.</p>
 
 ```js
 animate(Plot.plot({

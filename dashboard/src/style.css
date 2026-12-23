@@ -472,3 +472,24 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 @media (prefers-reduced-motion: reduce) { .club-head > span, .club-head .club-name, .club-head .small { animation: none; } }
 .tile .per-game { font-size: 0.95rem; font-weight: 600; line-height: 1.3; color: #1F2937; margin: -0.1rem 0 0.5rem; }
 .pairs-note { max-width: 70ch; margin: 0.6rem 0 1rem; }
+/* Club page referee cards */
+.rc-row { gap: 1.1rem; }
+.rc { position: relative; background: #fff; border: 1px solid #E8EAEE; border-radius: 18px; padding: 1.35rem 1.4rem 1.1rem; box-shadow: 0 1px 2px rgba(31,41,55,0.04), 0 8px 24px -12px rgba(31,41,55,0.12); display: flex; flex-direction: column; }
+.rc-rank { display: flex; align-items: center; gap: 0.45rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #6B7280; }
+.rc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--grey); }
+.rc.coral .rc-dot { background: var(--coral); }
+.rc.teal .rc-dot { background: var(--teal); }
+.rc-name { font-size: 1.12rem; font-weight: 700; color: #1F2937; margin-top: 0.55rem; }
+.rc-big { font-size: 2.9rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #1F2937; margin-top: 0.55rem; }
+.rc-chip { align-self: flex-start; margin-top: 0.7rem; padding: 0.28rem 0.65rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600; color: #1F2937; background: rgba(174,180,190,0.18); }
+.rc.coral .rc-chip { background: rgba(255,90,54,0.10); }
+.rc.teal .rc-chip { background: rgba(13,148,136,0.10); }
+.rc-sub { font-size: 0.88rem; line-height: 1.45; color: #6B7280; margin-top: 0.75rem; }
+.rc-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 1.1rem; padding-top: 0.95rem; border-top: 1px solid #EEF0F3; }
+.rc-stats > div { display: flex; flex-direction: column; gap: 0.15rem; padding: 0 0.6rem; border-left: 1px solid #EEF0F3; }
+.rc-stats > div:first-child { padding-left: 0; border-left: 0; }
+.rc-stats b { font-size: 1.15rem; font-weight: 700; color: #1F2937; font-variant-numeric: tabular-nums; }
+.rc-stats span { font-size: 0.72rem; line-height: 1.3; color: #6B7280; }
+.rc-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-top: auto; padding-top: 0.9rem; font-size: 0.8rem; color: #6B7280; }
+.rc-stats + .rc-foot { margin-top: 0.95rem; border-top: 1px solid #EEF0F3; }
+.rc-foot b { font-weight: 700; color: #1F2937; font-variant-numeric: tabular-nums; }

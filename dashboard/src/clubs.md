@@ -61,15 +61,19 @@ display(html`<div class="club-head">
 
 <p class="small pairs-note">These percentages can look dramatic, but most referees have taken charge of a club fewer than 20 times, so even a few extra cards can push the percentage up sharply. Across all 415 referee and club pairings, none stands out from what chance alone would produce.</p>
 
-<div class="tiles">
-  ${top.map((d, i) => html`<div class="tile ${d.pct > 0 ? "coral" : "teal"}">
-    <div class="rank">${i === 0 ? "Toughest" : i === 1 ? "Second toughest" : "Third toughest"}</div>
-    <div class="ref">${d.name}</div>
-    <div class="big">${countUp(sign(d.pct))}</div>
-    <div class="per-game">${perGame(d)}</div>
-    <div class="what">${d.Cards} cards in ${d.Matches} games, where ${fullName(club)} would normally get about ${Math.round(d.expectedForClub)}</div>
-    ${hasSplit ? html`<div class="stats"><span><b>${perMatch(d.Yellows, d.Matches)}</b> yellows a game</span><span><b>${d.Reds}</b> red${d.Reds === 1 ? "" : "s"} in ${d.Matches} games</span><span><b>${perMatch(d.Fouls, d.Matches)}</b> fouls a game</span></div>` : ""}
-    <div class="what small">Against other clubs, ${d.name.split(" ").slice(-1)} gives ${Math.abs(d.general) < 0.5 ? "about as many cards as expected" : `${Math.abs(Math.round(d.general))} % ${d.general > 0 ? "more" : "fewer"} cards than expected`}.</div>
+<div class="tiles rc-row">
+  ${top.map((d, i) => html`<div class="rc ${d.pct > 0 ? "coral" : "teal"}">
+    <div class="rc-rank"><span class="rc-dot"></span>${i === 0 ? "Toughest" : i === 1 ? "Second toughest" : "Third toughest"}</div>
+    <div class="rc-name">${d.name}</div>
+    <div class="rc-big">${countUp(sign(d.pct))}</div>
+    <div class="rc-chip">${perGame(d)}</div>
+    <div class="rc-sub">${d.Cards} cards in ${d.Matches} games, against about ${Math.round(d.expectedForClub)} expected</div>
+    ${hasSplit ? html`<div class="rc-stats">
+      <div><b>${perMatch(d.Yellows, d.Matches)}</b><span>yellows a game</span></div>
+      <div><b>${d.Reds}</b><span>red${d.Reds === 1 ? "" : "s"} in ${d.Matches} games</span></div>
+      <div><b>${perMatch(d.Fouls, d.Matches)}</b><span>fouls a game</span></div>
+    </div>` : ""}
+    <div class="rc-foot"><span>Against other clubs</span><b>${Math.abs(d.general) < 0.5 ? "as expected" : `${sign(d.general)} cards`}</b></div>
   </div>`)}
 </div>
 

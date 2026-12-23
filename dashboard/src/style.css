@@ -427,3 +427,27 @@ html:has(.room) { overflow-x: clip; }
 .board .goal { fill: rgba(31,41,55,0.04); stroke: rgba(31,41,55,0.5); }
 .board .ball { fill: #fff; stroke: #1F2937; stroke-width: 1.6; }
 body:has(.landing) #observablehq-footer > nav { display: none !important; }
+
+/* Menu v2: icon only (three descending lines), same on every page */
+.lp-menu-btn { width: 46px; height: 46px; padding: 0 !important; justify-content: center; gap: 0; }
+.lp-ico { width: 20px; height: 20px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M3.5 6.5h17M3.5 12h12M3.5 17.5h7'/%3E%3C/svg%3E") center / contain no-repeat !important;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M3.5 6.5h17M3.5 12h12M3.5 17.5h7'/%3E%3C/svg%3E") center / contain no-repeat !important; }
+.lp-menu.open .lp-ico { transform: none; }
+.lp-panel a[aria-current="page"] { background: rgba(255,90,54,0.10); color: #C2361A; }
+.lp-menu-btn.sb-nudge { animation: sb-nudge 1.4s cubic-bezier(.34,1.56,.64,1) 2; }
+@media (max-width: 699.98px) { #observablehq-main > h1:first-of-type, #observablehq-main h1:first-child { padding-right: 60px; } }
+.lp-panel { min-width: 290px; } .lp-panel a { white-space: nowrap; }
+
+/* Phones, other pages: the sidebar toggle matches the landing menu (orange, icon only) and fades in as the page opens */
+@keyframes sb-fade-in { from { opacity: 0; transform: translate3d(0,-10px,0); } to { opacity: 1; transform: none; } }
+@media (max-width: 699.98px) {
+  #observablehq-sidebar-toggle { width: 46px !important; height: 46px !important; padding: 0 !important; justify-content: center; gap: 0 !important;
+    animation: sb-fade-in 0.55s cubic-bezier(.22,1,.36,1) 0.15s both; }
+  #observablehq-sidebar-toggle::after { content: none !important; }
+  #observablehq-sidebar-toggle::before { width: 20px !important; height: 20px !important;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M3.5 6.5h17M3.5 12h12M3.5 17.5h7'/%3E%3C/svg%3E") center / contain no-repeat !important;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M3.5 6.5h17M3.5 12h12M3.5 17.5h7'/%3E%3C/svg%3E") center / contain no-repeat !important; }
+  #observablehq-sidebar-toggle.sb-nudge { animation: sb-nudge 1.4s cubic-bezier(.34,1.56,.64,1) 2; }
+}
+@media (prefers-reduced-motion: reduce) { #observablehq-sidebar-toggle { animation: none !important; } }

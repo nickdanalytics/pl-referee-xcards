@@ -201,7 +201,7 @@ display(tacticsArrow(true));
 
 ## Pick a shirt
 
-<p class="section-intro">Swipe along the rail. Each shirt opens a part of the project, and the Menu button takes you anywhere else.</p>
+<p class="section-intro">Swipe along the rail. Each shirt opens a part of the project, and the menu at the top takes you anywhere else.</p>
 
 ```js
 const SHIRTS = [
@@ -500,7 +500,7 @@ function tacticsArrow(flip) {
     <defs><mask id="${id}"><path class="ta-reveal" d="${d}" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" /></mask>
       <marker id="${id}h" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L7,5 L1,9" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></marker></defs>
     <circle class="ta-o ta-o1" cx="${x0}" cy="${y0}" r="${oR}" />
-    <g class="ta-x" transform="translate(${xx},${ay - 14})"><path d="M-7,-7 L7,7 M7,-7 L-7,7" /></g>
+    <g class="ta-x" transform="translate(${via[0] + (xx - via[0]) * 0.55},${via[1] + (ay - 14 - via[1]) * 0.55})"><path d="M-7,-7 L7,7 M7,-7 L-7,7" /></g>
     <path class="ta-run" d="${d}" mask="url(#${id})" marker-end="url(#${id}h)" />
     <circle class="ta-o ta-o2" cx="${x1}" cy="${y1}" r="${oR}" />
   </svg>`;
@@ -523,22 +523,4 @@ function tacticsArrow(flip) {
 }
 ```
 
-```js
-// Menu for the landing page: an orange button that fades in once you scroll past the intro
-{
-  const links = [["Referees and clubs", "./referees"], ["Your club's referees", "./clubs"], ["Referee map: home towns", "./map"], ["VAR and stoppage time", "./var"]];
-  const btn = html`<button class="lp-menu-btn" aria-expanded="false" aria-label="Menu"><span class="lp-ico"></span><span>Menu</span></button>`;
-  const panel = html`<div class="lp-panel" role="menu">${links.map(([t, h], i) => html`<a href="${h}" role="menuitem" style="--i:${i}">${t}<span>→</span></a>`)}</div>`;
-  const nav = html`<nav class="lp-menu">${btn}${panel}</nav>`;
-  document.body.append(nav);
-  const hero = document.querySelector(".hero");
-  const toggle = (open) => { nav.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); };
-  btn.onclick = (e) => { e.stopPropagation(); toggle(!nav.classList.contains("open")); };
-  const away = (e) => { if (!nav.contains(e.target)) toggle(false); };
-  document.addEventListener("click", away);
-  const io = new IntersectionObserver(([e]) => { const past = !e.isIntersecting && e.boundingClientRect.top < 0; nav.classList.toggle("shown", past); if (!past) toggle(false); });
-  io.observe(hero);
-  invalidation.then(() => { io.disconnect(); document.removeEventListener("click", away); nav.remove(); });
-}
-```
 

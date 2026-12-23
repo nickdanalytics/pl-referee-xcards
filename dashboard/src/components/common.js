@@ -1,10 +1,10 @@
 // Shared colours and helpers. Colours: the project palette (README), with the teal one
 // step deeper (#0D9488 instead of #14B8A6) for marks on white, so it passes contrast
 // and colour-blind checks next to coral.
-export const CORAL = "#FF5A36";   // above normal / against
-export const TEAL = "#0D9488";    // below normal / in favour
-export const GREY = "#AEB4BE";    // no clear difference / context
-export const INK = "#1F2937";
+export const CORAL = "#E0442B";   // above normal / against
+export const TEAL = "#2F5DA8";    // below normal / in favour
+export const GREY = "#B3AC9F";    // no clear difference / context
+export const INK = "#1C2A4E";
 
 // "2019/20" -> 2019
 export const startYear = (season) => +String(season).slice(0, 4);

@@ -1,0 +1,45 @@
+// One menu for every page: an orange icon button, top right, that opens a small list of pages.
+// Injected into every page's <head> by observablehq.config.js (the sidebar is switched off).
+// On the landing page it fades in once you scroll past the intro; elsewhere it fades in as the page opens.
+(() => {
+  const PAGES = [["Home", "./"], ["Referees and clubs", "./referees"], ["Your club's referees", "./clubs"], ["Referee map: home towns", "./map"], ["VAR and stoppage time", "./var"]];
+  function build() {
+    if (document.querySelector(".lp-menu")) return;
+    const here = location.pathname.replace(/\/$/, "/index").split("/").pop().replace(/\.html$/, "") || "index";
+    const nav = document.createElement("nav");
+    nav.className = "lp-menu";
+    nav.innerHTML = `<button class="lp-menu-btn" aria-expanded="false" aria-label="Menu"><span class="lp-ico"></span></button>
+      <div class="lp-panel" role="menu">${PAGES.map(([t, h]) => {
+        const key = h === "./" ? "index" : h.slice(2);
+        return `<a href="${h}" role="menuitem"${key === here ? ' aria-current="page"' : ""}>${t}<span>→</span></a>`;
+      }).join("")}</div>`;
+    document.body.append(nav);
+    const btn = nav.querySelector("button");
+    const toggle = (open) => { nav.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); };
+    btn.addEventListener("click", (e) => { e.stopPropagation(); toggle(!nav.classList.contains("open")); });
+    document.addEventListener("click", (e) => { if (!nav.contains(e.target)) toggle(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") toggle(false); });
+    // when to show it
+    const show = (on) => { nav.classList.toggle("shown", on); if (!on) toggle(false); };
+    const watchHero = () => {
+      const hero = document.querySelector(".hero");
+      if (!hero) return false;
+      new IntersectionObserver(([e]) => show(!e.isIntersecting && e.boundingClientRect.top < 0)).observe(hero);
+      return true;
+    };
+    if (here === "index") {
+      if (!watchHero()) { const mo = new MutationObserver(() => { if (watchHero()) mo.disconnect(); }); mo.observe(document.body, {childList: true, subtree: true}); }
+    } else requestAnimationFrame(() => requestAnimationFrame(() => show(true)));
+    // phones: one nudge when the reader reaches the end of a page
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let done = false;
+      addEventListener("scroll", () => {
+        if (done || innerWidth >= 700 || !nav.classList.contains("shown")) return;
+        if (scrollY > 200 && scrollY >= document.documentElement.scrollHeight - innerHeight - 120) {
+          done = true; btn.classList.add("sb-nudge"); setTimeout(() => btn.classList.remove("sb-nudge"), 3000);
+        }
+      }, {passive: true});
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();

@@ -66,7 +66,7 @@ const clubs = ref ? stadiums.filter((g) => !currentOnly || CURRENT_CLUBS.has(g.c
   const p = pairOf.get(g.club);
   const b = CLUBS[g.club] ?? {code: g.club.slice(0, 3).toUpperCase(), bg: "#E5E7EB", fg: INK};
   return {kind: "club", club: g.club, stadium: g.stadium, lat: g.lat, lon: g.lon, code: b.code, bg: b.bg, fg: b.fg,
-          miles: miles(ref, g), games: p ? p.Matches : null,
+          miles: miles(ref, g), games: p ? p.Matches : null, yellows: p ? p.Yellows / p.Matches : null,
           pct: p ? 100 * (p.Cards / (p.Expected / p.Referee_Strictness_Elsewhere) - 1) : null};
 }).sort((a, b) => a.miles - b.miles) : [];
 // Nudge badges apart where grounds sit close together (London, Merseyside, Manchester), keeping each near its ground
@@ -80,7 +80,9 @@ const sim = d3.forceSimulation(clubs).force("x", d3.forceX((d) => d.tx).strength
   .force("collide", d3.forceCollide(10.5 * k)).stop();
 for (let i = 0; i < 200; ++i) sim.tick();
 for (const c of clubs) [c.blon, c.blat] = proj.invert([c.x, c.y]);
-const dim = (d) => (ref && d.referee !== ref.referee ? 0.12 : 1);
+const dim = () => 1;
+// Once a referee is picked, the other referees drop out: the comparison is that referee against each club
+const visibleRefs = ref ? shown.filter((d) => d.referee === ref.referee) : shown;
 
 const plot = Plot.plot({
   width: W,
@@ -93,14 +95,14 @@ const plot = Plot.plot({
     Plot.dot(shownCities, {x: "lon", y: "lat", r: 1.6, fill: "#9AA1AB"}),
     Plot.text(shownCities, {x: "lon", y: "lat", text: "name", fill: "#9AA1AB", fontSize: 9 * k, dy: 9 * k}),
     ref ? Plot.link(clubs, {x1: ref.lon, y1: ref.lat, x2: "blon", y2: "blat", stroke: INK, strokeOpacity: 0.16, strokeWidth: 1, curve: "linear"}) : null,
-    ...["grew_up", "born"].map((b) => Plot.dot(shown.filter((d) => d.basis === b), {x: "lon", y: "lat", r: "matches",
+    ...["grew_up", "born"].map((b) => Plot.dot(visibleRefs.filter((d) => d.basis === b), {x: "lon", y: "lat", r: "matches",
       fill: (d) => (d.pct >= 0 ? CORAL : TEAL), fillOpacity: (d) => dim(d) * (0.35 + 0.65 * Math.min(1, Math.abs(d.pct) / maxAbs)),
       stroke: b === "born" ? INK : "white", strokeOpacity: dim, strokeWidth: 1.5, strokeDasharray: b === "born" ? "2,2" : null, className: "refdot"})),
     ref ? Plot.dot([ref], {x: "lon", y: "lat", r: 19 * k, fill: "none", stroke: INK, strokeWidth: 2}) : null,
     ref ? Plot.dot(clubs, {x: "blon", y: "blat", r: 9 * k, fill: "bg", stroke: "white", strokeWidth: 1.5, className: "badge"}) : null,
     ref ? Plot.text(clubs, {x: "blon", y: "blat", text: "code", fill: "fg", fontWeight: 800, fontSize: 6.5 * k, className: "badge"}) : null,
     // Invisible pointer layer over referees and grounds: drives the hover card below
-    Plot.dot([...shown.map((d) => ({...d, kind: "ref"})), ...clubs.map((d) => ({...d, lon: d.blon, lat: d.blat}))], Plot.pointer({x: "lon", y: "lat", maxRadius: 30,
+    Plot.dot([...visibleRefs.map((d) => ({...d, kind: "ref"})), ...clubs.map((d) => ({...d, lon: d.blon, lat: d.blat}))], Plot.pointer({x: "lon", y: "lat", maxRadius: 30,
       r: (d) => (d.kind === "club" ? 9 * k : d.matches), fill: "none", stroke: INK, strokeWidth: 1}))
   ]
 });
@@ -125,11 +127,11 @@ function show(d) {
   if (d.kind === "club") {
     card.style.setProperty("--accent", d.pct == null ? "#AEB4BE" : d.pct >= 0 ? CORAL : TEAL);
     card.replaceChildren(html`<div class="ref-name">${fullName(d.club)}</div>
-      <div class="ref-from">${d.stadium}</div>
+      <div class="ref-from">${d.stadium} · ${Math.round(d.miles)} miles from where ${ref.full_name.split(" ").at(-1)} ${ref.basis === "grew_up" ? "grew up" : "was born"}</div>
       <div class="ref-stats">
-        ${stat(Math.round(d.miles), `from ${ref.full_name.split(" ").at(-1)}'s home town`, "miles")}
-        ${d.games ? stat(sign(d.pct), `cards vs normal, ${d.games} games`) : stat("–", "fewer than 8 games together")}
-      </div>`);
+        ${d.games ? [stat(sign(d.pct), "cards vs normal"), stat(d.yellows.toFixed(2), "yellows a game")] : stat("–", "fewer than 8 games together")}
+      </div>
+      ${d.games ? html`<div class="ref-hint">${d.games} games with ${ref.full_name.split(" ").at(-1)} in charge</div>` : ""}`);
   } else {
     card.style.setProperty("--accent", d.pct >= 0 ? CORAL : TEAL);
     card.replaceChildren(html`<div class="ref-name">${d.full_name}</div>

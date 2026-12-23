@@ -363,6 +363,6 @@ html:has(.room) { overflow-x: clip; }
 .kit-svg text { text-rendering: geometricPrecision; }
 
 /* Wide screens: the page text under the chosen shirt is one fixed width, so it never runs into the edge */
-.room.is-wide .room-floor { width: 440px; padding: 0 0 30px; text-align: center; }
+.room.is-wide .room-floor { width: 400px; padding: 0 0 30px; text-align: center; }
 .room.is-wide .kit-nav { justify-content: center; }
 .room.is-wide .kit-blurb { margin: 6px auto 0; max-width: 100%; }

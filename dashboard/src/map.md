@@ -159,14 +159,33 @@ const ZMAX = 2;
 const stage = html`<div class="map-stage">${plot}</div>`;
 const zoomUI = html`<div class="map-zoom"><button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">−</button><button type="button" class="map-zoom-reset" aria-label="Reset zoom" title="Reset zoom"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button></div>`;
 const [zin, zout, zreset] = zoomUI.querySelectorAll("button");
+const svg = plot.tagName.toLowerCase() === "svg" ? plot : plot.querySelector("svg");
+let tween = 0, shownView = {z: 1, x: 0, y: 0};
+function setBox(v) {
+  const s = W / svg.clientWidth; // SVG units per screen pixel
+  svg.setAttribute("viewBox", `${-v.x / v.z * s} ${-v.y / v.z * s} ${W / v.z} ${H / v.z}`);
+  shownView = v;
+}
 function apply(animate) {
-  const W = stage.clientWidth, H = stage.clientHeight;
+  const W = svg.clientWidth, H = svg.clientHeight;
   if (!W) return;
   view.z = Math.max(1, Math.min(ZMAX, view.z));
   view.x = Math.max(W * (1 - view.z), Math.min(0, view.x));
   view.y = Math.max(H * (1 - view.z), Math.min(0, view.y));
-  plot.style.transition = animate ? "transform 0.28s cubic-bezier(.2,.8,.2,1)" : "none";
-  plot.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.z})`;
+  // Zoom by changing the SVG's viewBox rather than scaling it with CSS: the browser then redraws
+  // the map as crisp vectors at every zoom level (Safari blurs CSS-scaled SVGs), and hover stays accurate
+  const to = {z: view.z, x: view.x, y: view.y};
+  cancelAnimationFrame(tween);
+  if (!animate) setBox(to);
+  else {
+    const from = {...shownView}, t0 = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / 280), e = 1 - Math.pow(1 - t, 3);
+      setBox({z: from.z + (to.z - from.z) * e, x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e});
+      if (t < 1) tween = requestAnimationFrame(step);
+    };
+    tween = requestAnimationFrame(step);
+  }
   stage.classList.toggle("zoomed", view.z > 1.001);
   zout.disabled = zreset.disabled = view.z <= 1.001; zin.disabled = view.z >= ZMAX - 0.001;
 }
@@ -174,7 +193,7 @@ function zoomAt(f, cx, cy, animate) {
   const z = Math.max(1, Math.min(ZMAX, view.z * f)), k = z / view.z;
   view.x = cx - (cx - view.x) * k; view.y = cy - (cy - view.y) * k; view.z = z; apply(animate);
 }
-const mid = () => [stage.clientWidth / 2, stage.clientHeight / 2];
+const mid = () => [svg.clientWidth / 2, svg.clientHeight / 2];
 zin.onclick = () => zoomAt(1.4, ...mid(), true);
 zout.onclick = () => zoomAt(1 / 1.4, ...mid(), true);
 zreset.onclick = () => { view.z = 1; view.x = view.y = 0; apply(true); };
@@ -210,9 +229,9 @@ const lift = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; i
 stage.addEventListener("pointerup", lift); stage.addEventListener("pointercancel", lift);
 // A drag or pinch shouldn't also count as clicking a referee
 stage.addEventListener("click", (e) => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
-(function first() { if (!stage.isConnected || !stage.clientWidth) return requestAnimationFrame(first); apply(false); })();
+(function first() { if (!stage.isConnected || !svg.clientWidth) return requestAnimationFrame(first); apply(false); })();
 
-const wrap = html`<div style="position:relative">${stage}${zoomUI}${card}</div>`;
+const wrap = html`<div style="position:relative;width:fit-content;max-width:100%">${stage}${zoomUI}${card}</div>`;
 display(wrap);
 ```
 

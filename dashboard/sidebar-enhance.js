@@ -2,10 +2,10 @@
 // Injected into every page's <head> by observablehq.config.js. If Observable ever changes
 // its sidebar markup, this quietly does nothing and the plain sidebar remains.
 const ICONS = {
-  referees: '<circle cx="9" cy="13" r="5"/><path d="M13.2 10.3 21 7v4l-6.4 1.6"/><circle cx="9" cy="13" r="1.3"/>',
-  clubs: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6Z"/><path d="m9 12 2 2 4-4"/>',
+  referees: '<path d="M15.2 11.8A6 6 0 1 1 9 8h11.5a1 1 0 0 1 1 1v1.4a1 1 0 0 1-1 1Z"/><path d="M12.4 8V5.8h3V8"/><circle cx="9" cy="14" r="1.6"/>',
+  clubs: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6Z"/><path d="M4.6 10.2h14.8"/><path d="m12 12.6.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3Z"/>',
   map: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/>',
-  var: '<rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M8.5 20h7M12 16.5V20"/><path d="m10.2 8.2 3.8 2.3-3.8 2.3Z"/>',
+  var: '<rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8.5 20.5h7M12 17v3.5"/><text x="12" y="13.2" text-anchor="middle" font-size="6.4" font-weight="800" font-family="Inter, sans-serif" fill="currentColor" stroke="none" letter-spacing="0.3">VAR</text>',
   home: '<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/>'
 };
 function icon(name) {

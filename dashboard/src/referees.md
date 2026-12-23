@@ -21,7 +21,7 @@ const verdictColour = {domain: ["Stricter than expected", "Within the normal ran
 
 # The fans matter more than the referee
 
-<p class="lede">Every card judged against what those two teams normally pick up (the xCards baseline). Referees do differ a little, but the clearest effect in the data is the crowd. Want your own club? See <a href="./clubs">your club's referees</a>.</p>
+<p class="lede">Every card judged against what those two teams normally pick up (the xCards baseline). Referees do differ a little, but the clearest effect in the data is the crowd. For a club-by-club view, see <a href="./clubs">your club's referees</a>.</p>
 
 ## Away teams get more cards, except behind closed doors
 

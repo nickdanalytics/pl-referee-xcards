@@ -65,7 +65,7 @@ const perMatch = (x, n) => (x / n).toFixed(2);
 
 ```js
 display(animate(optaBars(mine, {y: "name", x: "pct", lo: "lo", hi: "hi", n: "Matches", domain: [-90, 100], width,
-  xLabel: `Cards vs what ${fullName(club)} would normally get (%)`,
+  xLabel: `Cards vs what ${fullName(club)} would normally get (%)`, xLabelShort: "Cards vs normal (%)",
   tip: (d) => [
       `${d.name} and ${fullName(club)}: ${d.Matches} games, last ${d.Last_Match ? new Date(d.Last_Match).toLocaleDateString("en-GB", {month: "short", year: "numeric"}) : "2025/26 or earlier"}`,
       `${d.Cards} cards, about ${Math.round(d.expectedForClub)} expected (${sign(d.pct)})`,

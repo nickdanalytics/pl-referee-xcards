@@ -69,7 +69,7 @@ Inputs.table(refs.map((d) => ({Referee: d.Referee, Matches: d.Matches, "Cards vs
 
 </details>
 
-## "VAR luck" by club: it's luck
+## 43 VAR mistakes in two seasons: who benefited, and who didn't
 
 <p class="caption">Each season, an expert panel reviews every big decision in the Premier League, such as penalties, red cards and goals. It rules on whether VAR got it wrong, either by stepping in when it shouldn't have or by staying out when it should have stepped in. It found 43 VAR errors across 2024/25 and 2025/26. The chart shows errors that went a club's way minus errors that went against it. Chelsea were the luckiest (+4) and Crystal Palace the unluckiest (−4).</p>
 

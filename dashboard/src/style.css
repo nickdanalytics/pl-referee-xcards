@@ -177,3 +177,6 @@ body::before { content: ""; position: fixed; left: -140px; top: -120px; width: 5
     width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,0.8); box-shadow: 0 4px 12px -4px rgba(15,23,42,0.2); cursor: e-resize; }
   #observablehq-sidebar-toggle:not(:checked):not(:indeterminate) ~ #observablehq-sidebar #observablehq-sidebar-close::before { transform: none; }
 }
+#observablehq-sidebar > ol:first-child { padding-bottom: 0.9rem; }
+#observablehq-sidebar > ol:first-child > li > a { height: auto; padding: 2px 0; font-size: 15px; line-height: 1.25; }
+#observablehq-sidebar > ol:first-child > li > a { padding-left: 8px; }

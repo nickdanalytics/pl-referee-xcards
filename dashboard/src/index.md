@@ -212,7 +212,7 @@ const SHIRTS = [
   {name: "YOUR CLUB", num: 12, href: "./clubs", body: "#F0442A", trim: "#1C2A4E", accent: "#ECDDBF", text: "#FFFFFF", graphic: "sash",
    title: "Your club's referees", blurb: "Current referees ranked by how they treat your club."},
   {name: "MAP", num: 9, href: "./map", body: "#0E4743", trim: "#ECDDBF", accent: "#FF3A1F", text: "#FBF7EE", graphic: "contours",
-   title: "Referee map", blurb: "Where every referee grew up, and how far they are from each ground."},
+   title: "Referee map", blurb: "Where every referee grew up, and how they've refereed each club."},
   {name: "VAR", num: 23, href: "./var", body: "#ECDDBF", trim: "#1C2A4E", accent: "#FF3A1F", text: "#1C2A4E", light: true, graphic: "pixels",
    title: "VAR and stoppage time", blurb: "What VAR changed, and why games got longer in 2023."}
 ];

@@ -104,7 +104,7 @@ function kit(s, i) {
       <path d="M200 113 L230 105 M40 113 L10 105" fill="none" stroke="${s.accent}" stroke-width="1.6"/>
     </g>
     <path d="${SHIRT_PATH}" fill="none" stroke="#000" stroke-opacity="${light ? 0.1 : 0.15}" stroke-width="0.8"/>
-    <text class="kit-name" style="font-size:${Math.min(20, 82 / (0.7 * s.name.length)).toFixed(1)}px" fill="#FFFFFF" stroke="#0B1220" stroke-width="1" paint-order="stroke" stroke-linejoin="round">
+    <text class="kit-name" style="font-size:17px" fill="#FFFFFF" stroke="#0B1220" stroke-width="1" paint-order="stroke" stroke-linejoin="round">
       <textPath href="#${g}arc" startOffset="50%" text-anchor="middle">${s.name}</textPath>
     </text>
     <text x="120" y="170" text-anchor="middle" class="kit-num" fill="url(#${g}num)" stroke="#0B1220" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">${s.num}</text>

@@ -7,27 +7,29 @@ import {CORAL, TEAL, INK} from "./common.js";
 
 const sign = (x) => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(0) + "%";
 
-export function optaBars(rows, {y, x, lo, hi, n, nLabel = "games", domain, xLabel, width, tip, ring, rowH = 34}) {
+export function optaBars(rows, {y, x, lo, hi, n, nLabel = "games", domain, xLabel, xLabelShort, width, tip, ring, rowH = 34}) {
+  // Phones: narrower name column, value only on the right (games are in the tooltip and table)
+  const narrow = width < 560;
   const max = Math.max(...rows.map((d) => Math.abs(d[x])), 1);
   const strength = (d) => 0.35 + 0.65 * Math.min(1, Math.abs(d[x]) / max);
   const [x0, x1] = domain;
   return Plot.plot({
     width,
-    height: 50 + rowH * rows.length, marginLeft: 150, marginRight: 140, marginTop: 10, marginBottom: 46,
+    height: 50 + rowH * rows.length, marginLeft: narrow ? 112 : 150, marginRight: narrow ? 50 : 140, marginTop: 10, marginBottom: 46,
     style: {fontSize: "13px"},
-    x: {label: xLabel, labelAnchor: "center", labelArrow: "none", labelOffset: 40, domain, grid: true, tickFormat: (d) => (d > 0 ? "+" : "") + d},
+    x: {label: narrow ? (xLabelShort ?? xLabel) : xLabel, labelAnchor: "center", labelArrow: "none", labelOffset: 40, domain, grid: true, tickFormat: (d) => (d > 0 ? "+" : "") + d},
     y: {label: null, domain: rows.map((d) => d[y]), axis: null, padding: 0.18},
     marks: [
       Plot.barX(rows, {y, x1: x0, x2: x1, fill: "#F6F7F9", className: "no-anim"}),
-      Plot.barX(rows, {y, x1: x0, x2: x0, fill: "white", insetLeft: -146, className: "no-anim"}),
-      Plot.text(rows, {y, x: x0, text: y, dx: -12, textAnchor: "end", fill: INK, fontSize: 13}),
+      Plot.barX(rows, {y, x1: x0, x2: x0, fill: "white", insetLeft: narrow ? -108 : -146, className: "no-anim"}),
+      Plot.text(rows, {y, x: x0, text: y, dx: narrow ? -8 : -12, textAnchor: "end", fill: INK, fontSize: narrow ? 12 : 13}),
       Plot.barX(rows, {y, x: x, fill: (d) => (d[x] >= 0 ? CORAL : TEAL), fillOpacity: strength, rx: 3,
                        stroke: ring ? (d) => (ring(d) ? INK : "none") : "none", strokeWidth: 2}),
       Plot.ruleY(rows, {y, x1: (d) => Math.max(x0, d[lo]), x2: (d) => Math.min(x1, d[hi]), stroke: INK, strokeOpacity: 0.35, strokeWidth: 1.2}),
       Plot.ruleX([0], {stroke: INK, strokeOpacity: 0.6}),
       // Values in a tidy column on the right, as in a table
-      Plot.text(rows, {y, x: x1, text: (d) => sign(d[x]), dx: 10, textAnchor: "start", fill: INK, fontWeight: 800, fontSize: 14}),
-      Plot.text(rows, {y, x: x1, text: (d) => `(${d[n]} ${nLabel})`, dx: 54, textAnchor: "start", fill: "#9CA3AF", fontSize: 12}),
+      Plot.text(rows, {y, x: x1, text: (d) => sign(d[x]), dx: narrow ? 6 : 10, textAnchor: "start", fill: INK, fontWeight: 800, fontSize: narrow ? 13 : 14}),
+      narrow ? null : Plot.text(rows, {y, x: x1, text: (d) => `(${d[n]} ${nLabel})`, dx: 54, textAnchor: "start", fill: "#9CA3AF", fontSize: 12}),
       tip ? Plot.tip(rows, Plot.pointerY({y, x, title: tip})) : null
     ]
   });

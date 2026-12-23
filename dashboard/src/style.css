@@ -162,7 +162,7 @@ details.table-view summary { cursor: pointer; color: #4B5563; font-size: 0.9rem;
   #observablehq-sidebar { transition: width 0.5s cubic-bezier(.22,1,.36,1), left 0.5s cubic-bezier(.22,1,.36,1) !important; }
   #observablehq-sidebar-toggle:not(:checked):not(:indeterminate) ~ #observablehq-sidebar {
     left: 0; visibility: visible; width: calc(76px + var(--observablehq-sidebar-padding-left)); overflow: visible; }
-  #observablehq-sidebar-toggle:not(:checked):not(:indeterminate) ~ #observablehq-sidebar .sb-label { opacity: 0; width: 0; }
+  #observablehq-sidebar-toggle:not(:checked):not(:indeterminate) ~ #observablehq-sidebar .sb-label { opacity: 0; width: 0; padding: 0 !important; }
   #observablehq-sidebar-toggle:not(:checked):not(:indeterminate) ~ #observablehq-sidebar .sb-list a { justify-content: center; gap: 0; }
   #observablehq-sidebar-toggle:not(:checked):not(:indeterminate) ~ #observablehq-sidebar .sb-list a:hover::after {
     content: attr(data-tip); position: absolute; left: calc(100% + 12px); top: 50%; transform: translateY(-50%); white-space: nowrap;
@@ -180,7 +180,7 @@ details.table-view summary { cursor: pointer; color: #4B5563; font-size: 0.9rem;
 @media (min-width: 700px) and (max-width: calc(640px + 6rem + 272px - 1px)) {
   #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar {
     left: 0; visibility: visible; width: calc(76px + var(--observablehq-sidebar-padding-left)); overflow: visible; }
-  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar .sb-label { opacity: 0; width: 0; }
+  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar .sb-label { opacity: 0; width: 0; padding: 0 !important; }
   #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar .sb-list a { justify-content: center; gap: 0; }
   #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar .sb-list a:hover::after {
     content: attr(data-tip); position: absolute; left: calc(100% + 12px); top: 50%; transform: translateY(-50%); white-space: nowrap;
@@ -196,9 +196,15 @@ details.table-view summary { cursor: pointer; color: #4B5563; font-size: 0.9rem;
 #observablehq-sidebar > ol:first-child { padding-bottom: 0.9rem; }
 #observablehq-sidebar > ol:first-child > li > a { height: auto; padding: 2px 0; font-size: 15px; line-height: 1.25; }
 #observablehq-sidebar > ol:first-child > li > a { padding-left: 8px; }
+#observablehq-sidebar-toggle:not(:checked):not(:indeterminate) ~ #observablehq-sidebar > ol:first-child > li > a { padding-left: 0; gap: 0; }
+@media (max-width: calc(640px + 6rem + 272px - 1px)) { #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar > ol:first-child > li > a { padding-left: 0; gap: 0; } }
 
 /* Sidebar in dark slate for contrast, matching the changing room on the landing page */
-#observablehq-sidebar { background: linear-gradient(180deg, rgba(30,42,59,0.97), rgba(17,24,39,0.97)); border-right: 0; box-shadow: none; color: rgba(229,231,235,0.75); }
+#observablehq-sidebar { background: linear-gradient(160deg, rgba(44,58,82,0.92) 0%, rgba(24,33,52,0.94) 45%, rgba(15,22,38,0.96) 100%);
+  backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-right: 1px solid rgba(255,255,255,0.06); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 10px 0 30px -16px rgba(15,23,42,0.45); color: rgba(229,231,235,0.75); }
+#observablehq-sidebar::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 40% at 0% 0%, rgba(255,255,255,0.10), transparent 60%), radial-gradient(80% 30% at 100% 100%, rgba(255,90,54,0.10), transparent 70%); }
 #observablehq-sidebar > ol { border-bottom-color: rgba(255,255,255,0.08); }
 #observablehq-sidebar > ol:first-child a { color: #F9FAFB; }
 #observablehq-sidebar .observablehq-link a, #observablehq-sidebar .observablehq-link-active a, #observablehq-sidebar .observablehq-link a:hover { background: transparent !important; }
@@ -213,4 +219,10 @@ details.table-view summary { cursor: pointer; color: #4B5563; font-size: 0.9rem;
 }
 @media (min-width: 700px) and (max-width: calc(640px + 6rem + 272px - 1px)) {
   #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar #observablehq-sidebar-close { background: rgba(255,255,255,0.10); }
+}
+@media (min-width: 700px) {
+  #observablehq-sidebar-toggle:not(:checked):not(:indeterminate) ~ #observablehq-sidebar .sb-brand-mark { margin-left: 8px; }
+}
+@media (min-width: 700px) and (max-width: calc(640px + 6rem + 272px - 1px)) {
+  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar .sb-brand-mark { margin-left: 8px; }
 }

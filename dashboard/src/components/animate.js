@@ -29,10 +29,18 @@ function whenReady(el, fn) {
   requestAnimationFrame(wait);
 }
 function onVisible(el, play) {
-  const io = new IntersectionObserver((entries) => {
-    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); play(); }
-  }, {threshold: 0, rootMargin: "0px 0px -15% 0px"});
+  let done = false;
+  const go = () => { if (done) return; done = true; io.disconnect(); removeEventListener("scroll", check); play(); };
+  // Some phones only report the first intersection after a touch, so also check directly
+  const check = () => {
+    const r = el.getBoundingClientRect();
+    if (r.height > 0 && r.top < innerHeight * 0.9 && r.bottom > 0) go();
+  };
+  const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) go(); },
+    {threshold: 0, rootMargin: "0px 0px -10% 0px"});
   io.observe(el);
+  addEventListener("scroll", check, {passive: true});
+  [0, 250, 800, 1600].forEach((t) => setTimeout(check, t));
 }
 
 const centre = (b) => ({x: b.x + b.width / 2, y: b.y + b.height / 2});
@@ -56,12 +64,12 @@ function pop(el, delay, list) {
   list.push(el.animate([{transform: "scale(0)", opacity: 0}, {transform: "scale(1)", opacity: 1}],
     {duration: 420, delay, easing: SPRING, fill: "backwards"}));
 }
-function fade(el, delay, list, dy = -6) {
+function fade(el, delay, list, dy = -6, duration = 450) {
   // Text placed by a transform attribute gets opacity only: any CSS transform, even
   // "none", replaces that attribute in Safari and piles the labels up in a corner
   const frames = placed(el) || !dy ? [{opacity: 0}, {opacity: 1}]
     : [{opacity: 0, transform: `translateY(${dy}px)`}, {opacity: 1, transform: "translateY(0px)"}];
-  list.push(el.animate(frames, {duration: 450, delay, easing: EASE, fill: "backwards"}));
+  list.push(el.animate(frames, {duration, delay, easing: "cubic-bezier(.33,0,.2,1)", fill: "backwards"}));
 }
 function draw(path, duration, delay, easing, list) {
   const len = path.getTotalLength();
@@ -117,7 +125,7 @@ function setupRows(plot, svg, list, last) {
   if (!bars.length) return;
   const ys = bars.map((d) => centre(d.b).y);
   const top = Math.min(...ys), bottom = Math.max(...ys), span = Math.max(1, bottom - top);
-  const STEP = Math.min(60, 700 / bars.length);
+  const STEP = Math.min(45, 600 / bars.length);
   const isLast = ({r}) => last && (r.getAttribute("fill") || "").toLowerCase() === last.toLowerCase();
   const lastYs = bars.filter(isLast).map((d) => centre(d.b).y);
   const tail = STEP * bars.length + 450;
@@ -129,13 +137,13 @@ function setupRows(plot, svg, list, last) {
     r.style.transformBox = "fill-box";
     r.style.transformOrigin = `${fromLeft ? "left" : "right"} center`;
     list.push(r.animate([{transform: "scaleX(0)"}, {transform: "scaleX(1)"}],
-      {duration: 700, delay: rowDelay(centre(b).y), easing: EASE, fill: "backwards"}));
+      {duration: 900, delay: rowDelay(centre(b).y), easing: EASE, fill: "backwards"}));
   }
   for (const c of kids(marks(svg, "dot"), "circle")) pop(c, rowDelay(at(svg, c).y) + 200, list);
   for (const t of kids([...marks(svg, "text"), ...marks(svg, "rule", ":not(.no-anim)")], "text, line")) {
     const y = at(svg, t).y;
     if (y < top - 20 || y > bottom + 20) continue;   // leave axis-like labels alone
-    fade(t, rowDelay(y) + 300, list, 0);
+    fade(t, rowDelay(y) + 60, list, 0, 800);
   }
 }
 

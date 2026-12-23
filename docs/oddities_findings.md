@@ -1,6 +1,6 @@
 # Oddities hunt: which "weird stats" survive a luck test?
 
-Run on the real data on 21 December 2026, covering all 4,560 Premier League matches from 2014/15 to 2025/26. The full tables are in [`oddities_report.txt`](oddities_report.txt) (part 1, Football-Data) and [`oddities_pens_report.txt`](oddities_pens_report.txt) (part 2, penalties and late goals from ESPN), with the CSVs in [`results/oddities/`](../results/oddities/). Methods were fixed in [`decisions.md`](decisions.md) before the runs.
+Run on the real data on 21 December 2026 (parts 1 and 2) and 23 December 2026 (part 3), covering all 4,560 Premier League matches from 2014/15 to 2025/26. The full tables are in [`oddities_report.txt`](oddities_report.txt) (part 1, Football-Data) and [`oddities_pens_report.txt`](oddities_pens_report.txt) (part 2, penalties and late goals from ESPN) and [`oddities_extra_report.txt`](oddities_extra_report.txt) (part 3, new scans and a ranking of every check by rarity), with the CSVs in [`results/oddities/`](../results/oddities/). Methods were fixed in [`decisions.md`](decisions.md) before the runs.
 
 ## The short version
 
@@ -49,6 +49,29 @@ On the Spurs drought, the viral version says five seasons. In this data it is th
 - **Clubs scoring or conceding late goals**: nothing.
 
 This lines up with Stage 1: once chance is counted properly, the "my club is targeted" story almost never holds up.
+
+## Part 3: what the first filter hid (added 23 December 2026)
+
+Parts 1 and 2 only promoted an oddity if luck would rarely produce it for **any** club or referee. That buried stats that are very rare for the club involved, such as Spurs' away penalty drought. Part 3 adds new scans (half-time comebacks and collapses, stoppage-time points, card-free games, upsets, penalty conversion) and ranks every check from all three parts by how rare it is **for them**, with the any-club chance beside it. The full ranking is in [`results/oddities/ranked_by_rarity.csv`](../results/oddities/ranked_by_rarity.csv).
+
+**A third oddity beats chance for anyone.** Southampton threw away **102 points from half-time leads**, against 68 expected for a side of their standing. That is about 1 in 500 for Southampton, and 4 % for any club. They also lost 15 points in second-half stoppage time, where roughly +2 was expected (1 in 50 for them).
+
+**Rare for them, common for "someone":**
+
+| Oddity | The stat | For them | For anyone |
+|---|---|---|---|
+| Spurs, collapses | 93 points dropped from half-time leads (62 expected) | 1 in 170 | 15 % |
+| Spurs, comebacks | 83 points won from behind at half time (58 expected) | 1 in 100 | 35 % |
+| Crystal Palace under Andy Madley | 7 penalties in 19 games (1.6 expected) | under 1 in 1,000 | 29 % |
+| Leicester away penalties | 35 won away (19 expected) | 1 in 800 | 12 % |
+| Burnley under Martin Atkinson | 1.71 points a game (0.96 expected from the odds) | 1 in 450 | 54 % |
+| Wolves, comebacks | 54 points won from behind at half time (33 expected) | 1 in 170 | 17 % |
+| Stuart Attwell's reds | 19 of 23 to away sides | 1 in 250 | 8 % |
+| Spurs' away penalty drought | 58 away games without one by May 2026 (66 by 19 Dec 2026, per Flashscore) | 1 in 75 | 87 % |
+
+**Context, not tests:** card-free matches fell to just 7 in 2023/24, the dissent-crackdown season. The biggest upset by the odds was Man City 0-2 Wolves in October 2019 (Wolves were given a 4 % chance).
+
+**The honest overall picture:** 31 of 2,331 checks were rarer than 1 in 100 for that club or referee, and luck alone would give about 23. Each one is a genuine curiosity, but the set as a whole is roughly what chance predicts. Only Spurs' away drought and Arsenal's home run without conceding a penalty (53 games by 30 November 2026, per Opta) are still running, and both are already widely reported.
 
 ## Data and its limits
 

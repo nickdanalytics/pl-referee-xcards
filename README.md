@@ -149,6 +149,7 @@ Full write-up: [`docs/oddities_findings.md`](docs/oddities_findings.md). Fans lo
 - **Two oddities survived.** Chelsea went **100 home league games without conceding a penalty** (May 2016 to September 2021); luck does that to any club only about 2 % of the time, even allowing for how good they were. And **Jon Moss's games produced late goals unusually often** (8.7 % of goals after the 90th minute, against a league average of about 6 %); that happens to some referee by luck about 3 % of the time.
 - **Everything else is luck.** Stuart Attwell giving 19 of his 23 reds to away sides, Burnley going 119 games without a red, Southampton taking 0.53 points a game under Graham Scott, Spurs' 58 away games (and counting) without a penalty: odd for them, but over twelve seasons some club or referee does something like it most of the time.
 - With about a dozen scans run, one of the two survivors could still be a fluke, so both are flagged for a second-source check before anything is posted.
+- **Part 3 re-ranked every check by how rare it is for that club**, not just for the league. One more oddity beat chance for anyone: **Southampton threw away 102 points from half-time leads** (68 expected). Spurs are Spursy both ways: 93 points dropped from half-time leads (62 expected) and 83 won from behind (58 expected), rare for Spurs but within luck for the league.
 
 ## Stage 4 results
 

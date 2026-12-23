@@ -161,10 +161,11 @@ function place() {
     el._near = 1 - Math.min(Math.abs(d), 1);
     el.style.zIndex = String(10 - Math.round(Math.abs(d) * 2));
   });
-  // On wide screens the page name and button sit under the chosen shirt
+  // On wide screens the page name and button sit centred under the chosen shirt
   if (geo.wide) {
-    const shift = Math.max(0, Math.min(geo.roomW - geo.colLeft - 480, (pos - off) * gap));
-    floor.style.transform = `translate3d(${shift.toFixed(2)}px,0,0)`;
+    const FW = 440, cx = geo.anchor + (pos - off) * gap;
+    const x = Math.max(24, Math.min(geo.roomW - 24 - FW, cx - FW / 2));
+    floor.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
   } else floor.style.transform = "";
   setInfo(clampI(Math.round(pos)));
 }

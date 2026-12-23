@@ -6,6 +6,7 @@ title: Referees and clubs
 import {CORAL, TEAL, GREY, INK} from "./components/common.js";
 import {refName} from "./components/clubs.js";
 import {optaBars} from "./components/opta.js";
+import {animate, countUp} from "./components/animate.js";
 
 const refs = (await FileAttachment("data/referees.csv").csv({typed: true}))
   .map((d) => ({...d, Referee: refName(d.Referee), pct: 100 * (d.Shrunk_Ratio - 1), lo: 100 * (d.Shrunk_CI_low - 1), hi: 100 * (d.Shrunk_CI_high - 1),
@@ -27,7 +28,7 @@ const verdictColour = {domain: ["Stricter than expected", "Within the normal ran
 <p class="caption">How many more cards the away side got than the home side, per match. In the Covid matches played behind closed doors, the gap all but vanished. Referees, it seems, hear the crowd more than they'd like to admit.</p>
 
 ```js
-Plot.plot({
+animate(Plot.plot({
   width,
   height: 340, marginLeft: 130,
   x: {label: "Away cards minus home cards, per match", grid: true, domain: [-0.1, 0.45]},
@@ -38,7 +39,7 @@ Plot.plot({
     Plot.text(gap.filter((d) => d.empty), {y: "label", x: (d) => Math.max(0, d.Away_minus_Home_Cards), text: (d) => (d.Away_minus_Home_Cards > 0 ? "+" : "") + d.Away_minus_Home_Cards.toFixed(2), dx: 6, textAnchor: "start", fill: INK, fontWeight: 600}),
     Plot.tip(gap, Plot.pointerY({y: "label", x: "Away_minus_Home_Cards", title: (d) => `${d.Season}, ${d.VAR_Period}\nAway side got ${d.Away_minus_Home_Cards.toFixed(2)} more cards a match\n(${d.Away_Cards.toFixed(2)} away, ${d.Home_Cards.toFixed(2)} home; ${d.Matches} matches)`}))
   ]
-})
+}), {mode: "rows", last: TEAL})
 ```
 
 ## Referees: a real spread, but only three really stand out
@@ -51,9 +52,9 @@ const currentOnly = view(Inputs.toggle({label: "Only referees active in 2025/26"
 
 ```js
 const shown = currentOnly ? refs.filter((d) => new Date(d.Last) >= new Date("2025-08-01")) : refs;
-display(optaBars(shown, {y: "Referee", x: "pct", lo: "lo", hi: "hi", n: "Matches", domain: [-24, 24], width, rowH: 28,
+display(animate(optaBars(shown, {y: "Referee", x: "pct", lo: "lo", hi: "hi", n: "Matches", domain: [-24, 24], width, rowH: 28,
   xLabel: "Cards vs expected (%)", ring: (d) => d.q_value < 0.05,
-  tip: (d) => `${d.Referee} (${d.Matches} matches)\n${d.pct >= 0 ? "+" : ""}${d.pct.toFixed(1)} % cards vs expected\n95 % range ${d.lo.toFixed(1)} to ${d.hi.toFixed(1)} %\n${d.q_value < 0.05 ? "Clearly different, even after allowing for 32 tests" : "Not clearly different from average on its own"}`}));
+  tip: (d) => `${d.Referee} (${d.Matches} matches)\n${d.pct >= 0 ? "+" : ""}${d.pct.toFixed(1)} % cards vs expected\n95 % range ${d.lo.toFixed(1)} to ${d.hi.toFixed(1)} %\n${d.q_value < 0.05 ? "Clearly different, even after allowing for 32 tests" : "Not clearly different from average on its own"}`}), {mode: "rows"}));
 ```
 
 <div class="small">${currentOnly
@@ -75,7 +76,7 @@ Inputs.table(refs.map((d) => ({Referee: d.Referee, Matches: d.Matches, "Cards vs
 <p class="caption">A caveat worth noting, though: if those 43 errors had been handed out completely at random, at least one club would still end up this lucky, and another this unlucky, 86 times out of 100. The Big Six got 14 in their favour and 8 against, which is also well within what chance produces.</p>
 
 ```js
-Plot.plot({
+animate(Plot.plot({
   width,
   height: 560, marginLeft: 110,
   x: {label: "VAR errors in favour minus against", grid: true, domain: [-4.5, 4.5]},
@@ -86,7 +87,7 @@ Plot.plot({
     Plot.dot(luck.filter((d) => d.net === 0), {y: "club", x: 0, fill: GREY, r: 4}),
     Plot.tip(luck, Plot.pointerY({y: "club", x: "net", title: (d) => `${d.club}\n${d.var_for} errors in favour, ${d.var_against} against`}))
   ]
-})
+}), {mode: "rows"})
 ```
 
 <p class="small">Sources: ESPN (2024/25 full list) and GiveMeSport (2025/26 club table), both reporting the KMI panel's verdicts. 2023/24 is left out because its list is behind a paywall. Referee results: negative binomial models against the xCards baseline, shrunk towards average, Benjamini-Hochberg corrected. Full method on <a href="https://github.com/nickdanalytics/pl-referee-xcards">GitHub</a>.</p>

@@ -21,6 +21,6 @@ export default {
   search: false,
   pager: true,
   footer: 'Data: <a href="https://www.football-data.co.uk/">Football-Data.co.uk</a>, ESPN match feed, Opta (The Analyst), Key Match Incidents panel (via ESPN and GiveMeSport). Code: <a href="https://github.com/nickdanalytics/pl-referee-xcards">github.com/nickdanalytics/pl-referee-xcards</a>.',
-  head: '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">' + `<script type="module">${sidebarScript}</script><script type="module">${menuScript}</script>`,
+  head: '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">' + `<script>/* phones: every page opens with the sidebar closed */ if (innerWidth < 700) sessionStorage.removeItem("observablehq-sidebar");</script><script type="module">${sidebarScript}</script><script type="module">${menuScript}</script>`,
   style: "style.css"
 };

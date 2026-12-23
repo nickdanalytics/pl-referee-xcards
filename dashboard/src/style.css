@@ -507,7 +507,7 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .map-stage { position: relative; overflow: hidden; border-radius: 12px; touch-action: pan-y; }
 .map-stage.zoomed { touch-action: none; cursor: grab; }
 .map-stage.zoomed:active { cursor: grabbing; }
-.map-stage > svg, .map-stage > figure { transform-origin: 0 0; will-change: transform; }
+.map-stage > svg, .map-stage > figure { display: block; }
 .map-zoom { position: absolute; top: 10px; right: 10px; z-index: 4; display: flex; flex-direction: column; gap: 6px; }
 .map-zoom button { display: grid; place-items: center; padding: 0; width: 36px; height: 36px; border-radius: 10px; border: 1px solid #E5E7EB; background: rgba(255,255,255,0.92); color: #1F2937; font-size: 1.15rem; font-weight: 600; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgba(31,41,55,0.10); backdrop-filter: blur(6px); }
 .map-zoom button:hover:not(:disabled) { border-color: var(--coral); color: var(--coral); }

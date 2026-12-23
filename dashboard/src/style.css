@@ -130,23 +130,50 @@ html:has(.room) { overflow-x: clip; }
 .kit-count { color: #9CA3AF; }
 .kit-title { color: #1F2937; }
 .kit-blurb { color: #4B5563; }
+/* Endless rail: shirts are placed by script along the rail, hooks on the bar */
+.kit-track { position: relative; overflow: hidden; padding: 0; margin: 0; perspective: 1200px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.kit-track:active { cursor: grabbing; }
+.kit { position: absolute; left: 0; top: 14px; width: var(--w); transform-origin: 50% 2.5%; transition: none; scroll-snap-align: none; -webkit-user-drag: none; }
+.kit-svg { pointer-events: none; }
+.room-floor { padding: 0 28px 30px; margin-top: -34px; }
+.kit-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 14px; }
+.kit-nav .kit-dots { margin: 0; }
+.kit-arrow { position: static; width: 38px; height: 38px; font-size: 22px; }
+.kit-arrow:disabled { opacity: 1; pointer-events: auto; }
+.room.is-wide .room-floor { text-align: left; padding-left: var(--col); }
+.room.is-wide .kit-nav { justify-content: flex-start; }
+.room.is-wide .kit-blurb { margin-left: 0; }
+@media (max-width: 640px) { .kit-arrow { display: none; } }
 @media (max-width: 640px) { .room { border-radius: 0; margin-left: calc(50% - 50vw); margin-right: 0; } }
 
 /* Tactics board */
 .board-wrap { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(240px, 1fr); gap: 1.2rem; align-items: center; margin-top: 1rem; }
-.board svg { display: block; border-radius: 16px; box-shadow: 0 14px 34px rgba(31,41,55,0.18); }
+.board svg { display: block; border-radius: 18px; box-shadow: 0 18px 40px -12px rgba(15,31,28,0.45); }
 .board .player { cursor: pointer; outline: none; }
-.board .player .disc { transition: transform 0.25s, stroke-width 0.25s; }
-.board .player.active .disc { stroke: #FFE7A3; stroke-width: 5; }
-.board .player:hover .disc { transform: scale(1.08); }
-.board .lane { animation: march 1.6s linear infinite; }
-@keyframes march { to { stroke-dashoffset: -24; } }
-@media (prefers-reduced-motion: reduce) { .board .lane { animation: none; } }
+.board .player .disc { fill: rgba(15,31,28,0.6); stroke: rgba(255,255,255,0.45); stroke-width: 1.5; transition: fill 0.3s, stroke 0.3s, transform 0.25s cubic-bezier(.34,1.56,.64,1); transform-box: fill-box; transform-origin: center; }
+.board .player .num { fill: rgba(255,255,255,0.75); font-weight: 800; transition: fill 0.3s; }
+.board .player .tag rect { fill: rgba(15,31,28,0.85); }
+.board .player .tag text { fill: rgba(255,255,255,0.7); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; }
+.board .player.visited .disc { fill: var(--coral); stroke: var(--coral); }
+.board .player.visited .num { fill: #fff; }
+.board .player.visited .tag text { fill: #fff; }
+.board .player.active .disc { stroke: #fff; stroke-width: 2.5; transform: scale(1.1); }
+.board .player:hover .disc { transform: scale(1.1); }
+.board .player .halo { fill: none; stroke: var(--coral); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.board .player.next .halo { animation: halo 1.8s ease-out infinite; }
+.board .player.next .disc { stroke: var(--coral); stroke-width: 2; }
+@keyframes halo { 0% { opacity: 0.8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
+.board .lane { transition: opacity 0.4s; }
+.board .lane.hidden { opacity: 0; }
+.board .lane.solid { stroke-dasharray: 1 7; }
+.board .lane.upcoming { stroke-dasharray: 7 6; animation: march 1.2s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -26; } }
+@media (prefers-reduced-motion: reduce) { .board .lane, .board .player .halo { animation: none !important; } }
 .board-note { background: #FFFFFF; border: 1px solid #E8EAEE; border-radius: 14px; padding: 18px 20px; box-shadow: 0 6px 20px rgba(31,41,55,0.08); min-height: 190px; }
 .board-step { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--coral); }
 .board-head { font-weight: 800; font-size: 1.2rem; color: #1F2937; margin-top: 4px; }
 .board-note p { color: #374151; margin: 0.5rem 0 0; line-height: 1.5; }
-@media (max-width: 640px) { .board-wrap { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .board-wrap { grid-template-columns: 1fr; gap: 0.8rem; } .board-note { min-height: 0; } }
 
 /* ---------- Sidebar (every page except the landing page) ---------- */
 #observablehq-sidebar { background: linear-gradient(180deg, rgba(255,255,255,0.74), rgba(248,249,251,0.62));

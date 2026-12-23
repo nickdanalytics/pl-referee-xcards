@@ -25,7 +25,7 @@ const verdictColour = {domain: ["Stricter than expected", "Within the normal ran
 
 ## Away teams get more cards, except behind closed doors
 
-<p class="caption">How many more cards the away side got than the home side, per match. In the Covid matches played behind closed doors, the gap all but vanished. Referees, it seems, hear the crowd more than they'd like to admit.</p>
+<p class="caption">How many more cards the away side got than the home side, per match. During Covid, when matches were played behind closed doors, the gap all but vanished. That suggests referees are more influenced by the crowd than they perhaps should be.</p>
 
 ```js
 animate(Plot.plot({

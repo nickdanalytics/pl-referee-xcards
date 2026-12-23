@@ -178,17 +178,17 @@ function goal() {
     setTimeout(() => burst.remove(), 1500);
   };
 }
-function pick(d, user) {
+function pick(d, user, clicked) {
   const prev = reached;
   if (user) reached = d.n;
   if (reached < 6) scored = false;
-  if (user && d.n === 6 && prev >= 5) goal();
+  if (clicked && d.n === 6 && prev >= 5) goal();   // the goal is a reward for clicking 6, not hovering
   render(d.n);
   note.replaceChildren(html`<div class="board-step">Step ${d.n} of 6</div><div class="board-head">${d.head}</div><p>${d.text}</p>`);
   // On phones the note sits above the pitch: bring it back into view if a tap left it off screen
   if (user && phone) { const t = note.getBoundingClientRect().top; if (t < 0) note.scrollIntoView({behavior: "smooth", block: "start"}); }
 }
-players.on("click", (e, d) => pick(d, true)).on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(d, true); } });
+players.on("click", (e, d) => pick(d, true, true)).on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(d, true, true); } });
 if (!phone) players.on("mouseenter focus", (e, d) => pick(d, true));
 pick(STEPS[0], false);
 display(html`<div class="board-wrap">${phone ? [note, board] : [board, note]}</div>`);

@@ -19,13 +19,13 @@ pager: null
 
 ```js
 const SHIRTS = [
-  {name: "REFEREES", num: 1, href: "./referees", body: "#1C2A4E", accent: "#FF3A1F", text: "#FBF7EE",
+  {name: "REFEREES", num: 1, href: "./referees", body: "#1C2A4E", trim: "#ECDDBF", accent: "#FF3A1F", text: "#FBF7EE",
    title: "Referees and clubs", blurb: "Who's strict, who's lenient, and whether the crowd sways them."},
-  {name: "YOUR CLUB", num: 12, href: "./clubs", body: "#F0442A", accent: "#1C2A4E", text: "#FFFFFF",
+  {name: "YOUR CLUB", num: 12, href: "./clubs", body: "#F0442A", trim: "#1C2A4E", accent: "#ECDDBF", text: "#FFFFFF",
    title: "Your club's referees", blurb: "Current referees ranked by how they treat your club."},
-  {name: "MAP", num: 9, href: "./map", body: "#0E4743", accent: "#ECDDBF", text: "#FBF7EE",
+  {name: "MAP", num: 9, href: "./map", body: "#0E4743", trim: "#ECDDBF", accent: "#FF3A1F", text: "#FBF7EE",
    title: "Referee map", blurb: "Where every referee grew up, and how far they are from each ground."},
-  {name: "VAR", num: 23, href: "./var", body: "#ECDDBF", accent: "#FF3A1F", text: "#1C2A4E", light: true,
+  {name: "VAR", num: 23, href: "./var", body: "#ECDDBF", trim: "#1C2A4E", accent: "#FF3A1F", text: "#1C2A4E", light: true,
    title: "VAR and stoppage time", blurb: "What VAR changed, and why games got longer in 2023."}
 ];
 
@@ -40,7 +40,7 @@ function shade(hex, k) {   // k < 0 darker, k > 0 lighter
 
 function kit(s, i) {
   const g = `k${i}`, light = !!s.light;
-  const trim = light ? shade(s.body, -0.12) : shade(s.body, 0.22);
+  const trim = s.trim || (light ? shade(s.body, -0.12) : shade(s.body, 0.22));
   const outline = light ? "#FFFFFF" : shade(s.body, -0.55);
   return `<svg viewBox="0 -6 240 286" class="kit-svg" aria-hidden="true">
     <defs>
@@ -75,6 +75,10 @@ function kit(s, i) {
       <rect x="0" y="0" width="240" height="290" fill="url(#${g}sh)"/>
       <!-- crew collar -->
       <path d="M92 25 C104 44 136 44 148 25" fill="none" stroke="${trim}" stroke-width="8"/>
+      <!-- pinstripes in the third colour -->
+      <path d="M94 33 C106 48 134 48 146 33" fill="none" stroke="${s.accent}" stroke-width="1.4"/>
+      <path d="M200 113 L230 105 M40 113 L10 105" fill="none" stroke="${s.accent}" stroke-width="1.6"/>
+      <path d="M63 101 C63 150 63 200 61 268 M177 101 C177 150 177 200 179 268" fill="none" stroke="${s.accent}" stroke-width="1.3"/>
     </g>
     <path d="${SHIRT_PATH}" fill="none" stroke="#000" stroke-opacity="${light ? 0.1 : 0.15}" stroke-width="0.8"/>
     <text class="kit-name" style="font-size:${Math.min(20, 82 / (0.7 * s.name.length)).toFixed(1)}px" fill="#FFFFFF" stroke="#0B1220" stroke-width="1" paint-order="stroke" stroke-linejoin="round">

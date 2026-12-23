@@ -1,3 +1,8 @@
+import {readFileSync} from "node:fs";
+
+// Icons and sliding highlight for the sidebar (see sidebar-enhance.js).
+const sidebarScript = readFileSync(new URL("./sidebar-enhance.js", import.meta.url), "utf8");
+
 // Observable Framework settings for the second dashboard (Stage 4).
 // Built by .github/workflows/deploy-dashboard.yml and served on GitHub Pages.
 export default {
@@ -15,6 +20,6 @@ export default {
   search: false,
   pager: true,
   footer: 'Data: <a href="https://www.football-data.co.uk/">Football-Data.co.uk</a>, ESPN match feed, Opta (The Analyst), Key Match Incidents panel (via ESPN and GiveMeSport). Code: <a href="https://github.com/nickdanalytics/pl-referee-xcards">github.com/nickdanalytics/pl-referee-xcards</a>.',
-  head: '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">',
+  head: '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">' + `<script type="module">${sidebarScript}</script>`,
   style: "style.css"
 };

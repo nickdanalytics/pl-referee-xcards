@@ -451,3 +451,7 @@ body:has(.landing) #observablehq-footer > nav { display: none !important; }
   #observablehq-sidebar-toggle.sb-nudge { animation: sb-nudge 1.4s cubic-bezier(.34,1.56,.64,1) 2; }
 }
 @media (prefers-reduced-motion: reduce) { #observablehq-sidebar-toggle { animation: none !important; } }
+
+/* Phones on their side: the page runs edge to edge, so keep text and the sidebar's contents clear of the notch */
+body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+#observablehq-sidebar { padding-left: env(safe-area-inset-left, 0px); }

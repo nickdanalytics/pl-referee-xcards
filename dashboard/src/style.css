@@ -164,9 +164,7 @@ html:has(.room) { overflow-x: clip; }
 .board .player.next .disc { stroke: var(--coral); stroke-width: 2; }
 @keyframes halo { 0% { opacity: 0.8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
 .board .lane { transition: opacity 0.4s; }
-.board .lane.hidden { opacity: 0; }
 .board .lane.solid { stroke-dasharray: 1 7; }
-.board .lane.upcoming { stroke-dasharray: 7 6; animation: march 1.2s linear infinite; }
 @keyframes march { to { stroke-dashoffset: -26; } }
 @media (prefers-reduced-motion: reduce) { .board .lane, .board .player .halo { animation: none !important; } }
 .board-note { background: #FFFFFF; border: 1px solid #E8EAEE; border-radius: 14px; padding: 18px 20px; box-shadow: 0 6px 20px rgba(31,41,55,0.08); min-height: 190px; }

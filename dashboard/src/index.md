@@ -349,25 +349,36 @@ players.each(function (d, i) {
 
 const note = html`<div class="board-note"></div>`;
 let reached = 1;  // furthest step visited
+// Lane states: solid (the route so far), teaser (a faint pass that runs out to the next
+// player and pulls back again, inviting the next tap) and hidden
 function render(cur) {
   players.classed("active", (p) => p.n === cur).classed("visited", (p) => p.n <= reached).classed("next", (p) => p.n === reached + 1);
   lanes.forEach((l, i) => {
     const node = l.path.node(), len = node.getTotalLength();
-    const solid = i + 2 <= reached, upcoming = i + 2 === reached + 1;
-    const was = node.dataset.state || "hidden", now = solid ? "solid" : upcoming ? "upcoming" : "hidden";
+    const was = node.dataset.state || "hidden";
+    const now = i + 2 <= reached ? "solid" : i + 2 === reached + 1 ? "teaser" : "hidden";
+    if (now === was) return;
     node.dataset.state = now;
-    if (now === "hidden" && was !== "hidden") {
-      // going back a step: the pass rolls back up towards the earlier player
-      node.getAnimations().forEach((a) => a.cancel());
-      node.animate([{strokeDasharray: `${len} ${len}`, strokeDashoffset: 0, opacity: 1}, {strokeDasharray: `${len} ${len}`, strokeDashoffset: len, opacity: 1}],
-        {duration: 420, easing: "cubic-bezier(.4,0,.2,1)"}).onfinish = () => l.path.classed("hidden", true);
-      l.path.classed("solid", false).classed("upcoming", false);
-      return;
-    }
-    l.path.classed("solid", solid).classed("upcoming", upcoming).classed("hidden", now === "hidden")
-      .attr("stroke", solid ? "rgba(255,255,255,0.75)" : l.grad);
-    if (now === "upcoming" && was !== "upcoming" && was !== "solid") {
-      node.animate([{strokeDasharray: `0 ${len}`}, {strokeDasharray: `${len} 0`}], {duration: 700, easing: "cubic-bezier(.22,1,.36,1)"});
+    node.getAnimations().forEach((a) => a.cancel());
+    const dash = `${len} ${len}`;
+    if (now === "solid") {
+      // the pass is played: it runs out to the new player and stays
+      l.path.attr("class", "lane solid").attr("stroke", "rgba(255,255,255,0.75)");
+      node.style.strokeDasharray = dash;
+      node.animate([{strokeDashoffset: was === "teaser" ? len * 0.4 : len}, {strokeDashoffset: 0}], {duration: 420, easing: "cubic-bezier(.22,1,.36,1)"})
+        .onfinish = () => node.style.removeProperty("stroke-dasharray");
+    } else if (now === "teaser") {
+      l.path.attr("class", "lane teaser").attr("stroke", l.grad);
+      node.style.strokeDasharray = dash;
+      node.animate([
+        {strokeDashoffset: len, offset: 0}, {strokeDashoffset: 0, offset: 0.4}, {strokeDashoffset: 0, offset: 0.55},
+        {strokeDashoffset: len, offset: 0.9}, {strokeDashoffset: len, offset: 1}
+      ], {duration: 2200, iterations: Infinity, easing: "cubic-bezier(.45,0,.25,1)", delay: was === "solid" ? 300 : 0});
+    } else {
+      // going back: the pass rolls back towards the earlier player
+      l.path.attr("class", "lane");
+      node.style.strokeDasharray = dash;
+      node.animate([{strokeDashoffset: 0}, {strokeDashoffset: len}], {duration: 380, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards"});
     }
   });
 }

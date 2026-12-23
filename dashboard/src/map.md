@@ -44,7 +44,7 @@ const frame = {type: "MultiPoint", coordinates: [[-5.6, 50.0], [1.8, 50.0], [-5.
 
 # Not one Premier League referee is a Londoner
 
-<p class="lede">Where the 32 referees in this project grew up, or where they were born if their upbringing isn't public. Most come from the North and the Midlands, and the North West alone produced a third of them. Click a referee, or pick one from the menu, to see how far they grew up from every Premier League ground.</p>
+<p class="lede">Where the 32 referees in this project grew up, or where they were born if their upbringing isn't public. Most come from the North and the Midlands, and the North West alone produced a third of them. Click a referee, or pick one from the list, to see every Premier League ground and how they've refereed each club.</p>
 
 ```js
 const currentOnly = view(Inputs.toggle({label: "Only referees active in 2025/26", value: true}));

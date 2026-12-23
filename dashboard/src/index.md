@@ -79,7 +79,7 @@ function kit(s, i) {
         <stop offset="0" stop-color="#8E98A4"/><stop offset="0.5" stop-color="#E4E8EC"/><stop offset="1" stop-color="#8E98A4"/>
       </linearGradient>
       <pattern id="${g}num" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
-        <rect width="14" height="14" fill="#FFFFFF"/><rect width="5" height="14" fill="#000" fill-opacity="0.07"/>
+        <rect width="14" height="14" fill="${light ? s.text : "#FFFFFF"}"/><rect width="5" height="14" fill="#000" fill-opacity="0.07"/>
       </pattern>
       <clipPath id="${g}c"><path d="${SHIRT_PATH}"/></clipPath>
       <path id="${g}arc" d="M60 94 Q120 58 180 94"/>
@@ -104,10 +104,10 @@ function kit(s, i) {
       <path d="M200 113 L230 105 M40 113 L10 105" fill="none" stroke="${s.accent}" stroke-width="1.6"/>
     </g>
     <path d="${SHIRT_PATH}" fill="none" stroke="#000" stroke-opacity="${light ? 0.1 : 0.15}" stroke-width="0.8"/>
-    <text class="kit-name" style="font-size:17px" fill="#FFFFFF" stroke="#0B1220" stroke-width="1" paint-order="stroke" stroke-linejoin="round">
+    <text class="kit-name" style="font-size:17px" fill="${light ? s.text : "#FFFFFF"}" stroke="${light ? "#FFFFFF" : "#0B1220"}" stroke-width="1" paint-order="stroke" stroke-linejoin="round">
       <textPath href="#${g}arc" startOffset="50%" text-anchor="middle">${s.name}</textPath>
     </text>
-    <text x="120" y="170" text-anchor="middle" class="kit-num" fill="url(#${g}num)" stroke="#0B1220" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">${s.num}</text>
+    <text x="120" y="170" text-anchor="middle" class="kit-num" fill="url(#${g}num)" stroke="${light ? "#FFFFFF" : "#0B1220"}" stroke-width="${light ? 1.6 : 1.1}" paint-order="stroke" stroke-linejoin="round">${s.num}</text>
   </svg>`;
 }
 

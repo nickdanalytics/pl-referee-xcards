@@ -196,21 +196,3 @@ details.table-view summary { cursor: pointer; color: #4B5563; font-size: 0.9rem;
 #observablehq-sidebar > ol:first-child { padding-bottom: 0.9rem; }
 #observablehq-sidebar > ol:first-child > li > a { height: auto; padding: 2px 0; font-size: 15px; line-height: 1.25; }
 #observablehq-sidebar > ol:first-child > li > a { padding-left: 8px; }
-
-/* Sidebar in dark slate for contrast, matching the changing room on the landing page */
-#observablehq-sidebar { background: linear-gradient(180deg, rgba(30,42,59,0.97), rgba(17,24,39,0.97)); border-right: 0; box-shadow: none; color: rgba(229,231,235,0.75); }
-#observablehq-sidebar > ol { border-bottom-color: rgba(255,255,255,0.08); }
-#observablehq-sidebar > ol:first-child a { color: #F9FAFB; }
-#observablehq-sidebar .observablehq-link a, #observablehq-sidebar .observablehq-link-active a, #observablehq-sidebar .observablehq-link a:hover { background: transparent !important; }
-#observablehq-sidebar .sb-list .observablehq-link a { color: rgba(229,231,235,0.68); }
-#observablehq-sidebar .sb-list .observablehq-link a:hover, #observablehq-sidebar .sb-list .observablehq-link-active a { color: #FFFFFF; }
-#observablehq-sidebar .sb-list .observablehq-link-active .sb-icon { color: var(--coral); }
-.sb-pill { background: rgba(255,255,255,0.10); border-color: rgba(255,255,255,0.08); box-shadow: inset 3px 0 0 var(--coral); }
-.sb-pill.is-hover { background: rgba(255,255,255,0.06); box-shadow: none; }
-#observablehq-sidebar-close, #observablehq-sidebar-toggle { color: rgba(229,231,235,0.65); }
-@media (min-width: calc(640px + 6rem + 272px)) {
-  #observablehq-sidebar-toggle:not(:checked):not(:indeterminate) ~ #observablehq-sidebar #observablehq-sidebar-close { background: rgba(255,255,255,0.10); }
-}
-@media (min-width: 700px) and (max-width: calc(640px + 6rem + 272px - 1px)) {
-  #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar #observablehq-sidebar-close { background: rgba(255,255,255,0.10); }
-}

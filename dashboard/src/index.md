@@ -109,6 +109,18 @@ players.each(function (d, i) {
   const w = bb + 14, x = s === "right" ? -7 : s === "left" ? -w + 7 : -w / 2;
   lab.insert("rect", "text").attr("x", x).attr("y", -11).attr("width", w).attr("height", 22).attr("rx", 11);
 });
+// Re-fit each pill to the text as the browser actually drew it, once the web font has loaded.
+// Measured before the font arrived (as Safari often does), the pills came out the wrong width and off-centre.
+function fitTags() {
+  if (!pitchSvg.node().isConnected) return requestAnimationFrame(fitTags);
+  players.selectAll(".tag").each(function () {
+    const t = this.querySelector("text"), b = t.getBBox();
+    if (!b.width) return;
+    d3.select(this).select("rect").attr("x", b.x - 7).attr("width", b.width + 14);
+  });
+}
+requestAnimationFrame(fitTags);
+document.fonts?.ready.then(() => requestAnimationFrame(fitTags));
 
 const note = html`<div class="board-note"></div>`;
 let reached = 1;  // furthest step visited
@@ -189,8 +201,6 @@ function pick(d, user, clicked) {
   // Every step sits in the same grid cell, so the card is always as tall as the longest step and nothing below it jumps
   if (!note.childElementCount) note.replaceChildren(...STEPS.map((s) => html`<div class="board-slide" data-n=${s.n}><div class="board-step">Step ${s.n} of 6</div><div class="board-head">${s.head}</div><p>${s.text}</p></div>`));
   for (const el of note.children) el.classList.toggle("on", +el.dataset.n === d.n);
-  // On phones the note sits above the pitch: bring it back into view if a tap left it off screen
-  if (user && phone) { const t = note.getBoundingClientRect().top; if (t < 0) note.scrollIntoView({behavior: "smooth", block: "start"}); }
 }
 players.on("click", (e, d) => pick(d, true, true)).on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(d, true, true); } });
 if (!phone) players.on("mouseenter focus", (e, d) => pick(d, true));

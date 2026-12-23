@@ -42,7 +42,7 @@ animate(Plot.plot({
 }), {mode: "rows", last: TEAL})
 ```
 
-## Referees: a real spread, but only three really stand out
+## When it comes to cards, most referees are close to average. Only three of 32 stand out.
 
 <p class="caption">Cards each referee gives compared with what the fixture would normally produce (0 % = exactly as expected). Coral bars are stricter and teal bars more lenient, and the stronger the colour, the bigger the gap. The thin line is the 95 % range. A dark outline marks the three referees who stay clearly different even after allowing for testing 32 referees at once. Referees with 30+ Premier League games, 2015/16 to 2025/26.</p>
 

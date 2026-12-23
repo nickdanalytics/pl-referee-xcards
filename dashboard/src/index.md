@@ -10,7 +10,7 @@ pager: null
 <div class="hero">
   <h1 class="hero-title">Premier League refereeing, <span>measured</span></h1>
   <div class="kicker"><span class="nw">12 Premier League seasons</span> · <span class="nw">4,560 matches</span></div>
-  <p class="hero-intro">There's no shortage of football data, but almost all of it is about players and teams. Refereeing gets the arguments, not the analysis. This project takes twelve seasons of Premier League matches and tests the things fans shout about every weekend: are some referees harsher, does your club get a raw deal, does the crowd sway the ref, and what did VAR really change?</p>
+  <p class="hero-intro">Player and team data is everywhere now, and it's been covered from just about every angle. Referees, from what I can tell, haven't had quite the same treatment, even though their decisions, and VAR's, come up in almost every conversation about the game. I wanted to look at refereeing properly, partly because it feels slightly overlooked, but mostly because a lot of what we believe about it isn't tested nearly as often. This project uses twelve seasons of Premier League matches to do that, and to get a clearer picture of the impact refereeing and rule changes are having on the game.</p>
 </div>
 
 

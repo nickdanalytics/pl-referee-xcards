@@ -36,7 +36,7 @@ function ruleMarks(yTop) {
 
 <p class="lede">This page covers twelve Premier League seasons (4,560 matches), using the minute each match ended. A VAR review adds about half a minute of stoppage time. The much bigger change came in 2023/24, and it added about two minutes a match.</p>
 
-<div class="fan-note"><p><b>What changed in 2023/24:</b> referees used to add a set allowance for each stoppage, about 30 seconds for a substitution and very little for a goal. Since 2023/24 they add the actual time lost to every goal celebration, substitution, injury, penalty, red card and VAR check.</p></div>
+<div class="fan-note"><p><b>What changed in 2023/24:</b> referees used to add a set allowance for each stoppage, about 30 seconds for a substitution, while time lost to goal celebrations usually wasn't added at all. Since 2023/24 they add the actual time lost to every goal celebration, substitution, injury, penalty, red card and VAR check.</p></div>
 
 <p class="caption">VAR checks are now timed too, so VAR is part of the two minutes, but by our estimate only a small part. Most of it is goals, substitutions and injuries being timed properly.</p>
 

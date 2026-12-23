@@ -186,7 +186,9 @@ function pick(d, user, clicked) {
   if (reached < 6) scored = false;
   if (clicked && d.n === 6 && prev >= 5) goal();   // the goal is a reward for clicking 6, not hovering
   render(d.n);
-  note.replaceChildren(html`<div class="board-step">Step ${d.n} of 6</div><div class="board-head">${d.head}</div><p>${d.text}</p>`);
+  // Every step sits in the same grid cell, so the card is always as tall as the longest step and nothing below it jumps
+  if (!note.childElementCount) note.replaceChildren(...STEPS.map((s) => html`<div class="board-slide" data-n=${s.n}><div class="board-step">Step ${s.n} of 6</div><div class="board-head">${s.head}</div><p>${s.text}</p></div>`));
+  for (const el of note.children) el.classList.toggle("on", +el.dataset.n === d.n);
   // On phones the note sits above the pitch: bring it back into view if a tap left it off screen
   if (user && phone) { const t = note.getBoundingClientRect().top; if (t < 0) note.scrollIntoView({behavior: "smooth", block: "start"}); }
 }
@@ -374,9 +376,10 @@ function setInfo(i) {
 function animateTo(t) {
   const from = pos, start = performance.now();
   target = t;
-  const dur = Math.min(900, 420 + Math.abs(t - from) * 160);
+  // short and decisive: a long, slow tail reads as skidding
+  const dur = Math.min(560, 340 + Math.abs(t - from) * 90);
   cancelAnimationFrame(raf);
-  const ease = (x) => 1 - Math.pow(1 - x, 4);
+  const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2) * 0.35 + (1 - Math.pow(1 - x, 3)) * 0.65;
   const step = (now) => {
     const k = Math.min(1, (now - start) / dur);
     pos = from + (target - from) * ease(k);
@@ -460,10 +463,10 @@ function physics(now) {
   const acc = (v - vel) / dt; vel = v;
   phys.forEach((p, j) => {
     // the rail's acceleration tips the shirt the other way, like a real hanger
-    const drive = -acc * 0.012;
+    const drive = -acc * 0.005;
     p.om += (-(34 + (j % 4) * 5) * p.th - 2.6 * p.om + drive) * dt;
     p.th += p.om * dt;
-    p.th = Math.max(-9, Math.min(9, p.th));
+    p.th = Math.max(-4, Math.min(4, p.th));
     const idle = j >= 0 && slides[j].classList.contains("is-active") ? Math.sin(now / 900) * 0.5 : 0;
     p.lift += ((p.hover ? -3 : 0) - p.lift) * Math.min(1, dt * 4);
     const sc = 0.92 + 0.08 * (slides[j]._near ?? 1);

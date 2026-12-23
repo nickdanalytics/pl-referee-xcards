@@ -19,13 +19,13 @@ pager: null
 
 ```js
 const SHIRTS = [
-  {name: "REFEREES", num: 1, href: "./referees", body: "#1C2A4E", trim: "#ECDDBF", accent: "#FF3A1F", text: "#FBF7EE",
+  {name: "REFEREES", num: 1, href: "./referees", body: "#1C2A4E", trim: "#ECDDBF", accent: "#FF3A1F", text: "#FBF7EE", graphic: "whistle",
    title: "Referees and clubs", blurb: "Who's strict, who's lenient, and whether the crowd sways them."},
-  {name: "YOUR CLUB", num: 12, href: "./clubs", body: "#F0442A", trim: "#1C2A4E", accent: "#ECDDBF", text: "#FFFFFF",
+  {name: "YOUR CLUB", num: 12, href: "./clubs", body: "#F0442A", trim: "#1C2A4E", accent: "#ECDDBF", text: "#FFFFFF", graphic: "sash",
    title: "Your club's referees", blurb: "Current referees ranked by how they treat your club."},
-  {name: "MAP", num: 9, href: "./map", body: "#0E4743", trim: "#ECDDBF", accent: "#FF3A1F", text: "#FBF7EE",
+  {name: "MAP", num: 9, href: "./map", body: "#0E4743", trim: "#ECDDBF", accent: "#FF3A1F", text: "#FBF7EE", graphic: "contours",
    title: "Referee map", blurb: "Where every referee grew up, and how far they are from each ground."},
-  {name: "VAR", num: 23, href: "./var", body: "#ECDDBF", trim: "#1C2A4E", accent: "#FF3A1F", text: "#1C2A4E", light: true,
+  {name: "VAR", num: 23, href: "./var", body: "#ECDDBF", trim: "#1C2A4E", accent: "#FF3A1F", text: "#1C2A4E", light: true, graphic: "pixels",
    title: "VAR and stoppage time", blurb: "What VAR changed, and why games got longer in 2023."}
 ];
 
@@ -36,6 +36,31 @@ const SHIRT_PATH = "M96 28 C106 40 134 40 144 28 L188 40 C200 44 208 50 214 60 L
 function shade(hex, k) {   // k < 0 darker, k > 0 lighter
   const n = parseInt(hex.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   return "#" + c.map((v) => Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k).toString(16).padStart(2, "0")).join("");
+}
+
+// One graphic per shirt, each a nod to its page
+function graphic(s, g, trim) {
+  const a = s.accent;
+  if (s.graphic === "whistle")   // referees: fine tonal pinstripes and a bold chevron yoke across the shoulders
+    return `<pattern id="${g}pin" width="7" height="10" patternUnits="userSpaceOnUse"><rect width="1.1" height="10" fill="${trim}" fill-opacity="0.16"/></pattern>
+      <rect width="240" height="290" fill="url(#${g}pin)"/>
+      <path d="M30 186 L120 218 L210 186 L210 200 L120 232 L30 200 Z" fill="${a}"/>
+      <path d="M30 206 L120 238 L210 206" fill="none" stroke="${trim}" stroke-width="2"/>`;
+  if (s.graphic === "sash")      // your club: a classic diagonal sash with pinstripe edges
+    return `<path d="M34 40 L72 40 L226 300 L188 300 Z" fill="${trim}"/>
+      <path d="M76 40 L230 300 M30 40 L184 300" stroke="${a}" stroke-width="2"/>`;
+  if (s.graphic === "contours")  // map: tonal contour lines, like an OS map
+    return [0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => `<path d="M-10 ${150 + k * 17} C40 ${120 + k * 17} 80 ${185 + k * 17} 130 ${150 + k * 17} S210 ${118 + k * 17} 250 ${150 + k * 17}" fill="none" stroke="${trim}" stroke-opacity="${(0.1 + k * 0.025).toFixed(3)}" stroke-width="1.4"/>`).join("")
+      + `<path d="M-10 ${150 + 4 * 17} C40 ${120 + 4 * 17} 80 ${185 + 4 * 17} 130 ${150 + 4 * 17} S210 ${118 + 4 * 17} 250 ${150 + 4 * 17}" fill="none" stroke="${a}" stroke-width="2"/>`;
+  if (s.graphic === "pixels") {  // VAR: screen pixels that fade down from the shoulders
+    let out = "";
+    for (let r = 0; r < 9; r++) for (let c = 0; c < 26; c++) {
+      if (((r * 7 + c * 13) % 5) > 1 + r * 0.4) continue;
+      out += `<rect x="${c * 9.5}" y="${34 + r * 9.5}" width="7" height="7" rx="1" fill="${trim}" fill-opacity="${(0.26 - r * 0.028).toFixed(3)}"/>`;
+    }
+    return out + `<rect x="0" y="236" width="240" height="2.4" fill="${a}"/>`;
+  }
+  return "";
 }
 
 function kit(s, i) {
@@ -54,7 +79,7 @@ function kit(s, i) {
         <stop offset="0" stop-color="#8E98A4"/><stop offset="0.5" stop-color="#E4E8EC"/><stop offset="1" stop-color="#8E98A4"/>
       </linearGradient>
       <pattern id="${g}num" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
-        <rect width="14" height="14" fill="#FFFFFF"/><rect width="5" height="14" fill="#000" fill-opacity="0.07"/>
+        <rect width="14" height="14" fill="${light ? s.text : "#FFFFFF"}"/><rect width="5" height="14" fill="#000" fill-opacity="0.07"/>
       </pattern>
       <clipPath id="${g}c"><path d="${SHIRT_PATH}"/></clipPath>
       <path id="${g}arc" d="M60 94 Q120 58 180 94"/>
@@ -65,8 +90,7 @@ function kit(s, i) {
     <g clip-path="url(#${g}c)">
       <rect x="0" y="0" width="240" height="290" fill="${s.body}"/>
       <!-- contrast side panels and cuffs -->
-      <path d="M54 94 C56 140 57 200 54 266 L44 266 L44 94 Z M186 94 C184 140 183 200 186 266 L196 266 L196 94 Z" fill="${trim}"/>
-      <path d="M54 94 L62 100 C62 150 62 200 60 268 L54 268 C57 200 56 140 54 94 Z M186 94 L178 100 C178 150 178 200 180 268 L186 268 C183 200 184 140 186 94 Z" fill="${trim}"/>
+      ${graphic(s, g, trim)}
       <path d="M199 115 L231 109 L240 120 L203 128 Z M41 115 L9 109 L0 120 L37 128 Z" fill="${trim}"/>
       <path d="M197 111 L229 102 L231 109 L199 115 Z M43 111 L11 102 L9 109 L41 115 Z" fill="${trim}"/>
       <!-- raglan seams from the collar to the underarm -->
@@ -78,13 +102,12 @@ function kit(s, i) {
       <!-- pinstripes in the third colour -->
       <path d="M94 33 C106 48 134 48 146 33" fill="none" stroke="${s.accent}" stroke-width="1.4"/>
       <path d="M200 113 L230 105 M40 113 L10 105" fill="none" stroke="${s.accent}" stroke-width="1.6"/>
-      <path d="M63 101 C63 150 63 200 61 268 M177 101 C177 150 177 200 179 268" fill="none" stroke="${s.accent}" stroke-width="1.3"/>
     </g>
     <path d="${SHIRT_PATH}" fill="none" stroke="#000" stroke-opacity="${light ? 0.1 : 0.15}" stroke-width="0.8"/>
-    <text class="kit-name" style="font-size:${Math.min(20, 82 / (0.7 * s.name.length)).toFixed(1)}px" fill="#FFFFFF" stroke="#0B1220" stroke-width="1" paint-order="stroke" stroke-linejoin="round">
+    <text class="kit-name" style="font-size:17px" fill="${light ? s.text : "#FFFFFF"}" stroke="${light ? "#FFFFFF" : "#0B1220"}" stroke-width="1" paint-order="stroke" stroke-linejoin="round">
       <textPath href="#${g}arc" startOffset="50%" text-anchor="middle">${s.name}</textPath>
     </text>
-    <text x="120" y="170" text-anchor="middle" class="kit-num" fill="url(#${g}num)" stroke="#0B1220" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">${s.num}</text>
+    <text x="120" y="170" text-anchor="middle" class="kit-num" fill="url(#${g}num)" stroke="${light ? "#FFFFFF" : "#0B1220"}" stroke-width="${light ? 1.6 : 1.1}" paint-order="stroke" stroke-linejoin="round">${s.num}</text>
   </svg>`;
 }
 

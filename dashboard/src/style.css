@@ -241,7 +241,7 @@ html:has(.room) { overflow-x: clip; }
 }
 #observablehq-sidebar > ol:first-child { padding-bottom: 0.9rem; }
 #observablehq-sidebar > ol:first-child > li > a { height: auto; padding: 2px 0; font-size: 15px; line-height: 1.25; }
-#observablehq-sidebar > ol:first-child > li > a { padding-left: 8px; }
+#observablehq-sidebar > ol:first-child > li > a { padding-left: 14px; }
 #observablehq-sidebar-toggle:not(:checked):not(:indeterminate) ~ #observablehq-sidebar > ol:first-child > li > a { padding-left: 0; gap: 0; }
 @media (max-width: calc(640px + 6rem + 272px - 1px)) { #observablehq-sidebar-toggle:not(:checked) ~ #observablehq-sidebar > ol:first-child > li > a { padding-left: 0; gap: 0; } }
 

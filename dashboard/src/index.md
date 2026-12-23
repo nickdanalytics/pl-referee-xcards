@@ -13,9 +13,195 @@ pager: null
   <p class="hero-intro">There's no shortage of football data, but almost all of it is about players and teams. Refereeing gets the arguments, not the analysis. This project takes twelve seasons of Premier League matches and tests the things fans shout about every weekend: are some referees harsher, does your club get a raw deal, does the crowd sway the ref, and what did VAR really change?</p>
 </div>
 
+
+```js
+display(tacticsArrow(false));
+```
+
+## How it was built
+
+<p class="section-intro">The game plan, from raw data to the charts. <span class="on-hover">Hover over</span><span class="on-touch">Tap</span> a player to see what happens at each step.</p>
+
+```js
+const STEPS = [
+  {n: 1, label: "Collect", head: "Collect the match data",
+   text: "4,560 Premier League matches from 2014/15 to 2025/26 from Football-Data.co.uk: cards, fouls, referees and betting odds. Added later: ESPN's match feed for penalties, stoppage time and VAR reviews, Opta ball-in-play times, and the Premier League's own panel verdicts on big decisions."},
+  {n: 2, label: "Clean", head: "Clean and join",
+   text: "Built as repeatable workflows in Alteryx and KNIME, with a Python twin that must match them row for row. Referee name typos are merged and team names lined up across every source."},
+  {n: 3, label: "Check", head: "Quality gate",
+   text: "13 automated checks run before any analysis: missing values, impossible values, duplicate matches and sudden drifts between seasons. Nothing moves on until every check passes."},
+  {n: 4, label: "Baseline", head: "Expected cards for every match",
+   text: "Each match gets an expected number of cards from both teams' recent card habits, using only games played before it, so the baseline never peeks at the result. Bias means cards above or below that baseline, not raw counts."},
+  {n: 5, label: "Test", head: "Fair tests",
+   text: "Count models that allow for the fixture, the odds and home or away; shrinkage so small samples can't shout; corrections for testing hundreds of referee and club pairings at once; and placebo checks to see what luck alone produces."},
+  {n: 6, label: "Show", head: "Show the results",
+   text: "The findings are on these pages. Every method choice is logged with its date, and all the code is public on GitHub, so anyone can check the working."}
+];
+
+const phone = width < 640;
+const narrow = true;   // goals top and bottom on every screen
+const W = phone ? Math.min(width, 520) : Math.min(500, width * 0.5), H = W * 1.3;
+// Positions along the pitch in 0-1 units (attacking left to right, or top to bottom on phones)
+const along = [0.1, 0.26, 0.42, 0.58, 0.74, 0.86], across = [0.5, 0.25, 0.72, 0.3, 0.7, 0.5];
+const pos = STEPS.map((s, i) => narrow ? {x: across[i] * W, y: along[i] * H} : {x: along[i] * W, y: across[i] * H});
+// Which side of each player its label sits, clear of the passing lanes
+const side = narrow ? ["right", "right", "left", "right", "left", "left"] : ["below", "below", "above", "below", "above", "below"];
+
+const board = html`<div class="board"></div>`;
+const pitchSvg = d3.select(board).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%");
+const defs = pitchSvg.append("defs");
+const pitch = pitchSvg.append("g");
+// Fine chalk markings, drawn in the pitch's own long/short axes then turned for phones
+const L = narrow ? H : W, S = narrow ? W : H, m = 16;
+const g = pitch.append("g").attr("fill", "none").attr("stroke", "rgba(31,41,55,0.38)").attr("stroke-width", 1.4)
+  .attr("transform", narrow ? `translate(${W},0) rotate(90)` : null);
+const box = S * 0.56, six = S * 0.26, deep = L * 0.13, sixDeep = L * 0.045, spot = L * 0.095, arcR = S * 0.14;
+g.append("rect").attr("x", m).attr("y", m).attr("width", L - 2 * m).attr("height", S - 2 * m).attr("rx", 3);
+g.append("line").attr("x1", L / 2).attr("x2", L / 2).attr("y1", m).attr("y2", S - m);
+g.append("circle").attr("cx", L / 2).attr("cy", S / 2).attr("r", Math.min(L, S) * 0.12);
+g.append("circle").attr("cx", L / 2).attr("cy", S / 2).attr("r", 2).attr("fill", "rgba(31,41,55,0.45)").attr("stroke", "none");
+for (const end of [0, 1]) {
+  const x0 = end ? L - m : m, dir = end ? -1 : 1;
+  g.append("rect").attr("x", end ? x0 - deep : x0).attr("y", (S - box) / 2).attr("width", deep).attr("height", box);
+  g.append("rect").attr("x", end ? x0 - sixDeep : x0).attr("y", (S - six) / 2).attr("width", sixDeep).attr("height", six);
+  g.append("circle").attr("cx", x0 + dir * spot).attr("cy", S / 2).attr("r", 1.8).attr("fill", "rgba(31,41,55,0.45)").attr("stroke", "none");
+  // the "D": the part of the penalty-spot circle outside the box
+  const dx = deep - spot, a = Math.acos(Math.min(1, dx / arcR));
+  const p1 = [x0 + dir * (spot + arcR * Math.cos(a)), S / 2 - arcR * Math.sin(a)], p2 = [x0 + dir * (spot + arcR * Math.cos(a)), S / 2 + arcR * Math.sin(a)];
+  g.append("path").attr("d", `M${p1} A${arcR},${arcR} 0 0 ${end ? 0 : 1} ${p2}`);
+  // the goal itself, just behind the line
+  const gw = S * 0.13, gd = m * 0.75;
+  g.append("rect").attr("class", `goal goal${end}`).attr("x", end ? x0 : x0 - gd).attr("y", (S - gw) / 2).attr("width", gd).attr("height", gw)
+    .attr("stroke-width", 1.6).style("transform-origin", end ? "0% 50%" : "100% 50%").style("transform-box", "fill-box");
+}
+
+// Passing lanes: the route so far is solid; the next pass fades in from faint to bold
+const pass = d3.line().curve(d3.curveCatmullRom);
+const lanes = pos.slice(0, -1).map((a, i) => {
+  const b = pos[i + 1];
+  const mid = {x: (a.x + b.x) / 2 + (narrow ? 16 : 0), y: (a.y + b.y) / 2 + (narrow ? 0 : -16)};
+  const grad = defs.append("linearGradient").attr("id", `lane${i}`).attr("gradientUnits", "userSpaceOnUse")
+    .attr("x1", a.x).attr("y1", a.y).attr("x2", b.x).attr("y2", b.y);
+  grad.append("stop").attr("offset", "0%").attr("stop-color", "#FF5A36").attr("stop-opacity", 0.15);
+  grad.append("stop").attr("offset", "100%").attr("stop-color", "#FF5A36").attr("stop-opacity", 1);
+  const path = pitchSvg.append("path").attr("d", pass([[a.x, a.y], [mid.x, mid.y], [b.x, b.y]]))
+    .attr("fill", "none").attr("stroke-width", 2.5).attr("stroke-linecap", "round").attr("class", "lane");
+  return {path, grad: `url(#lane${i})`};
+});
+
+const r = phone ? 19 : 21;
+const players = pitchSvg.selectAll("g.player").data(STEPS).join("g").attr("class", "player")
+  .attr("transform", (d, i) => `translate(${pos[i].x},${pos[i].y})`).attr("tabindex", 0).attr("role", "button")
+  .attr("aria-label", (d) => `Step ${d.n}: ${d.label}`);
+players.append("circle").attr("class", "halo").attr("r", r);
+players.append("circle").attr("class", "disc").attr("r", r);
+players.append("text").attr("class", "num").text((d) => d.n).attr("text-anchor", "middle").attr("dy", "0.35em").attr("font-size", r * 0.9);
+// Labels sit on a small pill the colour of the board, so no line ever runs through them
+players.each(function (d, i) {
+  const s = side[i], gap = r + 10;
+  const lab = d3.select(this).append("g").attr("class", "tag")
+    .attr("transform", s === "right" ? `translate(${gap},0)` : s === "left" ? `translate(${-gap},0)` : s === "above" ? `translate(0,${-gap - 6})` : `translate(0,${gap + 6})`);
+  const t = lab.append("text").text(d.label.toUpperCase()).attr("dy", "0.35em")
+    .attr("text-anchor", s === "right" ? "start" : s === "left" ? "end" : "middle");
+  const bb = t.node().getComputedTextLength?.() || d.label.length * 8;
+  const w = bb + 14, x = s === "right" ? -7 : s === "left" ? -w + 7 : -w / 2;
+  lab.insert("rect", "text").attr("x", x).attr("y", -11).attr("width", w).attr("height", 22).attr("rx", 11);
+});
+
+const note = html`<div class="board-note"></div>`;
+let reached = 1;  // furthest step visited
+// Lane states: solid (the route so far), teaser (a faint pass that runs out to the next
+// player and pulls back again, inviting the next tap) and hidden
+function render(cur) {
+  players.classed("active", (p) => p.n === cur).classed("visited", (p) => p.n <= reached).classed("next", (p) => p.n === reached + 1);
+  lanes.forEach((l, i) => {
+    const node = l.path.node(), len = node.getTotalLength();
+    const was = node.dataset.state || "hidden";
+    const now = i + 2 <= reached ? "solid" : i + 2 === reached + 1 ? "teaser" : "hidden";
+    if (now === was) return;
+    node.dataset.state = now;
+    node.getAnimations().forEach((a) => a.cancel());
+    const dash = `${len} ${len}`;
+    if (now === "solid") {
+      // the pass is played: it runs out to the new player and stays
+      l.path.attr("class", "lane solid").attr("stroke", "#1F2937");
+      node.style.strokeDasharray = dash;
+      node.animate([{strokeDashoffset: was === "teaser" ? len * 0.4 : len}, {strokeDashoffset: 0}], {duration: 420, easing: "cubic-bezier(.22,1,.36,1)"})
+        .onfinish = () => node.style.removeProperty("stroke-dasharray");
+    } else if (now === "teaser") {
+      l.path.attr("class", "lane teaser").attr("stroke", l.grad);
+      node.style.strokeDasharray = dash;
+      node.animate([
+        {strokeDashoffset: len, offset: 0}, {strokeDashoffset: 0, offset: 0.4}, {strokeDashoffset: 0, offset: 0.55},
+        {strokeDashoffset: len, offset: 0.9}, {strokeDashoffset: len, offset: 1}
+      ], {duration: 2200, iterations: Infinity, easing: "cubic-bezier(.45,0,.25,1)", delay: was === "solid" ? 300 : 0});
+    } else {
+      // going back: the pass rolls back towards the earlier player
+      l.path.attr("class", "lane");
+      node.style.strokeDasharray = dash;
+      node.animate([{strokeDashoffset: 0}, {strokeDashoffset: len}], {duration: 380, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards"});
+    }
+  });
+}
+// Step 6 played in order: the last pass becomes a shot into the bottom goal
+let scored = false;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function goal() {
+  if (scored || calm) return;
+  scored = true;
+  const p = pos[5], gx = W / 2, gy = H - m + 5;
+  const ball = pitchSvg.append("circle").attr("class", "ball").attr("cx", p.x).attr("cy", p.y + r + 6).attr("r", 5);
+  const shot = ball.node().animate([{transform: "translate(0px,0px)"}, {transform: `translate(${gx - p.x}px,${gy - p.y - r - 6}px)`}],
+    {duration: 420, easing: "cubic-bezier(.35,0,.15,1)", fill: "forwards"});
+  shot.onfinish = () => {
+    ball.node().animate([{opacity: 1}, {opacity: 0}], {duration: 500, delay: 250, fill: "forwards"}).onfinish = () => ball.remove();
+    const net = pitchSvg.select(".goal1").node();
+    net.animate([{transform: "scaleX(1)", fill: "rgba(255,90,54,0.05)"}, {transform: "scaleX(1.9)", fill: "rgba(255,90,54,0.35)"}, {transform: "scaleX(0.85)"}, {transform: "scaleX(1)", fill: "rgba(31,41,55,0.04)"}],
+      {duration: 800, easing: "ease-out"});
+    // a ring of light out of the goal mouth, then a burst of confetti
+    const ring = pitchSvg.append("circle").attr("cx", gx).attr("cy", gy - 4).attr("r", 40).attr("fill", "none").attr("stroke", "#FF5A36").attr("stroke-width", 2)
+      .style("transform-box", "fill-box").style("transform-origin", "center");
+    ring.node().animate([{transform: "scale(0.15)", opacity: 0.9}, {transform: "scale(2.2)", opacity: 0}], {duration: 900, easing: "cubic-bezier(.2,.7,.3,1)", fill: "forwards"}).onfinish = () => ring.remove();
+    const cols = ["#FF5A36", "#0D9488", "#1F2937", "#FFB4A2"];
+    const burst = pitchSvg.append("g").attr("transform", `translate(${gx},${gy - 6})`);
+    for (let k = 0; k < 26; k++) {
+      const a = Math.PI * (1.04 + 0.92 * ((k * 7) % 26) / 25), dist = 60 + ((k * 13) % 5) * 16;
+      const piece = burst.append("rect").attr("x", -2).attr("y", -6).attr("width", k % 2 ? 4 : 3).attr("height", k % 2 ? 8 : 12).attr("rx", 1.5)
+        .attr("fill", cols[k % 4]).style("transform-box", "fill-box").style("transform-origin", "center");
+      const dx = Math.cos(a) * dist, dy = Math.sin(a) * dist, rot = (a * 180) / Math.PI + 90;
+      piece.node().animate([
+        {transform: `translate(0px,0px) rotate(${rot}deg) scale(0.3)`, opacity: 0},
+        {transform: `translate(${dx * 0.75}px,${dy * 0.75}px) rotate(${rot + 60}deg) scale(1)`, opacity: 1, offset: 0.3},
+        {transform: `translate(${dx}px,${dy + 30}px) rotate(${rot + 220}deg) scale(0.9)`, opacity: 0}
+      ], {duration: 1300, delay: (k % 5) * 25, easing: "cubic-bezier(.15,.65,.35,1)", fill: "forwards"});
+    }
+    setTimeout(() => burst.remove(), 1500);
+  };
+}
+function pick(d, user) {
+  const prev = reached;
+  if (user) reached = d.n;
+  if (reached < 6) scored = false;
+  if (user && d.n === 6 && prev >= 5) goal();
+  render(d.n);
+  note.replaceChildren(html`<div class="board-step">Step ${d.n} of 6</div><div class="board-head">${d.head}</div><p>${d.text}</p>`);
+  // On phones the note sits above the pitch: bring it back into view if a tap left it off screen
+  if (user && phone) { const t = note.getBoundingClientRect().top; if (t < 0) note.scrollIntoView({behavior: "smooth", block: "start"}); }
+}
+players.on("click", (e, d) => pick(d, true)).on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(d, true); } });
+if (!phone) players.on("mouseenter focus", (e, d) => pick(d, true));
+pick(STEPS[0], false);
+display(html`<div class="board-wrap">${phone ? [note, board] : [board, note]}</div>`);
+```
+
+
+```js
+display(tacticsArrow(true));
+```
+
 ## Pick a shirt
 
-<p class="section-intro">Swipe along the rail. Each shirt opens a part of the project, and once you're inside, the sidebar takes you anywhere else.</p>
+<p class="section-intro">Swipe along the rail. Each shirt opens a part of the project, and the Menu button takes you anywhere else.</p>
 
 ```js
 const SHIRTS = [
@@ -287,150 +473,72 @@ if (!reduceMotion) physRaf = requestAnimationFrame(physics);
 invalidation.then(() => cancelAnimationFrame(physRaf));
 ```
 
-## How it was built
-
-<p class="section-intro">The game plan, from raw data to the charts. Tap or hover over a player to see what happens at each step.</p>
-
-```js
-const STEPS = [
-  {n: 1, label: "Collect", head: "Collect the match data",
-   text: "4,560 Premier League matches from 2014/15 to 2025/26 from Football-Data.co.uk: cards, fouls, referees and betting odds. Added later: ESPN's match feed for penalties, stoppage time and VAR reviews, Opta ball-in-play times, and the Premier League's own panel verdicts on big decisions."},
-  {n: 2, label: "Clean", head: "Clean and join",
-   text: "Built as repeatable workflows in Alteryx and KNIME, with a Python twin that must match them row for row. Referee name typos are merged and team names lined up across every source."},
-  {n: 3, label: "Check", head: "Quality gate",
-   text: "13 automated checks run before any analysis: missing values, impossible values, duplicate matches and sudden drifts between seasons. Nothing moves on until every check passes."},
-  {n: 4, label: "Baseline", head: "Expected cards for every match",
-   text: "Each match gets an expected number of cards from both teams' recent card habits, using only games played before it, so the baseline never peeks at the result. Bias means cards above or below that baseline, not raw counts."},
-  {n: 5, label: "Test", head: "Fair tests",
-   text: "Count models that allow for the fixture, the odds and home or away; shrinkage so small samples can't shout; corrections for testing hundreds of referee and club pairings at once; and placebo checks to see what luck alone produces."},
-  {n: 6, label: "Show", head: "Show the results",
-   text: "The findings are on these pages. Every method choice is logged with its date, and all the code is public on GitHub, so anyone can check the working."}
-];
-
-const narrow = width < 640;
-const W = Math.min(width, 980), H = narrow ? W * 1.3 : W * 0.5;
-// Positions along the pitch in 0-1 units (attacking left to right, or top to bottom on phones)
-const along = [0.1, 0.26, 0.42, 0.58, 0.74, 0.9], across = [0.5, 0.25, 0.72, 0.3, 0.7, 0.5];
-const pos = STEPS.map((s, i) => narrow ? {x: across[i] * W, y: along[i] * H} : {x: along[i] * W, y: across[i] * H});
-// Which side of each player its label sits, clear of the passing lanes
-const side = narrow ? ["right", "right", "left", "right", "left", "left"] : ["below", "below", "above", "below", "above", "below"];
-
-const board = html`<div class="board"></div>`;
-const pitchSvg = d3.select(board).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%");
-const defs = pitchSvg.append("defs");
-// Deep board with a soft vignette and a faint grain, rather than bright mown grass
-const bg = defs.append("radialGradient").attr("id", "boardBg").attr("cx", "50%").attr("cy", "40%").attr("r", "75%");
-bg.append("stop").attr("offset", "0%").attr("stop-color", "#1C3B33");
-bg.append("stop").attr("offset", "100%").attr("stop-color", "#0F1F1C");
-const grain = defs.append("pattern").attr("id", "grain").attr("width", 6).attr("height", 6).attr("patternUnits", "userSpaceOnUse");
-grain.append("circle").attr("cx", 1).attr("cy", 1).attr("r", 0.6).attr("fill", "rgba(255,255,255,0.035)");
-grain.append("circle").attr("cx", 4).attr("cy", 4).attr("r", 0.5).attr("fill", "rgba(255,255,255,0.025)");
-const pitch = pitchSvg.append("g");
-pitch.append("rect").attr("width", W).attr("height", H).attr("fill", "url(#boardBg)");
-pitch.append("rect").attr("width", W).attr("height", H).attr("fill", "url(#grain)");
-// Fine chalk markings, drawn in the pitch's own long/short axes then turned for phones
-const L = narrow ? H : W, S = narrow ? W : H, m = 16;
-const g = pitch.append("g").attr("fill", "none").attr("stroke", "rgba(255,255,255,0.22)").attr("stroke-width", 1.2)
-  .attr("transform", narrow ? `translate(${W},0) rotate(90)` : null);
-const box = S * 0.56, six = S * 0.26, deep = L * 0.13, sixDeep = L * 0.045, spot = L * 0.095, arcR = S * 0.14;
-g.append("rect").attr("x", m).attr("y", m).attr("width", L - 2 * m).attr("height", S - 2 * m).attr("rx", 3);
-g.append("line").attr("x1", L / 2).attr("x2", L / 2).attr("y1", m).attr("y2", S - m);
-g.append("circle").attr("cx", L / 2).attr("cy", S / 2).attr("r", Math.min(L, S) * 0.12);
-g.append("circle").attr("cx", L / 2).attr("cy", S / 2).attr("r", 2).attr("fill", "rgba(255,255,255,0.3)").attr("stroke", "none");
-for (const end of [0, 1]) {
-  const x0 = end ? L - m : m, dir = end ? -1 : 1;
-  g.append("rect").attr("x", end ? x0 - deep : x0).attr("y", (S - box) / 2).attr("width", deep).attr("height", box);
-  g.append("rect").attr("x", end ? x0 - sixDeep : x0).attr("y", (S - six) / 2).attr("width", sixDeep).attr("height", six);
-  g.append("circle").attr("cx", x0 + dir * spot).attr("cy", S / 2).attr("r", 1.8).attr("fill", "rgba(255,255,255,0.3)").attr("stroke", "none");
-  // the "D": the part of the penalty-spot circle outside the box
-  const dx = deep - spot, a = Math.acos(Math.min(1, dx / arcR));
-  const p1 = [x0 + dir * (spot + arcR * Math.cos(a)), S / 2 - arcR * Math.sin(a)], p2 = [x0 + dir * (spot + arcR * Math.cos(a)), S / 2 + arcR * Math.sin(a)];
-  g.append("path").attr("d", `M${p1} A${arcR},${arcR} 0 0 ${end ? 0 : 1} ${p2}`);
-}
-
-// Passing lanes: the route so far is solid; the next pass fades in from faint to bold
-const pass = d3.line().curve(d3.curveCatmullRom);
-const lanes = pos.slice(0, -1).map((a, i) => {
-  const b = pos[i + 1];
-  const mid = {x: (a.x + b.x) / 2 + (narrow ? 16 : 0), y: (a.y + b.y) / 2 + (narrow ? 0 : -16)};
-  const grad = defs.append("linearGradient").attr("id", `lane${i}`).attr("gradientUnits", "userSpaceOnUse")
-    .attr("x1", a.x).attr("y1", a.y).attr("x2", b.x).attr("y2", b.y);
-  grad.append("stop").attr("offset", "0%").attr("stop-color", "#FF5A36").attr("stop-opacity", 0.15);
-  grad.append("stop").attr("offset", "100%").attr("stop-color", "#FF5A36").attr("stop-opacity", 1);
-  const path = pitchSvg.append("path").attr("d", pass([[a.x, a.y], [mid.x, mid.y], [b.x, b.y]]))
-    .attr("fill", "none").attr("stroke-width", 2.5).attr("stroke-linecap", "round").attr("class", "lane");
-  return {path, grad: `url(#lane${i})`};
-});
-
-const r = narrow ? 19 : Math.max(18, W * 0.025);
-const players = pitchSvg.selectAll("g.player").data(STEPS).join("g").attr("class", "player")
-  .attr("transform", (d, i) => `translate(${pos[i].x},${pos[i].y})`).attr("tabindex", 0).attr("role", "button")
-  .attr("aria-label", (d) => `Step ${d.n}: ${d.label}`);
-players.append("circle").attr("class", "halo").attr("r", r);
-players.append("circle").attr("class", "disc").attr("r", r);
-players.append("text").attr("class", "num").text((d) => d.n).attr("text-anchor", "middle").attr("dy", "0.35em").attr("font-size", r * 0.9);
-// Labels sit on a small pill the colour of the board, so no line ever runs through them
-players.each(function (d, i) {
-  const s = side[i], gap = r + 10;
-  const lab = d3.select(this).append("g").attr("class", "tag")
-    .attr("transform", s === "right" ? `translate(${gap},0)` : s === "left" ? `translate(${-gap},0)` : s === "above" ? `translate(0,${-gap - 6})` : `translate(0,${gap + 6})`);
-  const t = lab.append("text").text(d.label.toUpperCase()).attr("dy", "0.35em")
-    .attr("text-anchor", s === "right" ? "start" : s === "left" ? "end" : "middle");
-  const bb = t.node().getComputedTextLength?.() || d.label.length * 8;
-  const w = bb + 14, x = s === "right" ? -7 : s === "left" ? -w + 7 : -w / 2;
-  lab.insert("rect", "text").attr("x", x).attr("y", -11).attr("width", w).attr("height", 22).attr("rx", 11);
-});
-
-const note = html`<div class="board-note"></div>`;
-let reached = 1;  // furthest step visited
-// Lane states: solid (the route so far), teaser (a faint pass that runs out to the next
-// player and pulls back again, inviting the next tap) and hidden
-function render(cur) {
-  players.classed("active", (p) => p.n === cur).classed("visited", (p) => p.n <= reached).classed("next", (p) => p.n === reached + 1);
-  lanes.forEach((l, i) => {
-    const node = l.path.node(), len = node.getTotalLength();
-    const was = node.dataset.state || "hidden";
-    const now = i + 2 <= reached ? "solid" : i + 2 === reached + 1 ? "teaser" : "hidden";
-    if (now === was) return;
-    node.dataset.state = now;
-    node.getAnimations().forEach((a) => a.cancel());
-    const dash = `${len} ${len}`;
-    if (now === "solid") {
-      // the pass is played: it runs out to the new player and stays
-      l.path.attr("class", "lane solid").attr("stroke", "rgba(255,255,255,0.75)");
-      node.style.strokeDasharray = dash;
-      node.animate([{strokeDashoffset: was === "teaser" ? len * 0.4 : len}, {strokeDashoffset: 0}], {duration: 420, easing: "cubic-bezier(.22,1,.36,1)"})
-        .onfinish = () => node.style.removeProperty("stroke-dasharray");
-    } else if (now === "teaser") {
-      l.path.attr("class", "lane teaser").attr("stroke", l.grad);
-      node.style.strokeDasharray = dash;
-      node.animate([
-        {strokeDashoffset: len, offset: 0}, {strokeDashoffset: 0, offset: 0.4}, {strokeDashoffset: 0, offset: 0.55},
-        {strokeDashoffset: len, offset: 0.9}, {strokeDashoffset: len, offset: 1}
-      ], {duration: 2200, iterations: Infinity, easing: "cubic-bezier(.45,0,.25,1)", delay: was === "solid" ? 300 : 0});
-    } else {
-      // going back: the pass rolls back towards the earlier player
-      l.path.attr("class", "lane");
-      node.style.strokeDasharray = dash;
-      node.animate([{strokeDashoffset: 0}, {strokeDashoffset: len}], {duration: 380, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards"});
-    }
-  });
-}
-function pick(d, user) {
-  if (user) reached = d.n;
-  render(d.n);
-  note.replaceChildren(html`<div class="board-step">Step ${d.n} of 6</div><div class="board-head">${d.head}</div><p>${d.text}</p>`);
-  // On phones the note sits above the pitch: bring it back into view if a tap left it off screen
-  if (user && narrow) { const t = note.getBoundingClientRect().top; if (t < 0) note.scrollIntoView({behavior: "smooth", block: "start"}); }
-}
-players.on("click", (e, d) => pick(d, true)).on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(d, true); } });
-if (!narrow) players.on("mouseenter focus", (e, d) => pick(d, true));
-pick(STEPS[0], false);
-display(html`<div class="board-wrap">${narrow ? [note, board] : [board, note]}</div>`);
-```
-
 <p class="small landing-foot">Full write-up, code and decision log on <a href="https://github.com/nickdanalytics/pl-referee-xcards">GitHub</a>.</p>
 
 </div>
 
 <style>#observablehq-pager { display: none; }</style>
+```js
+// Tactics arrows between the sections: a run from an O, round an X, to the next O.
+// They draw themselves once they come into view (only stroke offsets animate, so it stays smooth on phones).
+function tacticsArrow(flip) {
+  const w = Math.min(width, 1040), phone = width < 640, h = phone ? 130 : 160;
+  const pitchMid = phone ? w / 2 : Math.min(500, width * 0.5) / 2;   // centre of the pitch below/above
+  const oR = phone ? 9 : 11, y0 = 20, y1 = h - 22;
+  // first arrow: from under the intro, round a defender, to the top of the pitch;
+  // second: from the goal at the bottom of the pitch, round a defender, to the shirts
+  const x0 = flip ? pitchMid : (phone ? w * 0.18 : w * 0.56);
+  const x1 = flip ? (phone ? w * 0.2 : w * 0.06) : pitchMid;
+  const xx = flip ? (phone ? w * 0.8 : w * 0.42) : (phone ? w * 0.78 : w * 0.38), ay = h * 0.48;
+  const via = [xx + (flip ? -26 : -26), ay + 26];
+  const pts = [[x0, y0], via, [x1, y1]];
+  const trim = (a, b, k) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy); return [a[0] + (dx / L) * k, a[1] + (dy / L) * k]; };
+  const pathPts = [trim(pts[0], [(x0 + via[0]) / 2, y0 + 40], oR + 6), via, trim(pts[2], [(x1 + via[0]) / 2, y1 - 40], oR + 10)];
+  const d = d3.line().curve(d3.curveBasis)([pathPts[0], [ (pathPts[0][0] * 0.6 + via[0] * 0.4), y0 + 44], via, [(via[0] * 0.4 + pathPts[2][0] * 0.6), y1 - 40], pathPts[2]]);
+  const id = `ta${flip ? 1 : 0}${Math.random().toString(36).slice(2, 7)}`;
+  const svg = html`<svg class="tactics" viewBox="0 0 ${w} ${h}" width="100%" height="${h}" aria-hidden="true">
+    <defs><mask id="${id}"><path class="ta-reveal" d="${d}" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" /></mask>
+      <marker id="${id}h" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L7,5 L1,9" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></marker></defs>
+    <circle class="ta-o ta-o1" cx="${x0}" cy="${y0}" r="${oR}" />
+    <g class="ta-x" transform="translate(${xx},${ay - 14})"><path d="M-7,-7 L7,7 M7,-7 L-7,7" /></g>
+    <path class="ta-run" d="${d}" mask="url(#${id})" marker-end="url(#${id}h)" />
+    <circle class="ta-o ta-o2" cx="${x1}" cy="${y1}" r="${oR}" />
+  </svg>`;
+  const reveal = svg.querySelector(".ta-reveal"), run = svg.querySelector(".ta-run");
+  requestAnimationFrame(() => {
+    const len = reveal.getTotalLength();
+    reveal.style.strokeDasharray = `${len} ${len}`; reveal.style.strokeDashoffset = len;
+    run.style.opacity = 0;
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect(); svg.classList.add("play");
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { reveal.style.strokeDashoffset = 0; run.style.opacity = 1; return; }
+      run.style.opacity = 1;
+      reveal.animate([{strokeDashoffset: len}, {strokeDashoffset: 0}], {duration: 1400, delay: 350, easing: "cubic-bezier(.45,.05,.25,1)", fill: "forwards"});
+    }, {rootMargin: "0px 0px -18% 0px"});
+    io.observe(svg);
+    invalidation.then(() => io.disconnect());
+  });
+  return svg;
+}
+```
+
+```js
+// Menu for the landing page: an orange button that fades in once you scroll past the intro
+{
+  const links = [["Referees and clubs", "./referees"], ["Your club's referees", "./clubs"], ["Referee map: home towns", "./map"], ["VAR and stoppage time", "./var"]];
+  const btn = html`<button class="lp-menu-btn" aria-expanded="false" aria-label="Menu"><span class="lp-ico"></span><span>Menu</span></button>`;
+  const panel = html`<div class="lp-panel" role="menu">${links.map(([t, h], i) => html`<a href="${h}" role="menuitem" style="--i:${i}">${t}<span>→</span></a>`)}</div>`;
+  const nav = html`<nav class="lp-menu">${btn}${panel}</nav>`;
+  document.body.append(nav);
+  const hero = document.querySelector(".hero");
+  const toggle = (open) => { nav.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); };
+  btn.onclick = (e) => { e.stopPropagation(); toggle(!nav.classList.contains("open")); };
+  const away = (e) => { if (!nav.contains(e.target)) toggle(false); };
+  document.addEventListener("click", away);
+  const io = new IntersectionObserver(([e]) => { const past = !e.isIntersecting && e.boundingClientRect.top < 0; nav.classList.toggle("shown", past); if (!past) toggle(false); });
+  io.observe(hero);
+  invalidation.then(() => { io.disconnect(); document.removeEventListener("click", away); nav.remove(); });
+}
+```
+

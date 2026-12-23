@@ -356,3 +356,8 @@ html:has(.room) { overflow-x: clip; }
 .kit { filter: none !important; backface-visibility: hidden; }
 .kit .kit-svg { will-change: transform; backface-visibility: hidden; }
 .room-floor { will-change: transform; }
+
+/* Numbers and names sized like a real replica shirt: rounded, slightly condensed, crisp outline */
+.kit-num { font-family: Archivo, Inter, sans-serif !important; font-weight: 600 !important; font-stretch: 78% !important; font-variation-settings: "wdth" 78 !important; font-size: 98px !important; letter-spacing: -0.01em !important; }
+.kit-name { font-family: Archivo, Inter, sans-serif !important; font-weight: 800 !important; font-stretch: 90% !important; font-variation-settings: "wdth" 90 !important; letter-spacing: 0.01em !important; }
+.kit-svg text { text-rendering: geometricPrecision; }

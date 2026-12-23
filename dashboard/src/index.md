@@ -54,10 +54,10 @@ function kit(s, i) {
         <stop offset="0" stop-color="#8E98A4"/><stop offset="0.5" stop-color="#E4E8EC"/><stop offset="1" stop-color="#8E98A4"/>
       </linearGradient>
       <pattern id="${g}num" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
-        <rect width="14" height="14" fill="${s.text}"/><rect width="6" height="14" fill="#000" fill-opacity="0.06"/>
+        <rect width="14" height="14" fill="#FFFFFF"/><rect width="5" height="14" fill="#000" fill-opacity="0.07"/>
       </pattern>
       <clipPath id="${g}c"><path d="${SHIRT_PATH}"/></clipPath>
-      <path id="${g}arc" d="M44 116 Q120 80 196 116"/>
+      <path id="${g}arc" d="M60 94 Q120 58 180 94"/>
     </defs>
     <path d="M120 29 V10 a6.5 6.5 0 1 0 -6.5 -6.5" fill="none" stroke="url(#${g}metal)" stroke-width="2.2" stroke-linecap="round"/>
     <path d="M60 42 C84 31 104 27 120 27 C136 27 156 31 180 42" fill="none" stroke="url(#${g}metal)" stroke-width="2.6" stroke-linecap="round"/>
@@ -77,10 +77,10 @@ function kit(s, i) {
       <path d="M92 25 C104 44 136 44 148 25" fill="none" stroke="${trim}" stroke-width="8"/>
     </g>
     <path d="${SHIRT_PATH}" fill="none" stroke="#000" stroke-opacity="${light ? 0.1 : 0.15}" stroke-width="0.8"/>
-    <text class="kit-name" style="font-size:${s.name.length > 7 ? 17 : 21}px" fill="${s.text}" stroke="${outline}" stroke-width="1.4" paint-order="stroke" stroke-linejoin="round">
+    <text class="kit-name" style="font-size:${s.name.length > 7 ? 17 : 20}px" fill="#FFFFFF" stroke="#0B1220" stroke-width="1" paint-order="stroke" stroke-linejoin="round">
       <textPath href="#${g}arc" startOffset="50%" text-anchor="middle">${s.name}</textPath>
     </text>
-    <text x="120" y="214" text-anchor="middle" class="kit-num" fill="url(#${g}num)" stroke="${outline}" stroke-width="1.6" paint-order="stroke" stroke-linejoin="round">${s.num}</text>
+    <text x="120" y="170" text-anchor="middle" class="kit-num" fill="url(#${g}num)" stroke="#0B1220" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round">${s.num}</text>
   </svg>`;
 }
 

@@ -5,6 +5,7 @@ title: "Referee map: home towns"
 ```js
 import {CORAL, TEAL, INK} from "./components/common.js";
 import {CLUBS, fullName} from "./components/clubs.js";
+import {animate} from "./components/animate.js";
 
 const uk = await FileAttachment("data/uk_ireland.geojson").json();
 const regions = await FileAttachment("data/regions.geojson").json();
@@ -50,6 +51,7 @@ const currentOnly = view(Inputs.toggle({label: "Only referees active in 2025/26"
 const refInput = Inputs.select([null, ...onMap.slice().sort((a, b) => d3.ascending(a.full_name.split(" ").at(-1), b.full_name.split(" ").at(-1))).map((d) => d.referee)],
   {label: "Referee", value: null, format: (r) => (r ? refs.find((d) => d.referee === r).full_name : "No referee picked")});
 const refPick = view(refInput);
+const mapIntro = {done: false};
 ```
 
 ```js
@@ -93,15 +95,19 @@ const plot = Plot.plot({
     ref ? Plot.link(clubs, {x1: ref.lon, y1: ref.lat, x2: "blon", y2: "blat", stroke: INK, strokeOpacity: 0.16, strokeWidth: 1, curve: "linear"}) : null,
     ...["grew_up", "born"].map((b) => Plot.dot(shown.filter((d) => d.basis === b), {x: "lon", y: "lat", r: "matches",
       fill: (d) => (d.pct >= 0 ? CORAL : TEAL), fillOpacity: (d) => dim(d) * (0.35 + 0.65 * Math.min(1, Math.abs(d.pct) / maxAbs)),
-      stroke: b === "born" ? INK : "white", strokeOpacity: dim, strokeWidth: 1.5, strokeDasharray: b === "born" ? "2,2" : null})),
+      stroke: b === "born" ? INK : "white", strokeOpacity: dim, strokeWidth: 1.5, strokeDasharray: b === "born" ? "2,2" : null, className: "refdot"})),
     ref ? Plot.dot([ref], {x: "lon", y: "lat", r: 19 * k, fill: "none", stroke: INK, strokeWidth: 2}) : null,
-    ref ? Plot.dot(clubs, {x: "blon", y: "blat", r: 9 * k, fill: "bg", stroke: "white", strokeWidth: 1.5}) : null,
-    ref ? Plot.text(clubs, {x: "blon", y: "blat", text: "code", fill: "fg", fontWeight: 800, fontSize: 6.5 * k}) : null,
+    ref ? Plot.dot(clubs, {x: "blon", y: "blat", r: 9 * k, fill: "bg", stroke: "white", strokeWidth: 1.5, className: "badge"}) : null,
+    ref ? Plot.text(clubs, {x: "blon", y: "blat", text: "code", fill: "fg", fontWeight: 800, fontSize: 6.5 * k, className: "badge"}) : null,
     // Invisible pointer layer over referees and grounds: drives the hover card below
     Plot.dot([...shown.map((d) => ({...d, kind: "ref"})), ...clubs.map((d) => ({...d, lon: d.blon, lat: d.blat}))], Plot.pointer({x: "lon", y: "lat", maxRadius: 30,
       r: (d) => (d.kind === "club" ? 9 * k : d.matches), fill: "none", stroke: INK, strokeWidth: 1}))
   ]
 });
+// Entrance: referee dots pop in the first time the map is drawn; picking a referee
+// then draws the lines out to every ground and pops the club badges in after them
+animate(plot, {mode: "map", pop: mapIntro.done ? ".badge" : ".refdot, .badge", draw: true});
+mapIntro.done = true;
 // Clicking a referee picks them in the Referee menu; clicking them again, or empty map, clears it
 plot.addEventListener("click", () => {
   const d = plot.value;

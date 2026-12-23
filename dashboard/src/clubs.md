@@ -6,6 +6,7 @@ title: Your club's referees
 import {CORAL, TEAL, INK} from "./components/common.js";
 import {CLUBS, fullName, refName, badge} from "./components/clubs.js";
 import {optaBars} from "./components/opta.js";
+import {animate, countUp} from "./components/animate.js";
 
 const refs = await FileAttachment("data/referees.csv").csv({typed: true});
 const pairs = await FileAttachment("data/club_referees.csv").csv({typed: true});
@@ -55,7 +56,7 @@ const perMatch = (x, n) => (x / n).toFixed(2);
   ${top.map((d, i) => html`<div class="tile ${d.pct > 0 ? "coral" : "teal"}">
     <div class="rank">${i === 0 ? "Toughest" : i === 1 ? "Second toughest" : "Third toughest"}</div>
     <div class="ref">${d.name}</div>
-    <div class="big">${sign(d.pct)}</div>
+    <div class="big">${countUp(sign(d.pct))}</div>
     <div class="what">${d.Cards} cards in ${d.Matches} games, where ${fullName(club)} would normally get about ${Math.round(d.expectedForClub)}</div>
     ${hasSplit ? html`<div class="stats"><span><b>${perMatch(d.Yellows, d.Matches)}</b> yellows a game</span><span><b>${d.Reds}</b> red${d.Reds === 1 ? "" : "s"}</span><span><b>${perMatch(d.Fouls, d.Matches)}</b> fouls a game</span></div>` : ""}
     <div class="what small">With other clubs, ${d.name.split(" ").slice(-1)} is ${sign(d.general)} on cards overall.</div>
@@ -63,7 +64,7 @@ const perMatch = (x, n) => (x / n).toFixed(2);
 </div>
 
 ```js
-display(optaBars(mine, {y: "name", x: "pct", lo: "lo", hi: "hi", n: "Matches", domain: [-90, 100], width,
+display(animate(optaBars(mine, {y: "name", x: "pct", lo: "lo", hi: "hi", n: "Matches", domain: [-90, 100], width,
   xLabel: `Cards vs what ${fullName(club)} would normally get (%)`,
   tip: (d) => [
       `${d.name} and ${fullName(club)}: ${d.Matches} games, last ${d.Last_Match ? new Date(d.Last_Match).toLocaleDateString("en-GB", {month: "short", year: "numeric"}) : "2025/26 or earlier"}`,
@@ -71,7 +72,7 @@ display(optaBars(mine, {y: "name", x: "pct", lo: "lo", hi: "hi", n: "Matches", d
       hasSplit ? `${d.Yellows} yellows, ${d.Reds} red${d.Reds === 1 ? "" : "s"}, ${d.Fouls} fouls given against them` : null,
       `Likely range ${sign(d.lo)} to ${sign(d.hi)}`,
       `With other clubs: ${sign(d.general)} overall`
-    ].filter(Boolean).join("\n")}));
+    ].filter(Boolean).join("\n")}), {mode: "rows"}));
 ```
 
 <p class="caption">Coral bars mean more cards than normal and teal bars fewer, and the stronger the colour, the bigger the gap. The thin line is the likely range: with only 10 or 20 games, it's wide.</p>

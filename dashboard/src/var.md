@@ -3,6 +3,7 @@ title: VAR and stoppage time
 ---
 
 ```js
+import {animate, countUp} from "./components/animate.js";
 import {CORAL, TEAL, GREY, INK, bySeason, seasonAxis, seasonLabel, mmssToMin, minToMmss, startYear} from "./components/common.js";
 
 const espnRaw = await FileAttachment("data/season_espn.csv").csv({typed: true});
@@ -39,9 +40,9 @@ function ruleMarks(yTop) {
 <p class="caption">VAR checks are now timed too, so VAR is part of the two minutes, but by our estimate only a small part. Most of it is goals, substitutions and injuries being timed properly.</p>
 
 <div class="tiles">
-  <div class="tile teal"><div class="eyebrow">VAR</div><div class="big">+${Math.round(perReview.estimate * 60)} s</div><div class="what">extra stoppage time for each VAR review. Total stoppage then jumped from 2023 onwards (see next tile).</div></div>
-  <div class="tile coral"><div class="eyebrow">2023 change</div><div class="big">+${(s2324.Added_2H - s2223.Added_2H).toFixed(1)} min</div><div class="what">second-half stoppage, 2022/23 to 2023/24, the first season of the stoppage-time change</div></div>
-  <div class="tile coral"><div class="eyebrow">2023 change</div><div class="big">${lateBefore.toFixed(2)} → ${lateSince.toFixed(2)}</div><div class="what">goals after the 90th minute per match, before 2023 vs since</div></div>
+  <div class="tile teal"><div class="eyebrow">VAR</div><div class="big">${countUp(`+${Math.round(perReview.estimate * 60)} s`)}</div><div class="what">extra stoppage time for each VAR review. Total stoppage then jumped from 2023 onwards (see next tile).</div></div>
+  <div class="tile coral"><div class="eyebrow">2023 change</div><div class="big">${countUp(`+${(s2324.Added_2H - s2223.Added_2H).toFixed(1)} min`)}</div><div class="what">second-half stoppage, 2022/23 to 2023/24, the first season of the stoppage-time change</div></div>
+  <div class="tile coral"><div class="eyebrow">2023 change</div><div class="big">${countUp(`${lateBefore.toFixed(2)} → ${lateSince.toFixed(2)}`)}</div><div class="what">goals after the 90th minute per match, before 2023 vs since</div></div>
 </div>
 
 ## Second-half stoppage time
@@ -49,7 +50,7 @@ function ruleMarks(yTop) {
 <p class="caption">Average stoppage time at the end of the second half. It barely moved when VAR arrived, no more than it often changes from one season to the next. The stoppage-time change then added two minutes in 2023/24. It dropped back a little in 2024/25, when referees stopped adding the first 30 seconds of goal celebrations.</p>
 
 ```js
-Plot.plot({
+animate(Plot.plot({
   width,
   height: 320, marginTop: 30,
   x: seasonAxis,
@@ -62,7 +63,7 @@ Plot.plot({
     Plot.text(seasons.filter((d) => d.year === 2014), {x: "year", y: "Added_2H", text: (d) => `${d.Added_2H.toFixed(1)} min`, dy: -14, dx: 14, fill: INK, fontWeight: 600}),
     Plot.tip(seasons, Plot.pointerX({x: "year", y: "Added_2H", title: (d) => `${d.Season}\n${d.Added_2H.toFixed(2)} min of second-half stoppage\n${d.Matches} matches`}))
   ]
-})
+}))
 ```
 
 <details class="table-view"><summary>Show the numbers</summary>
@@ -78,7 +79,7 @@ Inputs.table(seasons.map((d) => ({Season: d.Season, "Matches": d.Matches, "2nd-h
 <p class="caption">Opta's average ball-in-play time per match. It barely moved when VAR arrived (55:26 to 55:40), then jumped more than three minutes in 2023/24, the most on record. With the real time lost now added back, matches simply run longer, so more football is played. Opta's figures are only published for these seasons, so no line is drawn across the gap before 2016/17.</p>
 
 ```js
-Plot.plot({
+animate(Plot.plot({
   width,
   height: 300, marginTop: 30,
   x: seasonAxis,
@@ -91,7 +92,7 @@ Plot.plot({
     Plot.text(bip.filter((d) => d.year === 2013), {x: "year", y: "bip", text: (d) => `${d.ball_in_play_mmss} (record high until 2023/24)`, dx: 10, textAnchor: "start", fill: INK, fontWeight: 600}),
     Plot.tip(bip, Plot.pointerX({x: "year", y: "bip", title: (d) => `${d.season}\n${d.ball_in_play_mmss} of ball in play${d.match_length_mmss ? `\nmatch length ${d.match_length_mmss}` : ""}`}))
   ]
-})
+}))
 ```
 
 <details class="table-view"><summary>Show the numbers and sources</summary>
@@ -107,7 +108,7 @@ Inputs.table(bip.map((d) => ({Season: d.season, "Ball in play": d.ball_in_play_m
 <p class="caption">Goals scored after the 90th minute, per match. They doubled in 2023/24, the first season of the stoppage-time change: longer stoppage time gives teams more time to score.</p>
 
 ```js
-Plot.plot({
+animate(Plot.plot({
   width,
   height: 280, marginTop: 30,
   x: seasonAxis,
@@ -117,7 +118,7 @@ Plot.plot({
     Plot.rectY(seasons, {x1: (d) => d.year - 0.32, x2: (d) => d.year + 0.32, y: "Late_Goals", fill: (d) => d.year >= 2023 ? CORAL : GREY, rx: 4}),
     Plot.tip(seasons, Plot.pointerX({x: "year", y: "Late_Goals", title: (d) => `${d.Season}\n${d.Late_Goals.toFixed(2)} goals after 90' per match`}))
   ]
-})
+}))
 ```
 
 ## Red cards: VAR can only review one kind
@@ -129,7 +130,7 @@ const reds = seasons.flatMap((d) => [
   {year: d.year, Season: d.Season, kind: "Straight red", value: d.Straight_Reds},
   {year: d.year, Season: d.Season, kind: "Second yellow", value: d.Second_Yellows}
 ]);
-display(Plot.plot({
+display(animate(Plot.plot({
   width,
   height: 300, marginTop: 30, marginRight: 100,
   x: seasonAxis,
@@ -142,7 +143,7 @@ display(Plot.plot({
     Plot.text(reds, Plot.selectLast({x: "year", y: "value", z: "kind", text: "kind", dx: 8, textAnchor: "start", fill: INK})),
     Plot.tip(reds, Plot.pointer({x: "year", y: "value", title: (d) => `${d.Season}\n${d.kind}: ${d.value.toFixed(3)} per match`}))
   ]
-}));
+})));
 ```
 
 ## Penalties: no VAR bump
@@ -154,7 +155,7 @@ const pens = seasons.flatMap((d) => [
   {year: d.year, Season: d.Season, side: "Home side", value: d.Home_Pens},
   {year: d.year, Season: d.Season, side: "Away side", value: d.Away_Pens}
 ]);
-display(Plot.plot({
+display(animate(Plot.plot({
   width,
   height: 300, marginTop: 30, marginRight: 90,
   x: seasonAxis,
@@ -167,7 +168,7 @@ display(Plot.plot({
     Plot.text(pens, Plot.selectLast({x: "year", y: "value", z: "side", text: "side", dx: 8, textAnchor: "start", fill: INK})),
     Plot.tip(pens, Plot.pointer({x: "year", y: "value", title: (d) => `${d.Season}\n${d.side}: ${d.value.toFixed(3)} penalties per match`}))
   ]
-}));
+})));
 ```
 
 <details class="table-view"><summary>Show the numbers</summary>

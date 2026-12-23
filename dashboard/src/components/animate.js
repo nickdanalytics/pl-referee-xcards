@@ -57,9 +57,11 @@ function pop(el, delay, list) {
     {duration: 420, delay, easing: SPRING, fill: "backwards"}));
 }
 function fade(el, delay, list, dy = -6) {
-  if (placed(el)) dy = 0;
-  list.push(el.animate([{opacity: 0, transform: `translateY(${dy}px)`}, {opacity: 1, transform: "none"}],
-    {duration: 450, delay, easing: EASE, fill: "backwards"}));
+  // Text placed by a transform attribute gets opacity only: any CSS transform, even
+  // "none", replaces that attribute in Safari and piles the labels up in a corner
+  const frames = placed(el) || !dy ? [{opacity: 0}, {opacity: 1}]
+    : [{opacity: 0, transform: `translateY(${dy}px)`}, {opacity: 1, transform: "translateY(0px)"}];
+  list.push(el.animate(frames, {duration: 450, delay, easing: EASE, fill: "backwards"}));
 }
 function draw(path, duration, delay, easing, list) {
   const len = path.getTotalLength();

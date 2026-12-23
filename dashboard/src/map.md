@@ -211,12 +211,14 @@ stage.addEventListener("wheel", (e) => {
 let gesture = null;
 stage.addEventListener("gesturestart", (e) => { e.preventDefault(); gesture = {z: view.z}; });
 stage.addEventListener("gesturechange", (e) => {
-  if (!gesture) return;
+  if (!gesture || touch) return; // on phones the two-finger pointer pinch below does the zooming
   e.preventDefault();
   const r = svg.getBoundingClientRect();
   zoomAt((gesture.z * e.scale) / view.z, e.clientX - r.left, e.clientY - r.top, false);
 });
 stage.addEventListener("gestureend", (e) => { e.preventDefault(); gesture = null; });
+// iPhone Safari still pinch-zooms the whole page unless the two-finger touch itself is blocked
+stage.addEventListener("touchmove", (e) => { if (e.touches.length > 1) e.preventDefault(); }, {passive: false});
 // Pointers: one finger or the mouse drags once zoomed; two fingers pinch
 const pts = new Map(); let pan = null, pinch = null, dragged = false;
 stage.addEventListener("pointerdown", (e) => {

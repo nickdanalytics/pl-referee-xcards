@@ -75,9 +75,9 @@ Inputs.table(seasons.map((d) => ({Season: d.Season, "Matches": d.Matches, "2nd-h
 
 </details>
 
-## How much football you actually see
+## VAR didn't reduce the time the ball is in play. The 2023 change added three minutes, but most of it has since gone.
 
-<p class="caption">Opta's average ball-in-play time per match. It barely moved when VAR arrived (55:26 to 55:40), then jumped more than three minutes in 2023/24, the most on record. With the real time lost now added back, matches simply run longer, so more football is played. Opta's figures are only published for these seasons, so no line is drawn across the gap before 2016/17.</p>
+<p class="caption">I wanted to know whether VAR was eating into the actual football, with the clock running down while reviews dragged on. It wasn't. Opta's average ball-in-play time barely moved when VAR arrived (55:26 to 55:40). The bigger change came in 2023/24, when the time lost to stoppages started being added back: ball-in-play jumped from 54:49 to 58:11, the most on record. It may sound obvious, but adding time back meant more football. That rise hasn't lasted, though. It fell to 56:59 the next season and 55:23 last season, close to where it was before. Opta only publishes these figures for the seasons shown, so the line breaks before 2016/17.</p>
 
 ```js
 animate(Plot.plot({

@@ -500,19 +500,11 @@ function tacticsArrow(flip) {
     <defs><mask id="${id}"><path class="ta-reveal" d="${d}" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" /></mask>
       <marker id="${id}h" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1,1 L7,5 L1,9" fill="none" stroke="#1F2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></marker></defs>
     <circle class="ta-o ta-o1" cx="${x0}" cy="${y0}" r="${oR}" />
-    <g class="ta-x" transform="translate(${xx},${ay - 14})"><path d="M-7,-7 L7,7 M7,-7 L-7,7" /></g>
+    <g class="ta-x" transform="translate(${via[0] + (xx - via[0]) * 0.55},${via[1] + (ay - 14 - via[1]) * 0.55})"><path d="M-7,-7 L7,7 M7,-7 L-7,7" /></g>
     <path class="ta-run" d="${d}" mask="url(#${id})" marker-end="url(#${id}h)" />
     <circle class="ta-o ta-o2" cx="${x1}" cy="${y1}" r="${oR}" />
   </svg>`;
   const reveal = svg.querySelector(".ta-reveal"), run = svg.querySelector(".ta-run");
-  // pull the defender in close: 22px off the run, on the side it was drawn
-  {
-    const X = [xx, ay - 14], len = run.getTotalLength();
-    let best = null;
-    for (let k = 0; k <= 80; k++) { const p = run.getPointAtLength((len * k) / 80), dd = Math.hypot(p.x - X[0], p.y - X[1]); if (!best || dd < best.dd) best = {p, dd}; }
-    const ux = (X[0] - best.p.x) / best.dd, uy = (X[1] - best.p.y) / best.dd;
-    svg.querySelector(".ta-x").setAttribute("transform", `translate(${(best.p.x + ux * 22).toFixed(1)},${(best.p.y + uy * 22).toFixed(1)})`);
-  }
   requestAnimationFrame(() => {
     const len = reveal.getTotalLength();
     reveal.style.strokeDasharray = `${len} ${len}`; reveal.style.strokeDashoffset = len;

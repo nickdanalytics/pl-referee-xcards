@@ -107,7 +107,7 @@ function kit(s, i) {
     <text class="kit-name" style="font-size:17px" fill="${light ? s.text : "#FFFFFF"}" stroke="${light ? "#FFFFFF" : "#0B1220"}" stroke-width="1" paint-order="stroke" stroke-linejoin="round">
       <textPath href="#${g}arc" startOffset="50%" text-anchor="middle">${s.name}</textPath>
     </text>
-    <text x="120" y="170" text-anchor="middle" class="kit-num" fill="url(#${g}num)" stroke="${light ? "#FFFFFF" : "#0B1220"}" stroke-width="${light ? 1.6 : 1.1}" paint-order="stroke" stroke-linejoin="round">${s.num}</text>
+    <text x="120" y="170" text-anchor="middle" class="kit-num${String(s.num).length > 1 ? " two" : ""}" fill="url(#${g}num)" stroke="${light ? "#FFFFFF" : "#0B1220"}" stroke-width="${light ? 1.6 : 1.1}" paint-order="stroke" stroke-linejoin="round">${s.num}</text>
   </svg>`;
 }
 

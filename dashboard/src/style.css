@@ -361,3 +361,6 @@ html:has(.room) { overflow-x: clip; }
 .kit-num { font-family: Archivo, Inter, sans-serif !important; font-weight: 600 !important; font-stretch: 78% !important; font-variation-settings: "wdth" 78 !important; font-size: 98px !important; letter-spacing: -0.01em !important; }
 .kit-name { font-family: Archivo, Inter, sans-serif !important; font-weight: 800 !important; font-stretch: 90% !important; font-variation-settings: "wdth" 90 !important; letter-spacing: 0.01em !important; }
 .kit-svg text { text-rendering: geometricPrecision; }
+
+/* Two-digit numbers: same height, narrower digits and a small gap, as on a real shirt */
+.kit-num.two { font-stretch: 68% !important; font-variation-settings: "wdth" 68 !important; letter-spacing: 0.05em !important; }

@@ -4,7 +4,7 @@
 
 Are Premier League referees biased? Rather than counting cards, this project compares every match from **2015/16 to 2025/26** with the cards those two teams would normally pick up, then asks who and what pushes a game above or below that.
 
-[![VAR and stoppage-time dashboard: matches are now longer: the big jump in stoppage time came in 2023, not when VAR arrived](docs/img/dashboard_var.png)](https://nickdanalytics.github.io/pl-referee-xcards/var)
+[![The dashboard: pick a shirt to open each part of the project (referees and clubs, how your club is refereed, the referee map, VAR and stoppage time)](docs/img/dashboard_home.png)](https://nickdanalytics.github.io/pl-referee-xcards/)
 
 **[Explore the interactive dashboard](https://nickdanalytics.github.io/pl-referee-xcards/)** (referees, a pick-your-club page ranking current referees against your club, a referee map, and VAR and stoppage time).
 

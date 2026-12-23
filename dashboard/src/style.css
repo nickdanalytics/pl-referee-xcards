@@ -461,3 +461,5 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 /* Section titles are plain headings, not tappable links (Observable wraps them in anchor links) */
 #observablehq-main :is(h1, h2, h3, h4) > a[href^="#"] { color: inherit !important; text-decoration: none !important; pointer-events: none; cursor: text; }
 .kicker .nw { white-space: nowrap; }
+.section-cta { margin-top: 0.9rem; font-weight: 650; color: #1F2937; font-size: 1.02rem; }
+.section-cta::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--coral); margin-right: 0.55rem; vertical-align: 0.1rem; }

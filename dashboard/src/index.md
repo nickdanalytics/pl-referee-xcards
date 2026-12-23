@@ -18,9 +18,11 @@ pager: null
 display(tacticsArrow(false));
 ```
 
-## How it was built
+## How it works
 
-<p class="section-intro">The game plan, from raw data to the charts. <span class="on-hover">Hover over</span><span class="on-touch">Tap</span> a player to see what happens at each step.</p>
+<p class="section-intro">Every finding here comes from the same pipeline. Raw match data from four sources is cleaned and joined in repeatable workflows, checked against a Python twin and an automated quality gate, then given a leakage-safe baseline of expected cards. Only then does any modelling start: count models, shrinkage and corrections for multiple testing, so a result has to beat chance before it appears on these pages.</p>
+
+<p class="section-cta"><span class="on-hover">Click</span><span class="on-touch">Tap</span> each stage to see what happens.</p>
 
 ```js
 const STEPS = [

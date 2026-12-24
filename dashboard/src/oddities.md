@@ -14,8 +14,8 @@ const cards = [
     big: "100", unit: "home games",
     stat: "in a row without conceding a penalty.",
     usual: "A typical club concedes a home penalty about every 9 games.",
-    thisOne: "about 1 in 550", anyone: 2, pool: "of the 20 clubs",
-    verdict: "Odd", note: "Even allowing for 20 clubs over 12 seasons, a run this long turns up only 2 times in 100. Odd doesn't mean unfair: it may be how Chelsea defended their box in those years."
+    thisN: 8, thisWhat: "gave Chelsea a home run this long", anyN: 113, anyWhat: "did something this unusual to at least one club", anyone: 2,
+    verdict: "Odd", note: "Hard to put down to luck, even for the whole league. Odd doesn't mean unfair, though: it may simply be how Chelsea defended their box in those years."
   },
   {
     who: "Jon Moss", kind: "referee",
@@ -23,8 +23,8 @@ const cards = [
     big: "8.7 %", unit: "of goals",
     stat: "in his games came after the 90th minute, against about 6 % in other games.",
     usual: "That's 52 stoppage-time goals where about 33 would be normal.",
-    thisOne: "under 1 in 1,000", anyone: 3, pool: "of the referees",
-    verdict: "Odd", note: "Luck gives some referee a stoppage-time record like this only 3 times in 100. More added time, or just open games? The data can't say which."
+    thisN: 3, thisWhat: "gave Jon Moss this many late goals", anyN: 154, anyWhat: "did something this unusual to at least one referee", anyone: 3,
+    verdict: "Odd", note: "Hard to put down to luck. More added time, or just more open games late on? The data can't say which."
   },
   {
     who: "Southampton", kind: "club",
@@ -32,8 +32,8 @@ const cards = [
     big: "102", unit: "points",
     stat: "thrown away from winning positions at half time, in the 105 games they led at the break.",
     usual: "From those same half-time leads, a typical side would drop about 68.",
-    thisOne: "about 1 in 600", anyone: 4, pool: "of the 20 clubs",
-    verdict: "Odd", note: "Luck lets some club throw away this much only 4 times in 100. This one is about the team, not the referee."
+    thisN: 7, thisWhat: "made Southampton throw away this many points", anyN: 184, anyWhat: "did something this unusual to at least one club", anyone: 4,
+    verdict: "Odd", note: "Hard to put down to luck. This one is about the team, not the referee."
   },
   {
     who: "Tottenham", kind: "club",
@@ -41,8 +41,8 @@ const cards = [
     big: "58", unit: "away games",
     stat: "in a row without winning a penalty.",
     usual: "A typical club wins an away penalty about every 9 games.",
-    thisOne: "about 1 in 75", anyone: 87, pool: "of the 20 clubs",
-    verdict: "Just luck", note: "Rare for Spurs, but with 20 clubs, luck hands one of them an away drought this long 87 times in 100. Someone was always going to have it."
+    thisN: 65, thisWhat: "gave Spurs an away drought this long", anyN: 4337, anyWhat: "did something this unusual to at least one club", anyone: 87,
+    verdict: "Just luck", note: "Unlucky for Spurs, but in most replays some club suffers a drought like this. Someone was always going to have it."
   }
 ];
 ```
@@ -51,7 +51,9 @@ const cards = [
 
 # Odd, or just luck?
 
-<p class="lede">Every fanbase has a stat that feels like proof. Here are a few of the strangest in twelve seasons of data. Make your call on each one, then flip it to see how often luck alone would produce it.</p>
+<p class="lede">Every fanbase has a stat that feels like proof. Here are a few of the strangest in twelve seasons of data. Make your call on each one, then flip it.</p>
+
+<p class="odd-how">How we tell: a computer replayed all twelve seasons 5,000 times. Every club and referee kept its normal habits, so the only thing changing was luck. Each card shows how often the replays came up with the same thing.</p>
 
 </div>
 
@@ -85,12 +87,13 @@ function card(c, i) {
       <div class="odd-face odd-back">
         <div class="odd-eyebrow">${c.who}</div>
         <div class="odd-result"><span class="odd-tick"></span><b>${c.verdict}</b></div>
+        <div class="odd-lead">Out of 5,000 replays, luck alone…</div>
         <div class="odd-figs">
-          <div><div class="odd-fig">${c.thisOne}</div><div class="odd-lab">Chance luck does this to ${c.who}</div></div>
-          <div><div class="odd-fig">${c.anyone} in 100</div><div class="odd-lab">Chance luck does it to at least one ${c.pool}</div></div>
+          <div><div class="odd-fig">${c.thisN.toLocaleString("en-GB")}</div><div class="odd-lab">${c.thisWhat}</div></div>
+          <div><div class="odd-fig">${c.anyN.toLocaleString("en-GB")}</div><div class="odd-lab">${c.anyWhat}</div></div>
         </div>
         ${dots(c.anyone)}
-        <div class="odd-dots-lab">Out of every 100 replays of the twelve seasons, the lit dots are the ones where luck alone gave someone a stat at least this rare.</div>
+        <div class="odd-dots-lab">That second number is ${c.anyone} in every 100, lit up here.</div>
         <p class="odd-note">${c.note}</p>
         <button class="odd-again">Flip back</button>
       </div>
@@ -109,4 +112,4 @@ function card(c, i) {
 display(html`<div class="odd-grid">${cards.map(card)}</div>`);
 ```
 
-<p class="small odd-foot">How "luck" is measured: we replayed the twelve seasons 5,000 times, giving every club and referee its own normal rates, and counted how often the stat came up. The first figure is for that club or referee. The second asks how often it happens to someone, which matters because we checked 2,331 stats in total. About 23 of those would look rarer than 1 in 100 by luck alone, and 31 did. None of this points to bias: it shows what's genuinely strange, and what only feels it.</p>
+<p class="small odd-foot">Why two numbers? The first is luck doing it to that particular club or referee. The second counts replays where any club or referee ended up with something this unusual, which matters because with 20 clubs and dozens of referees, something odd is bound to happen to someone. We checked 2,331 stats in total. About 23 of those would look rarer than 1 in 100 by luck alone, and 31 did. None of this points to bias: it shows what's genuinely strange, and what only feels it.</p>

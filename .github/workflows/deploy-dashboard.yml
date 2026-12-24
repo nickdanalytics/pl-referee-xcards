@@ -5,7 +5,7 @@ name: Deploy dashboard
 on:
   push:
     branches: [main]
-    paths: ["dashboard/**", "results/**", "data/reference/**", ".github/workflows/deploy-dashboard.yml"]
+    paths: ["dashboard/**", "results/**", "data/reference/**", "docs/img/**", ".github/workflows/deploy-dashboard.yml"]
   workflow_dispatch:
 
 permissions:
@@ -32,6 +32,8 @@ jobs:
           cache-dependency-path: dashboard/package-lock.json
       - run: npm ci
       - run: npm run build
+      # README hero image, served from Pages at a fixed address (no build hash), because raw.githubusercontent.com failed for some visitors
+      - run: cp ../docs/img/dashboard_pitch.png dist/readme-hero.png
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dashboard/dist

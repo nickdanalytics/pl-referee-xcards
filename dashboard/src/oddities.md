@@ -9,39 +9,39 @@ title: Odd, or just luck?
 // "anyone" = chance luck does it to at least one of them (the look-elsewhere check).
 const cards = [
   {
-    who: "Chelsea", kind: "club",
+    who: "Chelsea", short: "Chelsea", thisOdds: "1 in 550", anyOdds: "1 in 44", pool: "any club", kind: "club",
     when: "May 2016 to September 2021",
     big: "100", unit: "home games",
     stat: "in a row without conceding a penalty.",
     usual: "A typical club concedes a home penalty about every 9 games.",
-    thisN: 8, thisWhat: "gave Chelsea a home run this long", anyN: 113, anyWhat: "did something this unusual to at least one club", anyone: 2,
+    anyone: 2,
     verdict: "Odd", note: "Hard to put down to luck, even for the whole league. Odd doesn't mean unfair, though: it may simply be how Chelsea defended their box in those years."
   },
   {
-    who: "Jon Moss", kind: "referee",
+    who: "Jon Moss", short: "Jon Moss", thisOdds: "1 in 1,250", anyOdds: "1 in 32", pool: "any referee", kind: "referee",
     when: "2014/15 to 2021/22, 216 games",
     big: "8.7 %", unit: "of goals",
     stat: "in his games came after the 90th minute, against about 6 % in other games.",
     usual: "That's 52 stoppage-time goals where about 33 would be normal.",
-    thisN: 3, thisWhat: "gave Jon Moss this many late goals", anyN: 154, anyWhat: "did something this unusual to at least one referee", anyone: 3,
+    anyone: 3,
     verdict: "Odd", note: "Hard to put down to luck. More added time, or just more open games late on? The data can't say which."
   },
   {
-    who: "Southampton", kind: "club",
+    who: "Southampton", short: "Southampton", thisOdds: "1 in 600", anyOdds: "1 in 27", pool: "any club", kind: "club",
     when: "10 seasons between 2014/15 and 2024/25",
     big: "102", unit: "points",
     stat: "thrown away from winning positions at half time, in the 105 games they led at the break.",
     usual: "From those same half-time leads, a typical side would drop about 68.",
-    thisN: 7, thisWhat: "made Southampton throw away this many points", anyN: 184, anyWhat: "did something this unusual to at least one club", anyone: 4,
+    anyone: 4,
     verdict: "Odd", note: "Hard to put down to luck. This one is about the team, not the referee."
   },
   {
-    who: "Tottenham", kind: "club",
+    who: "Tottenham", short: "Spurs", thisOdds: "1 in 75", anyOdds: "9 in 10", pool: "any club", kind: "club",
     when: "May 2023 to the end of 2025/26, still going",
     big: "58", unit: "away games",
     stat: "in a row without winning a penalty.",
     usual: "A typical club wins an away penalty about every 9 games.",
-    thisN: 65, thisWhat: "gave Spurs an away drought this long", anyN: 4337, anyWhat: "did something this unusual to at least one club", anyone: 87,
+    anyone: 87,
     verdict: "Just luck", note: "Unlucky for Spurs, but in most replays some club suffers a drought like this. Someone was always going to have it."
   }
 ];
@@ -87,13 +87,13 @@ function card(c, i) {
       <div class="odd-face odd-back">
         <div class="odd-eyebrow">${c.who}</div>
         <div class="odd-result"><span class="odd-tick"></span><b>${c.verdict}</b></div>
-        <div class="odd-lead">Out of 5,000 replays, luck alone…</div>
+        <div class="odd-lead">How likely by luck alone?</div>
         <div class="odd-figs">
-          <div><div class="odd-fig">${c.thisN.toLocaleString("en-GB")}</div><div class="odd-lab">${c.thisWhat}</div></div>
-          <div><div class="odd-fig">${c.anyN.toLocaleString("en-GB")}</div><div class="odd-lab">${c.anyWhat}</div></div>
+          <div><div class="odd-lab">For ${c.short}</div><div class="odd-fig">${c.thisOdds}</div></div>
+          <div><div class="odd-lab">For ${c.pool}</div><div class="odd-fig">${c.anyOdds}</div></div>
         </div>
         ${dots(c.anyone)}
-        <div class="odd-dots-lab">That second number is ${c.anyone} in every 100, lit up here.</div>
+        <div class="odd-dots-lab">${c.pool[0].toUpperCase() + c.pool.slice(1)}: ${c.anyone} in every 100 replays</div>
         <p class="odd-note">${c.note}</p>
         <button class="odd-again">Flip back</button>
       </div>

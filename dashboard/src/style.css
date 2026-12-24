@@ -612,3 +612,30 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .odd-any b { font-size: 1.05rem; color: #fff; }
 .odd-back .odd-note { color: #9CA3AF; font-size: 0.86rem; margin: 10px 0 16px; }
 .odd-again { margin-top: 18px; background: none !important; padding: 0 !important; color: #9CA3AF !important; font-size: 0.85rem; text-decoration: underline; text-underline-offset: 3px; }
+/* v3: coral key number, sentence with its period, scoreboard + dots on the back */
+.odd-front .odd-count { color: var(--coral); }
+.odd-front .odd-stat { margin-top: 10px; }
+.odd-board { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 8px 0 18px; }
+.odd-board .flap { position: relative; display: inline-grid; place-items: center; min-width: 0.78em; height: 1.22em; padding: 0 0.08em;
+  font-family: "Archivo", var(--sans-serif); font-stretch: 112%; font-weight: 900; font-size: clamp(2.2rem, 5vw, 2.7rem); line-height: 1; color: #fff;
+  background: linear-gradient(#2A3242 0 50%, #232A38 50% 100%); border-radius: 8px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 6px 14px -6px rgba(0,0,0,0.6);
+  font-variant-numeric: tabular-nums; overflow: hidden; }
+.odd-board .flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,0.55); }
+.odd-board .flap.word { background: none; box-shadow: none; font-size: clamp(1.2rem, 2.6vw, 1.45rem); color: #9CA3AF; min-width: 0; padding: 0 2px; }
+.odd-board .flap.word::after { display: none; }
+.odd-board .gap { width: 4px; }
+.odd-board .flap.ticking { animation: odd-tick 70ms linear; }
+.odd-board .flap.land { animation: odd-land 0.35s cubic-bezier(.34,1.56,.64,1); color: #FF7A59; }
+@keyframes odd-tick { from { transform: scaleY(0.82); filter: brightness(0.8); } }
+@keyframes odd-land { from { transform: scaleY(0.6); } }
+.odd-dots { display: flex; flex-wrap: wrap; gap: 3px; }
+.odd-dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.18); }
+.odd-dots i.on { background: #FF7A59; }
+.odd-card.flipped .odd-dots i { animation: odd-wave 0.35s ease-out both; }
+.odd-card.flipped .odd-dots i.on { animation: odd-pulse 1.6s ease-out 1.8s infinite both; }
+@keyframes odd-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,122,89,0.7); transform: scale(1.6); } 70% { box-shadow: 0 0 0 9px rgba(255,122,89,0); transform: scale(1.6); } 100% { box-shadow: 0 0 0 0 rgba(255,122,89,0); transform: scale(1.6); } }
+.odd-dots-lab { margin-top: 8px; font-size: 0.72rem; color: #6B7280; }
+.odd-back p.odd-any { display: block; margin-top: 16px; padding-top: 12px; font-size: 0.9rem; line-height: 1.5; color: #D1D5DB; }
+.odd-back p.odd-any b { font-size: 0.95rem; }
+.odd-board .flap.sep { background: none; box-shadow: none; min-width: 0; padding: 0; color: #fff; }
+.odd-board .flap.sep::after { display: none; }

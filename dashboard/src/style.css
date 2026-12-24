@@ -514,3 +514,50 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .map-zoom button:disabled { opacity: 0.4; cursor: default; }
 .map-zoom .map-zoom-reset { display: grid; place-items: center; padding: 0; }
 @media (max-width: 640px) { .map-zoom button { width: 32px; height: 32px; } }
+
+/* ---------- Oddities (draft): "Odd, or just luck?" flip cards ---------- */
+.odd-intro h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.04; letter-spacing: -0.03em; margin-bottom: 0.6rem; }
+.odd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 1.4rem; margin: 1.8rem 0 1.4rem; max-width: 1080px; }
+.odd-card { perspective: 1400px; animation: odd-in 0.6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--n) * 90ms); }
+@keyframes odd-in { from { opacity: 0; transform: translateY(18px); } }
+.odd-inner { display: grid; height: 100%; transition: transform 0.75s cubic-bezier(.3,1.25,.5,1); transform-style: preserve-3d; -webkit-transform-style: preserve-3d; }
+.odd-card.flipped .odd-inner { transform: rotateY(180deg); }
+.odd-face { grid-area: 1 / 1; display: flex; flex-direction: column; padding: 22px 24px 20px; border-radius: 20px; background: #FFFFFF;
+  border: 1px solid rgba(15,23,42,0.06); box-shadow: 0 18px 40px -18px rgba(15,23,42,0.28), 0 2px 6px rgba(15,23,42,0.05);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; color: #1F2937; }
+.odd-back { transform: rotateY(180deg); background: #111827; color: #F3F4F6; border-color: transparent; }
+.odd-eyebrow { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px;
+  font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.odd-eyebrow span { font-weight: 600; letter-spacing: 0.02em; text-transform: none; color: #6B7280; font-size: 0.8rem; }
+.odd-big { margin-top: 18px; font-family: "Archivo", var(--sans-serif); font-stretch: 112%; font-weight: 900; font-size: clamp(3rem, 7vw, 4rem);
+  line-height: 0.95; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.odd-big span { font-size: 1.15rem; font-weight: 700; font-stretch: 100%; letter-spacing: -0.01em; color: #4B5563; }
+.odd-stat { margin: 10px 0 0; font-size: 1.05rem; line-height: 1.45; font-weight: 600; }
+.odd-usual { margin: 8px 0 0; color: #6B7280; font-size: 0.92rem; line-height: 1.45; }
+.odd-ask { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; padding-top: 22px; }
+.odd-ask button, .odd-again { font: inherit; font-weight: 700; font-size: 0.98rem; border-radius: 999px; padding: 12px 14px; cursor: pointer; border: 0;
+  transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), box-shadow 0.25s, background 0.2s; -webkit-tap-highlight-color: transparent; }
+.odd-ask button { background: #F1F3F6; color: #1F2937; }
+.odd-ask button:first-child:hover { background: linear-gradient(135deg, var(--coral), #FF8A5B); color: #fff; box-shadow: 0 10px 22px -10px rgba(255,90,54,0.8); }
+.odd-ask button:last-child:hover { background: linear-gradient(135deg, var(--teal), #2DD4BF); color: #fff; box-shadow: 0 10px 22px -10px rgba(13,148,136,0.8); }
+.odd-ask button:hover, .odd-again:hover { transform: translateY(-2px); }
+.odd-ask button:active { transform: scale(0.97); }
+.odd-back .odd-eyebrow { color: #9CA3AF; }
+.odd-result { margin-top: 14px; font-size: 0.95rem; color: #9CA3AF; }
+.odd-result b { display: block; font-family: "Archivo", var(--sans-serif); font-stretch: 112%; font-weight: 900; font-size: 2.3rem; letter-spacing: -0.02em; line-height: 1.05; color: #fff; }
+.odd-card.is-odd .odd-result b { color: #FF7A59; }
+.odd-card.is-luck .odd-result b { color: #2DD4BF; }
+.odd-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); }
+.odd-fig { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
+.odd-lab { margin-top: 4px; font-size: 0.74rem; line-height: 1.35; color: #9CA3AF; }
+.odd-dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; margin-top: 16px; }
+.odd-dots i { aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,0.12); }
+.odd-card.flipped .odd-dots i.on { background: #FF7A59; animation: odd-dot 0.35s both; animation-delay: calc(0.5s + var(--i) * 8ms); }
+.odd-card.is-luck.flipped .odd-dots i.on { background: #2DD4BF; }
+@keyframes odd-dot { from { transform: scale(0.2); opacity: 0; } }
+.odd-dots-lab { margin-top: 8px; font-size: 0.74rem; color: #9CA3AF; line-height: 1.35; }
+.odd-note { margin: 14px 0 0; font-size: 0.9rem; line-height: 1.5; color: #D1D5DB; }
+.odd-again { margin-top: auto; align-self: flex-start; background: rgba(255,255,255,0.1); color: #F3F4F6; padding: 9px 16px; font-size: 0.85rem; }
+.odd-back .odd-note { margin-bottom: 16px; }
+.odd-foot { max-width: 75ch; }
+@media (prefers-reduced-motion: reduce) { .odd-inner, .odd-card, .odd-dots i { transition: none !important; animation: none !important; } }

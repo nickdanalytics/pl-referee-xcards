@@ -12,7 +12,8 @@ export default {
     {name: "Referees and clubs", path: "/referees"},
     {name: "How your club is refereed", path: "/clubs"},
     {name: "Referee map: home towns", path: "/map"},
-    {name: "VAR and stoppage time", path: "/var"}
+    {name: "VAR and stoppage time", path: "/var"},
+    {name: "Improbable Premier League stats", path: "/improbable"}
   ],
   root: "src",
   theme: "air",          // light only: the colours were checked against a white background

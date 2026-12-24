@@ -226,7 +226,9 @@ const SHIRTS = [
   {name: "MAP", num: 9, href: "./map", body: "#0E4743", trim: "#ECDDBF", accent: "#FF3A1F", text: "#FBF7EE", graphic: "contours",
    title: "Referee map", blurb: "Where the referees come from, and how they've refereed each club."},
   {name: "VAR", num: 23, href: "./var", body: "#ECDDBF", trim: "#1C2A4E", accent: "#FF3A1F", text: "#1C2A4E", light: true, graphic: "pixels",
-   title: "VAR and stoppage time", blurb: "What VAR changed, and why games got longer in 2023."}
+   title: "VAR and stoppage time", blurb: "What VAR changed, and why games got longer in 2023."},
+  {name: "IMPROBABLE", num: 7, href: "./improbable", body: "#2B2F36", trim: "#ECDDBF", accent: "#FF3A1F", text: "#FBF7EE", graphic: "dots",
+   title: "Improbable Premier League stats", blurb: "A collection of unlikely stats, and whether luck can explain them."}
 ];
 
 // A clean, flat shirt in the style of a real replica: raglan seams, contrast cuffs and side
@@ -259,6 +261,14 @@ function graphic(s, g, trim) {
       out += `<rect x="${c * 9.5}" y="${34 + r * 9.5}" width="7" height="7" rx="1" fill="${trim}" fill-opacity="${(0.26 - r * 0.028).toFixed(3)}"/>`;
     }
     return out + `<rect x="0" y="236" width="240" height="2.4" fill="${a}"/>`;
+  }
+  if (s.graphic === "dots") {    // improbable: a grid of dots like the page's 100 replays, two of them lit
+    let out = "";
+    for (let r = 0; r < 8; r++) for (let c = 0; c < 22; c++) {
+      const lit = (r === 6 && c === 6) || (r === 7 && c === 16);
+      out += `<circle cx="${8 + c * 10.6}" cy="${44 + r * 10.6}" r="2.6" fill="${lit ? a : trim}" fill-opacity="${lit ? 1 : (0.24 - r * 0.026).toFixed(3)}"/>`;
+    }
+    return out;
   }
   return "";
 }

@@ -125,7 +125,7 @@ function card(c, i) {
         <div class="odd-lab">Odds of this happening to ${c.who} by chance</div>
         ${board(odds)}
         ${dots(n)}
-        <p class="odd-any">Odds of any ${c.pool} having a stat this rare: <b style="white-space:nowrap">${oddsText(c.any)}</b></p>
+        <p class="odd-any">Chance of at least one ${c.pool} having a ${/in a row/.test(c.key) ? "run" : "stat"} this rare, by luck alone: <b style="white-space:nowrap">${oddsText(c.any)}</b></p>
         <button class="odd-again">Flip back</button>
       </div>
     </div>

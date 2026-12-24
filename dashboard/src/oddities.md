@@ -49,7 +49,7 @@ const cards = [
 
 <div class="odd-intro">
 
-# The unlikeliest stats of the last twelve seasons
+# Unlikely stats from twelve Premier League seasons
 
 <p class="lede">Every fanbase has a stat that feels like proof. Here are a few of the strangest from twelve Premier League seasons. Tap a card to see how unlikely it really is.</p>
 

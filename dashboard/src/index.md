@@ -228,7 +228,7 @@ const SHIRTS = [
   {name: "VAR", num: 23, href: "./var", body: "#ECDDBF", trim: "#1C2A4E", accent: "#FF3A1F", text: "#1C2A4E", light: true, graphic: "pixels",
    title: "VAR and stoppage time", blurb: "What VAR changed, and why games got longer in 2023."},
   {name: "IMPROBABLE", num: 7, href: "./improbable", body: "#2B2F36", trim: "#ECDDBF", accent: "#FF3A1F", text: "#FBF7EE", graphic: "dots",
-   title: "Improbable Premier League stats", blurb: "A collection of unusual stats, and the odds of each one happening by chance."}
+   title: "Improbable Premier League stats", blurb: "A collection of unusual stats from 2014/15 to 2025/26."}
 ];
 
 // A clean, flat shirt in the style of a real replica: raglan seams, contrast cuffs and side

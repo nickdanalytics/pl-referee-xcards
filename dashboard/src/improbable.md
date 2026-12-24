@@ -3,7 +3,7 @@ title: Improbable Premier League stats
 ---
 
 ```js
-// Improbable Premier League stats: the ten findings, ordered by how rare they are for any club or referee.
+// Improbable Premier League stats: the ten findings, roughly by how rare they are for any club or referee (Moss last: Nick finds it the least interesting).
 // Sources: results/oddities/{extra_collapses, late_goals_referees, pens_droughts, pens_referee_club_pairs,
 // pens_club_counts, bogey_referees, extra_comebacks, one_way_reds}.csv. 5,000 replays each.
 // p = chance luck alone does it to this club/referee; any = chance it happens to at least one of them.
@@ -11,9 +11,9 @@ const cards = [
   {big: "102", key: "points thrown away from winning positions at half time by Southampton", when: "over their 10 seasons, 2014/15 to 2024/25",
    usual: "They led at the break 105 times. A typical side would have dropped about 68 points from those leads.",
    who: "Southampton", p: 0.0016, any: 0.0370, pool: "club"},
-  {big: "8.7 %", key: "of goals in Jon Moss's games came after the 90th minute", when: "216 games, 2014/15 to 2021/22",
-   usual: "About 6 % is normal: 52 late goals where 33 would be expected.",
-   who: "Jon Moss", p: 0.0008, any: 0.0310, pool: "referee"},
+  {big: "58", key: "away games in a row without Spurs winning a penalty", when: "May 2023 to the end of 2025/26",
+   usual: "A typical club wins an away penalty about every 9 games.",
+   who: "Spurs", p: 0.0132, any: 0.8674, pool: "club"},
   {big: "100", key: "home games in a row without Chelsea conceding a penalty", when: "May 2016 to September 2021",
    usual: "A typical club concedes a home penalty about every 9 games.",
    who: "Chelsea", p: 0.0018, any: 0.0228, pool: "club"},
@@ -33,11 +33,11 @@ const cards = [
    usual: "About 1.6 would be normal for those games.",
    who: "Palace with Madley", p: 0.0008, any: 0.2895, pool: "club and referee pairing"},
   {big: "1.71", key: "points a game for Burnley when Martin Atkinson refereed", when: "21 games, 2014/15 to 2021/22",
-   usual: "The betting odds suggested about 0.96.",
+   usual: "The betting odds suggested about 0.96. With other referees, Burnley took about 0.97 a game, right in line with the odds.",
    who: "Burnley with Atkinson", p: 0.0022, any: 0.5389, pool: "club and referee pairing"},
-  {big: "58", key: "away games in a row without Spurs winning a penalty", when: "May 2023 to the end of 2025/26, and still going",
-   usual: "A typical club wins an away penalty about every 9 games.",
-   who: "Spurs", p: 0.0132, any: 0.8674, pool: "club"}
+  {big: "8.7 %", key: "of goals in Jon Moss's games came after the 90th minute", when: "216 games, 2014/15 to 2021/22",
+   usual: "About 6 % is normal: 52 late goals where 33 would be expected.",
+   who: "Jon Moss", p: 0.0008, any: 0.0310, pool: "referee"}
 ];
 // "1 in 625" (nearest 5 above 100); "9 in 10" for likely events
 const oneIn = (p) => { const n = 1 / p; return n < 100 ? Math.round(n) : Math.round(n / 5) * 5; };

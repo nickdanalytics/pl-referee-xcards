@@ -51,7 +51,7 @@ const cards = [
 
 # Improbable Premier League stats
 
-<p class="lede">Strange things that really happened between 2014/15 and 2025/26, and whether luck can explain them. Some are genuinely hard to put down to chance. Others feel like proof but were always going to happen to someone. Tap a card to see which is which.</p>
+<p class="lede">A collection of unlikely stats between 2014/15 and 2025/26, and whether luck can explain them. Some are genuinely hard to put down to chance. Others look unusual for one club, but with 20 clubs in the league, you'd expect someone to end up with one. Tap a card to see which is which.</p>
 
 <p class="odd-how">How we know: a computer replayed all twelve seasons 5,000 times, with every club and referee keeping its normal habits, so only luck changed. Each card shows how often the replays matched the stat, first for that club or referee, then for any of them. Something can be rare for your club and still be normal for the league.</p>
 

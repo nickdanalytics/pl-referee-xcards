@@ -8,36 +8,36 @@ title: Improbable Premier League stats
 // pens_club_counts, bogey_referees, extra_comebacks, one_way_reds}.csv. 5,000 replays each.
 // p = chance luck alone does it to this club/referee; any = chance it happens to at least one of them.
 const cards = [
-  {big: "102", unit: "points", stat: "thrown away from winning positions at half time by Southampton, over their 10 seasons between 2014/15 and 2024/25.",
+  {big: "102", key: "points thrown away from winning positions at half time by Southampton", when: "over their 10 seasons, 2014/15 to 2024/25",
    usual: "They led at the break 105 times. A typical side would have dropped about 68 points from those leads.",
-   who: "Southampton", p: 0.0016, any: 0.0370, pool: "20 clubs in the league", note: "This is a stat about the team, not the referee."},
-  {big: "8.7 %", unit: "of goals", stat: "in Jon Moss's 216 games, from 2014/15 to 2021/22, came after the 90th minute.",
+   who: "Southampton", p: 0.0016, any: 0.0370, pool: "club"},
+  {big: "8.7 %", key: "of goals in Jon Moss's games came after the 90th minute", when: "216 games, 2014/15 to 2021/22",
    usual: "About 6 % is normal: 52 late goals where 33 would be expected.",
-   who: "Jon Moss", p: 0.0008, any: 0.0310, pool: "dozens of referees", note: "More added time, or just more open finishes? The data can't tell."},
-  {big: "100", unit: "home games", stat: "in a row without Chelsea conceding a penalty, from May 2016 to September 2021.",
+   who: "Jon Moss", p: 0.0008, any: 0.0310, pool: "referee"},
+  {big: "100", key: "home games in a row without Chelsea conceding a penalty", when: "May 2016 to September 2021",
    usual: "A typical club concedes a home penalty about every 9 games.",
-   who: "Chelsea", p: 0.0018, any: 0.0228, pool: "20 clubs in the league", note: ""},
-  {big: "19 of 23", unit: "red cards", stat: "shown by Stuart Attwell from 2014/15 to 2025/26 went to the away side.",
-   usual: "That's across his 200 games. League-wide, it's a little over half.",
-   who: "Stuart Attwell", p: 0.0042, any: 0.0770, pool: "dozens of referees", note: ""},
-  {big: "35", unit: "away penalties", stat: "won by Leicester in 190 away games between 2014/15 and 2024/25.",
+   who: "Chelsea", p: 0.0018, any: 0.0228, pool: "club"},
+  {big: "19 of 23", key: "red cards shown by Stuart Attwell went to the away side", when: "200 games, 2014/15 to 2025/26",
+   usual: "League-wide, it's a little over half.",
+   who: "Stuart Attwell", p: 0.0042, any: 0.0770, pool: "referee"},
+  {big: "35", key: "away penalties won by Leicester", when: "190 away games, 2014/15 to 2024/25",
    usual: "About 19 would be normal for those games.",
-   who: "Leicester", p: 0.0012, any: 0.1180, pool: "20 clubs in the league", note: ""},
-  {big: "93", unit: "points", stat: "thrown away from winning positions at half time by Spurs between 2014/15 and 2025/26.",
+   who: "Leicester", p: 0.0012, any: 0.1180, pool: "club"},
+  {big: "93", key: "points thrown away from winning positions at half time by Spurs", when: "2014/15 to 2025/26",
    usual: "They led at the break 174 times, where about 62 points dropped would be normal. They also won 83 from losing positions, where 58 is normal.",
-   who: "Spurs", p: 0.0058, any: 0.1456, pool: "20 clubs in the league", note: ""},
-  {big: "54", unit: "points", stat: "won from losing positions at half time by Wolves between 2018/19 and 2025/26.",
+   who: "Spurs", p: 0.0058, any: 0.1456, pool: "club"},
+  {big: "54", key: "points won from losing positions at half time by Wolves", when: "2018/19 to 2025/26",
    usual: "They trailed at the break 113 times. A typical side would have won about 33 points from those games.",
-   who: "Wolves", p: 0.0064, any: 0.1710, pool: "20 clubs in the league", note: ""},
-  {big: "7", unit: "penalties", stat: "for Crystal Palace in the 19 games Andy Madley refereed between 2014/15 and 2025/26.",
+   who: "Wolves", p: 0.0064, any: 0.1710, pool: "club"},
+  {big: "7", key: "penalties for Crystal Palace in 19 games refereed by Andy Madley", when: "2014/15 to 2025/26",
    usual: "About 1.6 would be normal for those games.",
-   who: "Palace under Madley", p: 0.0008, any: 0.2895, pool: "hundreds of club and referee pairings", note: "Only 19 games, so a couple of penalties either way changes a lot."},
-  {big: "1.71", unit: "points a game", stat: "for Burnley in the 21 games Martin Atkinson refereed between 2014/15 and 2021/22.",
+   who: "Palace with Madley", p: 0.0008, any: 0.2895, pool: "club and referee pairing"},
+  {big: "1.71", key: "points a game for Burnley when Martin Atkinson refereed", when: "21 games, 2014/15 to 2021/22",
    usual: "The betting odds suggested about 0.96.",
-   who: "Burnley under Atkinson", p: 0.0022, any: 0.5389, pool: "hundreds of club and referee pairings", note: ""},
-  {big: "58", unit: "away games", stat: "in a row without Spurs winning a penalty, from May 2023 to the end of 2025/26, and still going.",
+   who: "Burnley with Atkinson", p: 0.0022, any: 0.5389, pool: "club and referee pairing"},
+  {big: "58", key: "away games in a row without Spurs winning a penalty", when: "May 2023 to the end of 2025/26, and still going",
    usual: "A typical club wins an away penalty about every 9 games.",
-   who: "Spurs", p: 0.0132, any: 0.8674, pool: "20 clubs in the league", note: ""}
+   who: "Spurs", p: 0.0132, any: 0.8674, pool: "club"}
 ];
 // "1 in 625" (nearest 5 above 100); "9 in 10" for likely events
 const oneIn = (p) => { const n = 1 / p; return n < 100 ? Math.round(n) : Math.round(n / 5) * 5; };
@@ -56,16 +56,26 @@ const oddsText = (p) => p >= 0.5 ? `${Math.round(p * 10)} in 10` : `1 in ${oneIn
 
 ```js
 function dots(total) {
-  // One dot per chance: 1 in 625 = 625 dots, one of them lit
+  // One dot per chance (1 in 625 = 625 dots). All start lit, then go out until one is left.
   const g = document.createElement("div");
   g.className = "odd-dots";
-  for (let i = 0; i < total; i++) {
-    const d = document.createElement("i");
-    if (i === 0) d.className = "on";
-    else d.style.animationDelay = `${(900 + i * 700 / total).toFixed(1)}ms`;
-    g.append(d);
-  }
+  for (let i = 0; i < total; i++) g.append(document.createElement("i"));
   return g;
+}
+function lightsOut(g, ms = 3200, delay = 500) {
+  const ds = [...g.children], keep = Math.floor(Math.random() * ds.length);
+  ds.forEach((d) => d.className = "lit");
+  const order = ds.filter((_, i) => i !== keep).sort(() => Math.random() - 0.5);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { order.forEach((d) => d.className = ""); ds[keep].className = "last"; return; }
+  let done = 0;
+  const start = performance.now() + delay;
+  const step = (t) => {
+    const k = Math.min(1, Math.max(0, (t - start) / ms));
+    const target = Math.round(order.length * (1 - Math.pow(1 - k, 4)));   // fast at first, slowing to the last few
+    while (done < target) order[done++].className = "";
+    if (k < 1) requestAnimationFrame(step); else ds[keep].className = "last";
+  };
+  requestAnimationFrame(step);
 }
 
 // Split-flap scoreboard: each character sits on its own tile and its digits spin before settling
@@ -106,18 +116,16 @@ function card(c, i) {
   const el = html`<article class="odd-card" style="--n:${i}">
     <div class="odd-inner">
       <div class="odd-face odd-front">
-        <div class="odd-big"><b class="odd-count">${c.big}</b> <span>${c.unit}</span></div>
-        <p class="odd-stat">${c.stat}</p>
+        <h3 class="odd-key"><b class="odd-count">${c.big}</b> ${c.key}</h3>
+        <div class="odd-when">(${c.when})</div>
         <p class="odd-usual">${c.usual}</p>
         <button class="odd-open"><span class="odd-open-t">How unlikely is this?</span><span class="odd-chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
       </div>
       <div class="odd-face odd-back">
-        <div class="odd-lab">Chance of luck alone doing this to ${c.who}</div>
+        <div class="odd-lab">Odds of this happening to ${c.who} by chance</div>
         ${board(odds)}
         ${dots(n)}
-        <div class="odd-dots-lab">${n.toLocaleString("en-GB")} dots, one lit</div>
-        <p class="odd-any">With ${c.pool}, the chance of luck doing this to any one of them: <b style="white-space:nowrap">${oddsText(c.any)}</b>.</p>
-        ${c.note ? html`<p class="odd-note">${c.note}</p>` : ""}
+        <p class="odd-any">Odds of any ${c.pool} having a stat this rare: <b style="white-space:nowrap">${oddsText(c.any)}</b></p>
         <button class="odd-again">Flip back</button>
       </div>
     </div>
@@ -130,7 +138,7 @@ function card(c, i) {
   // Button: the arrow chip floods the button, then the card turns over and the scoreboard spins
   el.querySelector(".odd-open").addEventListener("click", (e) => {
     e.currentTarget.classList.add("go");
-    setTimeout(() => { el.classList.add("flipped"); fit(); flip(el.querySelector(".odd-board"), 350); }, 280);
+    setTimeout(() => { el.classList.add("flipped"); fit(); flip(el.querySelector(".odd-board"), 350); lightsOut(el.querySelector(".odd-dots"), 3200, 600); }, 280);
   });
   el.querySelector(".odd-again").addEventListener("click", () => { el.classList.remove("flipped"); el.querySelector(".odd-open").classList.remove("go"); fit(); });
   return el;

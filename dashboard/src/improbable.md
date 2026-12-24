@@ -1,9 +1,9 @@
 ---
-title: "Oddities: unlikely stats"
+title: Improbable Premier League stats
 ---
 
 ```js
-// DRAFT preview (24 Dec 2026): four sample cards, tap to reveal for Nick to react to. Not in the menu yet.
+// Improbable Premier League stats (draft, 24 Dec 2026): four cards, tap to reveal.
 // Figures: results/oddities/pens_droughts.csv, late_goals_referees.csv, extra_collapses.csv (5,000 simulated
 // league histories each). "this" = chance luck alone does it to this club or referee;
 // "anyone" = chance luck does it to at least one of them (the look-elsewhere check).
@@ -49,9 +49,9 @@ const cards = [
 
 <div class="odd-intro">
 
-# Unlikely stats from twelve Premier League seasons
+# Improbable Premier League stats
 
-<p class="lede">Every fanbase has a stat that feels like proof. Here are a few of the strangest from twelve Premier League seasons. Tap a card to see how unlikely it really is.</p>
+<p class="lede">Strange things that really happened between 2014/15 and 2025/26, and whether luck can explain them. Some are genuinely hard to put down to chance. Others feel like proof but were always going to happen to someone. Tap a card to see which is which.</p>
 
 <p class="odd-how">How we know: a computer replayed all twelve seasons 5,000 times, with every club and referee keeping its normal habits, so only luck changed. Each card shows how often the replays matched the stat, first for that club or referee, then for any of them. Something can be rare for your club and still be normal for the league.</p>
 
@@ -96,8 +96,13 @@ function card(c, i) {
       </div>
     </div>
   </article>`;
-  el.querySelector(".odd-open").addEventListener("click", () => el.classList.add("flipped"));
-  el.querySelector(".odd-again").addEventListener("click", () => el.classList.remove("flipped"));
+  // Each card is as tall as the side showing, and grows or shrinks as it flips
+  const inner = el.querySelector(".odd-inner"), front = el.querySelector(".odd-front"), back = el.querySelector(".odd-back");
+  const fit = () => { inner.style.height = (el.classList.contains("flipped") ? back : front).offsetHeight + "px"; };
+  new ResizeObserver(fit).observe(front);
+  new ResizeObserver(fit).observe(back);
+  el.querySelector(".odd-open").addEventListener("click", () => { el.classList.add("flipped"); fit(); });
+  el.querySelector(".odd-again").addEventListener("click", () => { el.classList.remove("flipped"); fit(); });
   return el;
 }
 

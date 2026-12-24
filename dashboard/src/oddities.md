@@ -9,7 +9,7 @@ title: Odd, or just luck?
 // "anyone" = chance luck does it to at least one of them (the look-elsewhere check).
 const cards = [
   {
-    who: "Chelsea", short: "Chelsea", thisOdds: "1 in 550", anyOdds: "1 in 44", pool: "any club", kind: "club",
+    who: "Chelsea", short: "Chelsea", thisOdds: "1 in 560", anyOdds: "1 in 44", pool: "any club", kind: "club",
     when: "May 2016 to September 2021",
     big: "100", unit: "home games",
     stat: "in a row without conceding a penalty.",
@@ -27,7 +27,7 @@ const cards = [
     verdict: "Odd", note: "Hard to put down to luck. More added time, or just more open games late on? The data can't say which."
   },
   {
-    who: "Southampton", short: "Southampton", thisOdds: "1 in 600", anyOdds: "1 in 27", pool: "any club", kind: "club",
+    who: "Southampton", short: "Southampton", thisOdds: "1 in 625", anyOdds: "1 in 27", pool: "any club", kind: "club",
     when: "10 seasons between 2014/15 and 2024/25",
     big: "102", unit: "points",
     stat: "thrown away from winning positions at half time, in the 105 games they led at the break.",
@@ -36,7 +36,7 @@ const cards = [
     verdict: "Odd", note: "Hard to put down to luck. This one is about the team, not the referee."
   },
   {
-    who: "Tottenham", short: "Spurs", thisOdds: "1 in 75", anyOdds: "9 in 10", pool: "any club", kind: "club",
+    who: "Tottenham", short: "Spurs", thisOdds: "1 in 76", anyOdds: "9 in 10", pool: "any club", kind: "club",
     when: "May 2023 to the end of 2025/26, still going",
     big: "58", unit: "away games",
     stat: "in a row without winning a penalty.",

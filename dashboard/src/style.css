@@ -554,14 +554,20 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .odd-card.is-odd .odd-result b { color: #FF7A59; }
 .odd-card.is-luck .odd-result b { color: #2DD4BF; }
 .odd-lead { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.85rem; font-weight: 600; color: #D1D5DB; }
-.odd-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; align-items: end; }
 .odd-fig { font-family: "Archivo", var(--sans-serif); font-stretch: 112%; font-size: 1.9rem; font-weight: 900; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
 .odd-lab { margin-bottom: 2px; font-size: 0.8rem; line-height: 1.35; color: #9CA3AF; }
-.odd-dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; margin-top: 16px; }
-.odd-dots i { aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,0.12); }
-.odd-card.flipped .odd-dots i.on { background: #FF7A59; animation: odd-dot 0.35s both; animation-delay: calc(0.5s + var(--i) * 8ms); }
-.odd-card.is-luck.flipped .odd-dots i.on { background: #2DD4BF; }
-@keyframes odd-dot { from { transform: scale(0.2); opacity: 0; } }
+.odd-row { margin-top: 14px; }
+.odd-row .odd-fig { margin-bottom: 8px; }
+.odd-dots { display: flex; flex-wrap: wrap; }
+.odd-dots i { border-radius: 50%; background: rgba(255,255,255,0.16); }
+.odd-dots-s { gap: 2px; } .odd-dots-s i { width: 4px; height: 4px; }
+.odd-dots-l { gap: 5px; } .odd-dots-l i { width: 11px; height: 11px; }
+.odd-dots i.on { background: #FF7A59; box-shadow: 0 0 0 2px rgba(255,122,89,0.35); }
+.odd-card.is-luck .odd-dots i.on { background: #2DD4BF; box-shadow: 0 0 0 2px rgba(45,212,191,0.35); }
+.odd-card .odd-dots { opacity: 0; transition: opacity 0.5s 0.45s; }
+.odd-card.flipped .odd-dots { opacity: 1; }
+.odd-card.flipped .odd-dots i.on { animation: odd-pop 0.6s cubic-bezier(.34,1.56,.64,1) 0.8s both; }
+@keyframes odd-pop { from { transform: scale(0); } 60% { transform: scale(1.8); } }
 .odd-dots-lab { margin-top: 8px; font-size: 0.74rem; color: #9CA3AF; line-height: 1.35; }
 .odd-note { margin: 14px 0 0; font-size: 0.9rem; line-height: 1.5; color: #D1D5DB; }
 .odd-again { align-self: flex-start; background: rgba(255,255,255,0.1); color: #F3F4F6; padding: 9px 16px; font-size: 0.85rem; }

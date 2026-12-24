@@ -9,40 +9,40 @@ title: Improbable Premier League stats
 // "anyone" = chance luck does it to at least one of them (the look-elsewhere check).
 const cards = [
   {
-    who: "Chelsea", short: "Chelsea", thisOdds: "1 in 560", anyOdds: "1 in 44", pool: "any of the 20 clubs", kind: "club",
+    who: "Chelsea", thisIn: 560, anyIn: 44, anyLit: 1, short: "Chelsea", thisOdds: "1 in 560", anyOdds: "1 in 44", pool: "any of the 20 clubs", kind: "club",
     when: "May 2016 to September 2021",
     big: "100", unit: "home games",
     stat: "in a row without conceding a penalty.",
     usual: "A typical club concedes a home penalty about every 9 games.",
     anyone: 2,
-    verdict: "Odd", headline: "Rare even across the whole league", note: "Unusual doesn't mean unfair, though: it may simply be how Chelsea defended their box in those years."
+    verdict: "Odd", headline: "Very unlikely to be luck", note: "Unusual doesn't mean unfair, though: it may simply be how Chelsea defended their box in those years."
   },
   {
-    who: "Jon Moss", short: "Jon Moss", thisOdds: "1 in 1,250", anyOdds: "1 in 32", pool: "any referee", kind: "referee",
+    who: "Jon Moss", thisIn: 1250, anyIn: 32, anyLit: 1, short: "Jon Moss", thisOdds: "1 in 1,250", anyOdds: "1 in 32", pool: "any referee", kind: "referee",
     when: "2014/15 to 2021/22, 216 games",
     big: "8.7 %", unit: "of goals",
     stat: "in his games came after the 90th minute, against about 6 % in other games.",
     usual: "That's 52 stoppage-time goals where about 33 would be normal.",
     anyone: 3,
-    verdict: "Odd", headline: "Rare even across all referees", note: "More added time, or just more open games late on? The data can't say which."
+    verdict: "Odd", headline: "Very unlikely to be luck", note: "More added time, or just more open games late on? The data can't say which."
   },
   {
-    who: "Southampton", short: "Southampton", thisOdds: "1 in 625", anyOdds: "1 in 27", pool: "any of the 20 clubs", kind: "club",
+    who: "Southampton", thisIn: 625, anyIn: 27, anyLit: 1, short: "Southampton", thisOdds: "1 in 625", anyOdds: "1 in 27", pool: "any of the 20 clubs", kind: "club",
     when: "10 seasons between 2014/15 and 2024/25",
     big: "102", unit: "points",
     stat: "thrown away from winning positions at half time, in the 105 games they led at the break.",
     usual: "From those same half-time leads, a typical side would drop about 68.",
     anyone: 4,
-    verdict: "Odd", headline: "Rare even across the whole league", note: "This one is about the team, not the referee."
+    verdict: "Odd", headline: "Very unlikely to be luck", note: "This one is about the team, not the referee."
   },
   {
-    who: "Tottenham", short: "Spurs", thisOdds: "1 in 76", anyOdds: "9 in 10", pool: "any of the 20 clubs", kind: "club",
+    who: "Tottenham", thisIn: 76, anyIn: 10, anyLit: 9, short: "Spurs", thisOdds: "1 in 76", anyOdds: "9 in 10", pool: "any of the 20 clubs", kind: "club",
     when: "May 2023 to the end of 2025/26, still going",
     big: "58", unit: "away games",
     stat: "in a row without winning a penalty.",
     usual: "A typical club wins an away penalty about every 9 games.",
     anyone: 87,
-    verdict: "Just luck", headline: "Rare for Spurs, not for the league", note: "In most replays, some club suffers a drought this long at some point. Someone was always going to have it."
+    verdict: "Just luck", headline: "Unlucky, but someone was due", note: "Rare for Spurs, but in nine replays out of ten, some club has a drought this long at some point."
   }
 ];
 ```
@@ -58,17 +58,16 @@ const cards = [
 </div>
 
 ```js
-function dots(pct) {
-  // 100 dots, one per simulated league history; filled = luck produced it for someone
-  const s = document.createElement("div");
-  s.className = "odd-dots";
-  for (let i = 0; i < 100; i++) {
+function dots(total, lit, size) {
+  // One dot per chance: e.g. 1 in 560 = 560 dots with one lit
+  const g = document.createElement("div");
+  g.className = `odd-dots odd-dots-${size}`;
+  for (let i = 0; i < total; i++) {
     const d = document.createElement("i");
-    if (i < pct) d.className = "on";
-    d.style.setProperty("--i", i);
-    s.append(d);
+    if (i < lit) d.className = "on";
+    g.append(d);
   }
-  return s;
+  return g;
 }
 
 function card(c, i) {
@@ -85,12 +84,14 @@ function card(c, i) {
         <div class="odd-eyebrow">${c.who}</div>
         <div class="odd-result"><b>${c.headline}</b></div>
         <div class="odd-lead">How likely by luck alone?</div>
-        <div class="odd-figs">
-          <div><div class="odd-lab">For ${c.short}</div><div class="odd-fig">${c.thisOdds}</div></div>
-          <div><div class="odd-lab">For ${c.pool}</div><div class="odd-fig">${c.anyOdds}</div></div>
+        <div class="odd-row">
+          <div class="odd-lab">For ${c.short}</div><div class="odd-fig">${c.thisOdds}</div>
+          ${dots(c.thisIn, 1, "s")}
         </div>
-        ${dots(c.anyone)}
-        <div class="odd-dots-lab">For ${c.pool}: ${c.anyone} in every 100 replays</div>
+        <div class="odd-row">
+          <div class="odd-lab">For ${c.pool}</div><div class="odd-fig">${c.anyOdds}</div>
+          ${dots(c.anyIn, c.anyLit, "l")}
+        </div>
         <p class="odd-note">${c.note}</p>
         <button class="odd-again">Flip back</button>
       </div>

@@ -561,7 +561,6 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .odd-dots { display: flex; flex-wrap: wrap; }
 .odd-dots i { border-radius: 50%; background: rgba(255,255,255,0.16); }
 .odd-dots-s { gap: 2px; } .odd-dots-s i { width: 4px; height: 4px; }
-.odd-dots-l { gap: 5px; } .odd-dots-l i { width: 11px; height: 11px; }
 .odd-dots i.on { background: #FF7A59; box-shadow: 0 0 0 2px rgba(255,122,89,0.35); }
 .odd-card.is-luck .odd-dots i.on { background: #2DD4BF; box-shadow: 0 0 0 2px rgba(45,212,191,0.35); }
 .odd-card .odd-dots { opacity: 0; transition: opacity 0.5s 0.45s; }

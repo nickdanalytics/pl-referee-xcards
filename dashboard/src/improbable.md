@@ -90,7 +90,6 @@ function card(c, i) {
         </div>
         <div class="odd-row">
           <div class="odd-lab">For ${c.pool}</div><div class="odd-fig">${c.anyOdds}</div>
-          ${dots(c.anyIn, c.anyLit, "l")}
         </div>
         <p class="odd-note">${c.note}</p>
         <button class="odd-again">Flip back</button>

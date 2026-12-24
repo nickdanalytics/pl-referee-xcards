@@ -119,7 +119,7 @@ function card(c, i) {
         <h3 class="odd-key"><b class="odd-count${c.big.length > 5 ? " long" : ""}">${c.big}</b> ${c.key}</h3>
         <div class="odd-when">(${c.when})</div>
         <p class="odd-usual">${c.usual}</p>
-        <button class="odd-open"><span class="odd-open-t">How unlikely is this?</span><span class="odd-chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <button class="odd-open"><span class="odd-open-t">What are the odds?</span><span class="odd-chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
       </div>
       <div class="odd-face odd-back">
         <div class="odd-lab">Odds of this happening to ${c.who} by chance</div>

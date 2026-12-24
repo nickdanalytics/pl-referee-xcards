@@ -3,41 +3,47 @@ title: Improbable Premier League stats
 ---
 
 ```js
-// Improbable Premier League stats: the ten findings, roughly by how rare they are for any club or referee (Moss last: Nick finds it the least interesting).
+// Improbable Premier League stats: nine findings (Nick dropped Jon Moss's late goals).
 // Sources: results/oddities/{extra_collapses, late_goals_referees, pens_droughts, pens_referee_club_pairs,
 // pens_club_counts, bogey_referees, extra_comebacks, one_way_reds}.csv. 5,000 replays each.
 // p = chance luck alone does it to this club/referee; any = chance it happens to at least one of them.
 const cards = [
   {big: "100", key: "home games in a row without Chelsea conceding a penalty", when: "May 2016 to September 2021",
    usual: "A typical club concedes a home penalty about every 9 games.",
+   ctx: "The UK went through three prime ministers in that time, and Chelsea won the league and the Champions League.",
    who: "Chelsea", p: 0.0018, any: 0.0228, pool: "club"},
   {big: "58", key: "away games in a row without Spurs winning a penalty", when: "May 2023 to the end of 2025/26",
    usual: "A typical club wins an away penalty about every 9 games.",
+   ctx: "Spurs went through four managers and won their first trophy in 17 years, the 2025 Europa League, in the middle of it.",
    who: "Spurs", p: 0.0132, any: 0.8674, pool: "club"},
   {big: "102", key: "points thrown away from winning positions at half time by Southampton", when: "over their 10 seasons, 2014/15 to 2024/25",
    usual: "They led at the break 105 times. Given those scores and the betting odds, about 68 dropped points would be expected.",
+   ctx: "That's more points than Man City's record 100-point season.",
    who: "Southampton", p: 0.0016, any: 0.0370, pool: "club"},
   {big: "19 of 23", key: "red cards shown by Stuart Attwell went to the away side", when: "200 games, 2014/15 to 2025/26",
    usual: "League-wide, it's a little over half.",
+   ctx: "He sent off four home players in twelve seasons, about one every three years.",
    who: "Stuart Attwell", p: 0.0042, any: 0.0770, pool: "referee"},
   {big: "35", key: "away penalties won by Leicester", when: "190 away games, 2014/15 to 2024/25",
    usual: "About 19 would be normal for those games.",
+   ctx: "A penalty about every five away games, when you'd expect one every ten.",
    who: "Leicester", p: 0.0012, any: 0.1180, pool: "club"},
   {big: "93", key: "points thrown away from winning positions at half time by Spurs", when: "2014/15 to 2025/26",
    usual: "They led at the break 174 times. Given those scores and the betting odds, about 62 dropped points would be expected. They also won 83 from losing positions, where about 58 would be expected.",
+   ctx: "That's more than their best ever Premier League season (86 in 2016/17).",
    who: "Spurs", p: 0.0058, any: 0.1456, pool: "club"},
   {big: "54", key: "points won from losing positions at half time by Wolves", when: "2018/19 to 2025/26",
    usual: "They trailed at the break 113 times. Given those scores and the betting odds, about 33 points would be expected.",
+   ctx: "That's more than they managed in any whole season from 2020/21 on.",
    who: "Wolves", p: 0.0064, any: 0.1710, pool: "club"},
   {big: "7", key: "penalties for Crystal Palace in 19 games refereed by Andy Madley", when: "2014/15 to 2025/26",
    usual: "About 1.6 would be normal for those games.",
+   ctx: "Palace got a penalty about every three games with him, against one every twelve normally.",
    who: "Palace with Madley", p: 0.0008, any: 0.2895, pool: "club and referee pairing"},
   {big: "1.71", key: "points a game for Burnley when Martin Atkinson refereed", when: "21 games, 2014/15 to 2021/22",
    usual: "The betting odds suggested about 0.96. With other referees, Burnley took about 0.97 a game, right in line with the odds.",
-   who: "Burnley with Atkinson", p: 0.0022, any: 0.5389, pool: "club and referee pairing"},
-  {big: "8.7 %", key: "of goals in Jon Moss's games came after the 90th minute", when: "216 games, 2014/15 to 2021/22",
-   usual: "About 6 % is normal: 52 late goals where 33 would be expected.",
-   who: "Jon Moss", p: 0.0008, any: 0.0310, pool: "referee"}
+   ctx: "1.71 a game is a 65-point season, more than Burnley's best Premier League season (54 in 2017/18).",
+   who: "Burnley with Atkinson", p: 0.0022, any: 0.5389, pool: "club and referee pairing"}
 ];
 // "1 in 625" (nearest 5 above 100); "9 in 10" for likely events
 const oneIn = (p) => { const n = 1 / p; return n < 100 ? Math.round(n) : Math.round(n / 5) * 5; };
@@ -48,9 +54,9 @@ const oddsText = (p) => p >= 0.5 ? `${Math.round(p * 10)} in 10` : `1 in ${oneIn
 
 # Improbable Premier League stats
 
-<p class="lede">A collection of unlikely stats between 2014/15 and 2025/26, and whether luck can explain them. Some are genuinely hard to put down to chance. Others look unusual for one club, but with 20 clubs in the league, you'd expect someone to end up with one. Tap a card to see which is which.</p>
+<p class="lede">A collection of unlikely stats between 2014/15 and 2025/26, and how unlikely they really were. Tap a card to see the odds.</p>
 
-<p class="odd-how">How we know: a computer replayed all twelve seasons 5,000 times, with every club and referee keeping its normal habits, so only luck changed. Each card shows how often the replays matched the stat, first for that club or referee, then for any of them. Something can be rare for your club and still be normal for the league.</p>
+<p class="odd-how">How we know: a computer replayed all twelve seasons 5,000 times, with every club and referee keeping its normal habits, so only luck changed. The odds on each card are how often the replays matched the stat.</p>
 
 </div>
 
@@ -125,7 +131,7 @@ function card(c, i) {
         <div class="odd-lab">Odds of this happening to ${c.who} by chance</div>
         ${board(odds)}
         ${dots(n)}
-        <p class="odd-any">Chance of at least one ${c.pool} having a ${/in a row/.test(c.key) ? "run" : "stat"} this rare, by luck alone: <b style="white-space:nowrap">${oddsText(c.any)}</b></p>
+        <p class="odd-any">${c.ctx}</p>
         <button class="odd-again">Flip back</button>
       </div>
     </div>
@@ -185,4 +191,4 @@ setTimeout(reveal, 400);
 invalidation.then(() => removeEventListener("scroll", reveal));
 ```
 
-<p class="small odd-foot">Why two numbers? The first is luck doing it to that particular club or referee. The second counts replays where any club or referee ended up with something this unusual, which matters because with 20 clubs and dozens of referees, something unusual is bound to happen to someone. We checked 2,331 stats in total. About 23 of those would look rarer than 1 in 100 by luck alone, and 31 did. None of this points to bias: it shows what's genuinely strange, and what only feels it.</p>
+<p class="small odd-foot">We checked 2,331 stats in total. About 23 of those would look rarer than 1 in 100 by luck alone, and 31 did. So a few long shots like these were always going to turn up somewhere, and none of this points to bias.</p>

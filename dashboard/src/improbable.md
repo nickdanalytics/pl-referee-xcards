@@ -65,6 +65,7 @@ function dots(total, lit, size) {
   for (let i = 0; i < total; i++) {
     const d = document.createElement("i");
     if (i < lit) d.className = "on";
+    if (i >= lit) d.style.animationDelay = `${(350 + i * 700 / total).toFixed(1)}ms`;   // a wave across the grid, after the turn
     g.append(d);
   }
   return g;
@@ -75,17 +76,17 @@ function card(c, i) {
     <div class="odd-inner">
       <div class="odd-face odd-front">
         <div class="odd-eyebrow">${c.who}<span>${c.when}</span></div>
-        <div class="odd-big">${c.big} <span>${c.unit}</span></div>
+        <div class="odd-big"><b class="odd-count">${c.big}</b> <span>${c.unit}</span></div>
         <p class="odd-stat">${c.stat}</p>
         <p class="odd-usual">${c.usual}</p>
-        <button class="odd-open">How unlikely is this? <span aria-hidden="true">→</span></button>
+        <button class="odd-open"><span class="odd-open-t">How unlikely is this?</span><span class="odd-chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
       </div>
       <div class="odd-face odd-back">
         <div class="odd-eyebrow">${c.who}</div>
         <div class="odd-result"><b>${c.headline}</b></div>
         <div class="odd-lead">How likely by luck alone?</div>
         <div class="odd-row">
-          <div class="odd-lab">For ${c.short}</div><div class="odd-fig">${c.thisOdds}</div>
+          <div class="odd-lab">For ${c.short}</div><div class="odd-fig odd-odds">${c.thisOdds}</div>
           ${dots(c.thisIn, 1, "s")}
         </div>
         <div class="odd-row">
@@ -101,12 +102,54 @@ function card(c, i) {
   const fit = () => { inner.style.height = (el.classList.contains("flipped") ? back : front).offsetHeight + "px"; };
   new ResizeObserver(fit).observe(front);
   new ResizeObserver(fit).observe(back);
-  el.querySelector(".odd-open").addEventListener("click", () => { el.classList.add("flipped"); fit(); });
-  el.querySelector(".odd-again").addEventListener("click", () => { el.classList.remove("flipped"); fit(); });
+  // Button: the arrow chip floods the button, then the card turns over
+  el.querySelector(".odd-open").addEventListener("click", (e) => {
+    e.currentTarget.classList.add("go");
+    setTimeout(() => { el.classList.add("flipped"); fit(); countUp(el.querySelector(".odd-odds"), 900, 350); }, 280);
+  });
+  el.querySelector(".odd-again").addEventListener("click", () => { el.classList.remove("flipped"); el.querySelector(".odd-open").classList.remove("go"); fit(); });
   return el;
 }
 
-display(html`<div class="odd-grid">${cards.map(card)}</div>`);
+// Count the number inside a piece of text up from zero, keeping its format ("8.7 %", "1 in 1,250")
+function countUp(node, ms = 900, delay = 0) {
+  const text = node.dataset.text ?? (node.dataset.text = node.textContent);
+  const m = text.match(/[\d,]+(\.\d+)?(?!.*\d)/);   // the last number in the text
+  if (!m || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const end = +m[0].replace(/,/g, ""), dp = (m[1] ?? "").length - (m[1] ? 1 : 0);
+  const start = performance.now() + delay;
+  const fmt = (v) => text.slice(0, m.index) + v.toLocaleString("en-GB", {minimumFractionDigits: dp, maximumFractionDigits: dp}) + text.slice(m.index + m[0].length);
+  node.textContent = fmt(0);
+  const step = (t) => {
+    const k = Math.min(1, Math.max(0, (t - start) / ms)), e = 1 - Math.pow(1 - k, 3);
+    node.textContent = fmt(dp ? end * e : Math.round(end * e));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const grid = html`<div class="odd-grid">${cards.map(card)}</div>`;
+display(grid);
+
+// Reveal each card as it scrolls into view, and count its big number up. Checked on scroll
+// rather than with IntersectionObserver, which some phones only fire after a touch.
+const pending = new Set(grid.querySelectorAll(".odd-card"));
+function reveal() {
+  let n = 0;
+  for (const el of pending) {
+    if (el.getBoundingClientRect().top < innerHeight * 0.9) {
+      el.style.setProperty("--n", n++);
+      el.classList.add("in");
+      countUp(el.querySelector(".odd-count"), 1000, 150 + (n - 1) * 90);
+      pending.delete(el);
+    }
+  }
+  if (!pending.size) removeEventListener("scroll", reveal);
+}
+addEventListener("scroll", reveal, {passive: true});
+requestAnimationFrame(reveal);
+setTimeout(reveal, 400);
+invalidation.then(() => removeEventListener("scroll", reveal));
 ```
 
 <p class="small odd-foot">Why two numbers? The first is luck doing it to that particular club or referee. The second counts replays where any club or referee ended up with something this unusual, which matters because with 20 clubs and dozens of referees, something unusual is bound to happen to someone. We checked 2,331 stats in total. About 23 of those would look rarer than 1 in 100 by luck alone, and 31 did. None of this points to bias: it shows what's genuinely strange, and what only feels it.</p>

@@ -8,15 +8,15 @@ title: Improbable Premier League stats
 // pens_club_counts, bogey_referees, extra_comebacks, one_way_reds}.csv. 5,000 replays each.
 // p = chance luck alone does it to this club/referee; any = chance it happens to at least one of them.
 const cards = [
-  {big: "102", key: "points thrown away from winning positions at half time by Southampton", when: "over their 10 seasons, 2014/15 to 2024/25",
-   usual: "They led at the break 105 times. A typical side would have dropped about 68 points from those leads.",
-   who: "Southampton", p: 0.0016, any: 0.0370, pool: "club"},
-  {big: "58", key: "away games in a row without Spurs winning a penalty", when: "May 2023 to the end of 2025/26",
-   usual: "A typical club wins an away penalty about every 9 games.",
-   who: "Spurs", p: 0.0132, any: 0.8674, pool: "club"},
   {big: "100", key: "home games in a row without Chelsea conceding a penalty", when: "May 2016 to September 2021",
    usual: "A typical club concedes a home penalty about every 9 games.",
    who: "Chelsea", p: 0.0018, any: 0.0228, pool: "club"},
+  {big: "58", key: "away games in a row without Spurs winning a penalty", when: "May 2023 to the end of 2025/26",
+   usual: "A typical club wins an away penalty about every 9 games.",
+   who: "Spurs", p: 0.0132, any: 0.8674, pool: "club"},
+  {big: "102", key: "points thrown away from winning positions at half time by Southampton", when: "over their 10 seasons, 2014/15 to 2024/25",
+   usual: "They led at the break 105 times. Given those scores and the betting odds, about 68 dropped points would be expected.",
+   who: "Southampton", p: 0.0016, any: 0.0370, pool: "club"},
   {big: "19 of 23", key: "red cards shown by Stuart Attwell went to the away side", when: "200 games, 2014/15 to 2025/26",
    usual: "League-wide, it's a little over half.",
    who: "Stuart Attwell", p: 0.0042, any: 0.0770, pool: "referee"},
@@ -24,10 +24,10 @@ const cards = [
    usual: "About 19 would be normal for those games.",
    who: "Leicester", p: 0.0012, any: 0.1180, pool: "club"},
   {big: "93", key: "points thrown away from winning positions at half time by Spurs", when: "2014/15 to 2025/26",
-   usual: "They led at the break 174 times, where about 62 points dropped would be normal. They also won 83 from losing positions, where 58 is normal.",
+   usual: "They led at the break 174 times. Given those scores and the betting odds, about 62 dropped points would be expected. They also won 83 from losing positions, where about 58 would be expected.",
    who: "Spurs", p: 0.0058, any: 0.1456, pool: "club"},
   {big: "54", key: "points won from losing positions at half time by Wolves", when: "2018/19 to 2025/26",
-   usual: "They trailed at the break 113 times. A typical side would have won about 33 points from those games.",
+   usual: "They trailed at the break 113 times. Given those scores and the betting odds, about 33 points would be expected.",
    who: "Wolves", p: 0.0064, any: 0.1710, pool: "club"},
   {big: "7", key: "penalties for Crystal Palace in 19 games refereed by Andy Madley", when: "2014/15 to 2025/26",
    usual: "About 1.6 would be normal for those games.",
@@ -116,10 +116,10 @@ function card(c, i) {
   const el = html`<article class="odd-card" style="--n:${i}">
     <div class="odd-inner">
       <div class="odd-face odd-front">
-        <h3 class="odd-key"><b class="odd-count">${c.big}</b> ${c.key}</h3>
+        <h3 class="odd-key"><b class="odd-count${c.big.length > 5 ? " long" : ""}">${c.big}</b> ${c.key}</h3>
         <div class="odd-when">(${c.when})</div>
         <p class="odd-usual">${c.usual}</p>
-        <button class="odd-open"><span class="odd-open-t">How unlikely is this?</span><span class="odd-chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+        <button class="odd-open"><span class="odd-open-t">What are the odds?</span><span class="odd-chip" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
       </div>
       <div class="odd-face odd-back">
         <div class="odd-lab">Odds of this happening to ${c.who} by chance</div>

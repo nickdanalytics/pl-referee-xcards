@@ -651,3 +651,4 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .odd-card.flipped .odd-dots i { animation: none; }
 .odd-back .odd-lab { margin-bottom: 2px; }
 .odd-back p.odd-any { border-top: 1px solid rgba(255,255,255,0.1); }
+.odd-key .odd-count.long { font-size: clamp(2.5rem, 5.6vw, 3rem); }

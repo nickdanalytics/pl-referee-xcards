@@ -6,7 +6,7 @@ Are Premier League referees biased? Rather than counting cards, this project com
 
 [![The dashboard home page: a tactics board showing how the project was built, step by step](https://nickdanalytics.github.io/pl-referee-xcards/readme-hero.png)](https://nickdanalytics.github.io/pl-referee-xcards/)
 
-**[Explore the interactive dashboard](https://nickdanalytics.github.io/pl-referee-xcards/)** (referees, a pick-your-club page ranking current referees against your club, a referee map, and VAR and stoppage time).
+**[Explore the interactive dashboard](https://nickdanalytics.github.io/pl-referee-xcards/)** (referees, a pick-your-club page ranking current referees against your club, a referee map, VAR and stoppage time, and a page of improbable Premier League stats).
 
 ## Key findings
 
@@ -90,7 +90,7 @@ Each stage is finished completely, then reviewed, before the next begins.
 | **1. Core** | All 20 clubs; Football-Data CSVs incl. odds; Alteryx ETL; Python schema check and QA script; xCards; bias analysis (count models, mixed effects, Benjamini-Hochberg); one Tableau dashboard | **Complete** ([dashboard](https://public.tableau.com/app/profile/nicholas.dartford/viz/PremierLeagueRefereeBias/RefereeBiasDashboard)) |
 | 2. VAR | Interrupted time series on reds, yellows and home advantage across the three periods | **Complete** ([findings](docs/var_findings.md); monthly table also built in [KNIME](knime/)) |
 | 3. Machine learning | Random Forest and gradient boosting vs xCards and a Poisson model, four-season walk-forward test, card-fest and red-card probabilities, match explanations | **Complete** ([findings](docs/rf_findings.md)) |
-| Oddities hunt | Shareable "weird stats" (droughts, bogey refs, one-sided refs, late goals), each tested against luck with 5,000 simulated histories; ESPN penalties and goal minutes | **Complete** ([findings](docs/oddities_findings.md)) |
+| Oddities hunt | Shareable "weird stats" (droughts, bogey refs, one-sided refs, late goals), each tested against luck with 5,000 simulated histories; ESPN penalties and goal minutes | **Complete** ([findings](docs/oddities_findings.md); [improbable stats page](https://nickdanalytics.github.io/pl-referee-xcards/improbable)) |
 | 4. Extensions | "What did VAR really change?" (penalties, straight reds vs second yellows, stoppage time, late goals, time per VAR review, Opta ball in play) from ESPN's feed; Key Match Incidents panel check; Linear Regression vs Random Forest; recent-form xCards; second dashboard (Observable Framework on GitHub Pages). FBref was dropped: it lost its Opta data in 2026 | **Complete** ([findings](docs/stage4_findings.md); [dashboard](https://nickdanalytics.github.io/pl-referee-xcards/)) |
 
 ## What's already known
@@ -145,6 +145,8 @@ Full write-up: [`docs/rf_findings.md`](docs/rf_findings.md). Could a Random Fore
 ## Oddities hunt
 
 Full write-up: [`docs/oddities_findings.md`](docs/oddities_findings.md). Fans love a weird stat. This stage hunted for the most extreme ones (red-card and penalty droughts, bogey referees, one-sided referees, late-goal magnets) and replayed every season 5,000 times in a world where nothing odd happens, to see whether luck alone would throw up something as strange *for some club or referee*.
+
+The pick of them are on the dashboard's **[Improbable Premier League stats](https://nickdanalytics.github.io/pl-referee-xcards/improbable)** page: tap a card to see the odds of it happening by chance.
 
 - **Two oddities survived.** Chelsea went **100 home league games without conceding a penalty** (May 2016 to September 2021); luck does that to any club only about 2 % of the time, even allowing for how good they were. And **Jon Moss's games produced late goals unusually often** (8.7 % of goals after the 90th minute, against a league average of about 6 %); that happens to some referee by luck about 3 % of the time.
 - **Everything else is luck.** Stuart Attwell giving 19 of his 23 reds to away sides, Burnley going 119 games without a red, Southampton taking 0.53 points a game under Graham Scott, Spurs' 58 away games (and counting) without a penalty: odd for them, but over twelve seasons some club or referee does something like it most of the time.

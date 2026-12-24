@@ -534,7 +534,8 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .odd-big span { font-size: 1.15rem; font-weight: 700; font-stretch: 100%; letter-spacing: -0.01em; color: #4B5563; }
 .odd-stat { margin: 10px 0 0; font-size: 1.05rem; line-height: 1.45; font-weight: 600; }
 .odd-usual { margin: 8px 0 0; color: #6B7280; font-size: 0.92rem; line-height: 1.45; }
-.odd-ask { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; padding-top: 22px; }
+.odd-q { margin-top: auto; padding-top: 22px; font-size: 0.85rem; font-weight: 700; color: #6B7280; text-align: center; }
+.odd-ask { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 10px; }
 .odd-ask button, .odd-again { font: inherit; font-weight: 700; font-size: 0.98rem; border-radius: 999px; padding: 12px 14px; cursor: pointer; border: 0;
   transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), box-shadow 0.25s, background 0.2s; -webkit-tap-highlight-color: transparent; }
 .odd-ask button { background: #F1F3F6; color: #1F2937; }

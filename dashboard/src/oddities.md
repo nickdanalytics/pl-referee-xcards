@@ -9,7 +9,7 @@ title: Odd, or just luck?
 // "anyone" = chance luck does it to at least one of them (the look-elsewhere check).
 const cards = [
   {
-    who: "Chelsea", short: "Chelsea", thisOdds: "1 in 560", anyOdds: "1 in 44", pool: "any club", kind: "club",
+    who: "Chelsea", short: "Chelsea", thisOdds: "1 in 560", anyOdds: "1 in 44", pool: "any of the 20 clubs", kind: "club",
     when: "May 2016 to September 2021",
     big: "100", unit: "home games",
     stat: "in a row without conceding a penalty.",
@@ -27,7 +27,7 @@ const cards = [
     verdict: "Odd", note: "Hard to put down to luck. More added time, or just more open games late on? The data can't say which."
   },
   {
-    who: "Southampton", short: "Southampton", thisOdds: "1 in 625", anyOdds: "1 in 27", pool: "any club", kind: "club",
+    who: "Southampton", short: "Southampton", thisOdds: "1 in 625", anyOdds: "1 in 27", pool: "any of the 20 clubs", kind: "club",
     when: "10 seasons between 2014/15 and 2024/25",
     big: "102", unit: "points",
     stat: "thrown away from winning positions at half time, in the 105 games they led at the break.",
@@ -36,7 +36,7 @@ const cards = [
     verdict: "Odd", note: "Hard to put down to luck. This one is about the team, not the referee."
   },
   {
-    who: "Tottenham", short: "Spurs", thisOdds: "1 in 76", anyOdds: "9 in 10", pool: "any club", kind: "club",
+    who: "Tottenham", short: "Spurs", thisOdds: "1 in 76", anyOdds: "9 in 10", pool: "any of the 20 clubs", kind: "club",
     when: "May 2023 to the end of 2025/26, still going",
     big: "58", unit: "away games",
     stat: "in a row without winning a penalty.",
@@ -51,9 +51,9 @@ const cards = [
 
 # Odd, or just luck?
 
-<p class="lede">Every fanbase has a stat that feels like proof. Here are a few of the strangest in twelve seasons of data. Make your call on each one, then flip it.</p>
+<p class="lede">Every fanbase has a stat that feels like proof. Here are a few of the strangest from twelve seasons. For each one, you decide: is it too extreme to be chance, or the kind of thing luck throws up anyway?</p>
 
-<p class="odd-how">How we tell: a computer replayed all twelve seasons 5,000 times. Every club and referee kept its normal habits, so the only thing changing was luck. Each card shows how often the replays came up with the same thing.</p>
+<p class="odd-how">How we know: a computer replayed all twelve seasons 5,000 times, with every club and referee keeping its normal habits, so only luck changed. Flip a card to see how often the replays matched the stat, first for that club or referee, then for any of them. Something can be rare for your club and still be normal for the league.</p>
 
 </div>
 
@@ -79,6 +79,7 @@ function card(c, i) {
         <div class="odd-big">${c.big} <span>${c.unit}</span></div>
         <p class="odd-stat">${c.stat}</p>
         <p class="odd-usual">${c.usual}</p>
+        <div class="odd-q">Too extreme to be chance?</div>
         <div class="odd-ask">
           <button data-pick="Odd">Odd</button>
           <button data-pick="Just luck">Just luck</button>
@@ -93,7 +94,7 @@ function card(c, i) {
           <div><div class="odd-lab">For ${c.pool}</div><div class="odd-fig">${c.anyOdds}</div></div>
         </div>
         ${dots(c.anyone)}
-        <div class="odd-dots-lab">${c.pool[0].toUpperCase() + c.pool.slice(1)}: ${c.anyone} in every 100 replays</div>
+        <div class="odd-dots-lab">For ${c.pool}: ${c.anyone} in every 100 replays</div>
         <p class="odd-note">${c.note}</p>
         <button class="odd-again">Flip back</button>
       </div>

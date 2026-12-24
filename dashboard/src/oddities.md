@@ -1,5 +1,5 @@
 ---
-title: Strange but true
+title: "Oddities: unlikely stats"
 ---
 
 ```js
@@ -49,7 +49,7 @@ const cards = [
 
 <div class="odd-intro">
 
-# Strange but true
+# The unlikeliest stats of the last twelve seasons
 
 <p class="lede">Every fanbase has a stat that feels like proof. Here are a few of the strangest from twelve Premier League seasons. Tap a card to see how unlikely it really is.</p>
 

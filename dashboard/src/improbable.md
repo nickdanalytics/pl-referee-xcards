@@ -15,7 +15,7 @@ const cards = [
     stat: "in a row without conceding a penalty.",
     usual: "A typical club concedes a home penalty about every 9 games.",
     anyone: 2,
-    verdict: "Odd", headline: "Very unlikely to be luck", note: "Unusual doesn't mean unfair, though: it may simply be how Chelsea defended their box in those years."
+    verdict: "Odd", headline: "Luck rarely does this", note: "Unusual doesn't mean unfair, though: it may simply be how Chelsea defended their box in those years."
   },
   {
     who: "Jon Moss", thisIn: 1250, anyIn: 32, anyLit: 1, short: "Jon Moss", thisOdds: "1 in 1,250", anyOdds: "1 in 32", pool: "any referee", kind: "referee",
@@ -24,7 +24,7 @@ const cards = [
     stat: "in his games came after the 90th minute, against about 6 % in other games.",
     usual: "That's 52 stoppage-time goals where about 33 would be normal.",
     anyone: 3,
-    verdict: "Odd", headline: "Very unlikely to be luck", note: "More added time, or just more open games late on? The data can't say which."
+    verdict: "Odd", headline: "Luck rarely does this", note: "More added time, or just more open games late on? The data can't say which."
   },
   {
     who: "Southampton", thisIn: 625, anyIn: 27, anyLit: 1, short: "Southampton", thisOdds: "1 in 625", anyOdds: "1 in 27", pool: "any of the 20 clubs", kind: "club",
@@ -33,7 +33,7 @@ const cards = [
     stat: "thrown away from winning positions at half time, in the 105 games they led at the break.",
     usual: "From those same half-time leads, a typical side would drop about 68.",
     anyone: 4,
-    verdict: "Odd", headline: "Very unlikely to be luck", note: "This one is about the team, not the referee."
+    verdict: "Odd", headline: "Luck rarely does this", note: "This one is about the team, not the referee."
   },
   {
     who: "Tottenham", thisIn: 76, anyIn: 10, anyLit: 9, short: "Spurs", thisOdds: "1 in 76", anyOdds: "9 in 10", pool: "any of the 20 clubs", kind: "club",
@@ -42,7 +42,7 @@ const cards = [
     stat: "in a row without winning a penalty.",
     usual: "A typical club wins an away penalty about every 9 games.",
     anyone: 87,
-    verdict: "Just luck", headline: "Unlucky, but someone was due", note: "Rare for Spurs, but in nine replays out of ten, some club has a drought this long at some point."
+    verdict: "Just luck", headline: "Rare for Spurs, but likely to happen to someone", note: "Rare for Spurs, but in nine replays out of ten, some club has a drought this long at some point."
   }
 ];
 ```

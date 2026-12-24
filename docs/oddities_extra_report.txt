@@ -1,0 +1,245 @@
+ODDITIES HUNT, PART 3 (new scans + everything ranked by rarity for the club/ref)
+Survives = Chance_anyone < 5%.
+
+6a. CARD-FREE MATCHES BY SEASON
+ Season  Matches  Card_Free  Card_Free_Share
+2014/15      380         11             0.03
+2015/16      380         22             0.06
+2016/17      380         16             0.04
+2017/18      380         31             0.08
+2018/19      380         25             0.07
+2019/20      380         14             0.04
+2020/21      380         27             0.07
+2021/22      380         21             0.06
+2022/23      380         17             0.04
+2023/24      380          7             0.02
+2024/25      380         15             0.04
+2025/26      380         14             0.04
+    Longest run of consecutive league matches that all had a card: 141 (run at the end of the data: 48)
+
+6b. REFEREES' CARD-FREE MATCHES vs EXPECTED
+    Most:
+  Referee  Games  Card_Free  Expected_Card_Free Chance_this_one Chance_anyone
+L Probert     36          7                2.15            0.6%          5.5%
+ A Madley    133         13                5.80            0.7%         10.9%
+  M Jones     58          6                3.09           12.8%         93.5%
+  L Mason    106          9                6.05           28.5%        100.0%
+J Gillett     85          5                3.17           38.3%        100.0%
+S Attwell    199         12               10.01           63.5%        100.0%
+ R Madley     76          5                4.04           80.2%        100.0%
+ S Hooper    140          7                5.98           66.0%        100.0%
+    Fewest:
+    Referee  Games  Card_Free  Expected_Card_Free Chance_this_one Chance_anyone
+  D England     99          1                4.15           13.1%         97.7%
+M Salisbury     61          0                2.24           17.7%         98.3%
+ T Robinson     49          0                1.45           41.2%        100.0%
+   J Brooks     74          1                2.62           37.5%        100.0%
+    D Coote    112          4                5.93           52.3%        100.0%
+  P Tierney    194          8               10.39           53.1%        100.0%
+N Swarbrick     62          2                3.33           58.7%        100.0%
+    R Jones    110          3                4.33           62.2%        100.0%
+
+7a. MOST REPEATED REFEREE-CLUB PAIRINGS
+ Referee       Team  Games  Club_Games  Share_of_Club_Games  Expected_if_random
+A Taylor  Liverpool     58         456                 0.13                35.6
+M Oliver    Arsenal     49         456                 0.11                34.2
+M Oliver  Liverpool     48         456                 0.11                34.2
+A Taylor    Arsenal     48         456                 0.11                35.6
+M Oliver   Man City     47         456                 0.10                34.2
+A Taylor Man United     47         456                 0.10                35.6
+M Oliver    Everton     46         456                 0.10                34.2
+A Taylor    Chelsea     44         456                 0.10                35.6
+M Oliver  Tottenham     42         456                 0.09                34.2
+M Oliver    Chelsea     42         456                 0.09                34.2
+A Taylor  Tottenham     42         456                 0.09                35.6
+A Taylor   Man City     41         456                 0.09                35.6
+7b. BUSY REFEREES (150+ games) WHO (ALMOST) NEVER TOOK A BUSY CLUB (150+ games)
+    Usually the conflict-of-interest rule (refs don't take clubs near where they live or support).
+   Referee          Team  Games  Expected_if_random
+  M Oliver     Newcastle      0               31.35
+    J Moss     Newcastle      0               19.80
+A Marriner   Aston Villa      0               15.60
+  K Friend     Leicester      0               14.92
+  M Oliver    Sunderland      0               11.40
+ S Attwell       Watford      2               10.00
+    M Dean     Brentford      1                9.33
+A Marriner     Brentford      2                8.67
+A Marriner     West Brom      0                8.67
+M Atkinson         Leeds      0                7.63
+M Atkinson Nott'm Forest      0                7.63
+    M Dean Nott'm Forest      0                7.47
+
+8a. UPSET MAGNETS (wins by a side the odds gave < 25%)
+    Most upsets vs expected:
+      Referee  Games  Mismatches  Upsets  Expected_Upsets Chance_this_one Chance_anyone
+    L Probert     43          24      10             4.28            0.5%          8.2%
+   M Atkinson    229         124      26            20.71           22.5%         99.9%
+     M Oliver    342         199      39            32.90           25.1%        100.0%
+M Clattenburg     79          43      10             7.34           30.2%        100.0%
+   A Marriner    208         124      22            18.34           35.9%        100.0%
+     J Brooks     74          41       8             6.41           50.5%        100.0%
+    S Attwell    200         126      23            20.29           53.6%        100.0%
+ T Harrington     48          25       5             3.83           58.3%        100.0%
+    Fewest:
+    Referee  Games  Mismatches  Upsets  Expected_Upsets Chance_this_one Chance_anyone
+  S Barrott     62          38       3             6.08           18.2%         99.6%
+     R East     81          50       5             8.34           25.3%         99.9%
+  T Bramall     52          26       2             4.23           29.5%        100.0%
+  P Tierney    195         119      14            17.86           36.9%        100.0%
+   S Hooper    140          79      10            12.74           44.2%        100.0%
+    R Jones    110          58       8            10.12           49.8%        100.0%
+N Swarbrick     81          53       6             7.44           69.9%        100.0%
+   P Bankes    115          58       8             9.47           72.0%        100.0%
+8b. BIGGEST UPSETS BY THE ODDS
+ MatchDate   HomeTeam       AwayTeam  FTHG  FTAG    Referee  Winner_Chance
+2019-10-06   Man City         Wolves     0     2   C Pawson           0.04
+2018-12-22   Man City Crystal Palace     2     3 A Marriner           0.05
+2022-11-12   Man City      Brentford     1     2   P Bankes           0.05
+2021-10-30   Man City Crystal Palace     0     2 A Marriner           0.05
+2018-04-15 Man United      West Brom     0     1  P Tierney           0.06
+2019-09-14    Norwich       Man City     3     2   K Friend           0.06
+2019-01-29  Newcastle       Man City     2     1  P Tierney           0.06
+2014-08-30   Man City          Stoke     0     1    L Mason           0.06
+2021-04-03    Chelsea      West Brom     2     5    D Coote           0.06
+2021-01-21  Liverpool        Burnley     0     1     M Dean           0.06
+2017-08-12    Chelsea        Burnley     2     3   C Pawson           0.07
+2017-01-21  Liverpool        Swansea     2     3   K Friend           0.07
+2017-01-31    Arsenal        Watford     1     2 A Marriner           0.07
+2024-04-14  Liverpool Crystal Palace     0     1 C Kavanagh           0.07
+2019-08-25  Tottenham      Newcastle     0     1     M Dean           0.08
+
+13a. POINTS WON FROM BEHIND AT HALF TIME
+    Highest:
+          Team  Games  Points_From_Behind  Expected_Points_From_Behind Chance_this_one Chance_anyone
+        Wolves    113                54.0                    33.060001            0.6%         17.1%
+     Tottenham    126                83.0                    58.320000            1.0%         35.0%
+    Sunderland     50                21.0                    10.670000            1.1%         40.1%
+      Brighton    117                58.0                    39.150002            2.2%         49.5%
+     Leicester    127                54.0                    37.910000            3.7%         75.9%
+   Bournemouth    128                52.0                    37.119999            5.3%         85.0%
+Crystal Palace    146                63.0                    46.630001            6.6%         86.0%
+    Man United    100                70.0                    53.320000            7.1%         90.2%
+    Lowest:
+         Team  Games  Points_From_Behind  Expected_Points_From_Behind Chance_this_one Chance_anyone
+      Norwich     50                 1.0                    10.310000            2.3%         55.4%
+Middlesbrough     15                 1.0                     3.180000           23.0%        100.0%
+ Huddersfield     32                 4.0                     5.910000           51.9%        100.0%
+        Luton     18                 3.0                     4.730000           49.0%        100.0%
+      Watford     90                20.0                    23.410000           63.3%        100.0%
+  Southampton    131                33.0                    37.160000           61.2%        100.0%
+      Everton    127                40.0                    42.169998           75.6%        100.0%
+        Stoke     49                13.0                    14.190000           83.4%        100.0%
+
+13b. POINTS THROWN AWAY FROM AHEAD AT HALF TIME
+    Highest:
+       Team  Games  Points_Dropped_From_Ahead  Expected_Points_Dropped_From_Ahead Chance_this_one Chance_anyone
+Southampton    105                      102.0                           68.139999            0.2%          3.7%
+  Tottenham    174                       93.0                           62.130001            0.6%         14.6%
+   Man City    248                       74.0                           50.669998            1.7%         47.7%
+    Chelsea    182                       81.0                           60.119999            4.8%         80.2%
+  West Brom     40                       41.0                           28.330000            5.0%         86.1%
+    Everton    125                       83.0                           67.699997           16.0%         99.5%
+      Luton      9                       15.0                           10.190000           19.1%         99.7%
+       Hull     13                       16.0                           10.560000           20.7%         99.9%
+    Lowest:
+            Team  Games  Points_Dropped_From_Ahead  Expected_Points_Dropped_From_Ahead Chance_this_one Chance_anyone
+         Cardiff      4                        0.0                            4.070000           14.1%         96.9%
+Sheffield United     19                       11.0                           16.840000           28.1%        100.0%
+      Man United    169                       54.0                           64.099998           31.9%        100.0%
+       Liverpool    200                       47.0                           52.080002           63.3%        100.0%
+       Leicester    100                       43.0                           47.320000           65.2%        100.0%
+             QPR      6                        2.0                            2.960000           90.4%        100.0%
+  Crystal Palace    110                       78.0                           79.040001           92.4%        100.0%
+         Swansea     33                       23.0                           23.330000          100.0%        100.0%
+
+14. POINTS GAINED (+) OR LOST (-) IN SECOND-HALF STOPPAGE TIME
+    Highest:
+        Team  Games  Stoppage_Time_Points  Expected_Stoppage_Time_Points Chance_this_one Chance_anyone
+       Leeds    152                  10.0                           1.43            9.3%         96.0%
+   Liverpool    456                  22.0                           8.81           13.6%         99.2%
+     Arsenal    456                  13.0                           3.41           24.9%        100.0%
+    Man City    456                  13.0                           5.90           31.6%        100.0%
+   Brentford    190                   7.0                           1.55           41.0%        100.0%
+  Man United    456                  11.0                           3.25           41.8%        100.0%
+ Aston Villa    342                   6.0                           0.06           42.1%        100.0%
+Huddersfield     76                   2.0                           0.84           72.9%        100.0%
+    Lowest:
+         Team  Games  Stoppage_Time_Points  Expected_Stoppage_Time_Points Chance_this_one Chance_anyone
+  Southampton    380                 -15.0                           2.17            1.9%         52.7%
+          QPR     38                  -3.0                           0.29            5.2%         87.7%
+     West Ham    456                 -13.0                           0.35           11.3%         98.9%
+      Burnley    342                 -11.0                          -0.86           14.5%         99.9%
+         Hull     76                  -4.0                          -0.10           17.0%        100.0%
+      Ipswich     38                  -3.0                          -0.03           22.1%        100.0%
+Nott'm Forest    152                  -6.0                           0.33           24.4%        100.0%
+    Leicester    380                  -5.0                           1.31           39.3%        100.0%
+
+15. PENALTY CONVERSION BY CLUB (10+ penalties)
+    Worst:
+         Team  Penalties  Scored  Conversion  League_Conversion Chance_this_one Chance_anyone
+  Southampton         42      28        0.67               0.79            5.3%         64.3%
+       Fulham         28      20        0.71               0.81           24.1%         99.9%
+    Leicester         66      49        0.74               0.80           28.2%        100.0%
+     Man City         92      70        0.76               0.80           35.8%        100.0%
+     Brighton         55      42        0.76               0.81           38.5%        100.0%
+   Man United         76      59        0.78               0.81           44.3%        100.0%
+Nott'm Forest         14      10        0.71               0.80           48.9%        100.0%
+        Stoke         17      12        0.71               0.78           55.0%        100.0%
+    Best:
+      Team  Penalties  Scored  Conversion  League_Conversion Chance_this_one Chance_anyone
+   Swansea         11      11        1.00               0.79           13.5%         90.9%
+Sunderland         17      16        0.94               0.80           21.7%         98.2%
+   Burnley         23      21        0.91               0.81           28.3%         99.8%
+   Chelsea         76      66        0.87               0.82           30.2%        100.0%
+ Brentford         33      29        0.88               0.81           36.9%        100.0%
+ Liverpool         69      59        0.86               0.81           44.7%        100.0%
+ Tottenham         52      44        0.85               0.80           39.0%        100.0%
+    Wolves         26      23        0.88               0.82           47.6%        100.0%
+
+RANKED BY RARITY FOR THAT CLUB / REFEREE (all three parts, 2331 checks)
+    31 checks are rarer than 1 in 100 for the club/ref; luck alone would give about 23.
+    So each is a genuine curiosity for them, but the set as a whole is what chance predicts.
+                    Scan                         Who Chance_this_one Chance_anyone Still_Going
+     late_goals_referees                      J Moss           <0.1%          3.1%        None
+ pens_referee_club_pairs   Crystal Palace / A Madley           <0.1%         29.0%        None
+        pens_club_counts         Leicester, won away            0.1%         11.8%        None
+         extra_collapses                 Southampton            0.2%          3.7%        None
+           pens_droughts      Chelsea, conceded home            0.2%          2.3%       False
+          bogey_referees        Burnley / M Atkinson            0.2%         53.9%        None
+        pens_club_counts    Crystal Palace, won away            0.2%         37.6%        None
+        fouls_per_yellow        Sunderland / 2014/15            0.2%         45.5%        None
+          bogey_referees       Southampton / G Scott            0.2%         76.6%        None
+           pens_droughts         West Brom, won away            0.3%         23.1%       False
+ pens_referee_club_pairs Crystal Palace / M Atkinson            0.3%         69.9%        None
+            booked_pairs        Liverpool / K Friend            0.4%         60.2%        None
+            booked_pairs          Liverpool / J Moss            0.4%         50.1%        None
+            one_way_reds                   S Attwell            0.4%          7.7%        None
+        fouls_per_yellow         Leicester / 2019/20            0.4%         48.8%        None
+    extra_upset_referees                   L Probert            0.5%          8.2%        None
+            booked_pairs          Chelsea / K Friend            0.5%         58.5%        None
+           pens_droughts    Brentford, conceded home            0.5%         83.8%       False
+         extra_collapses                   Tottenham            0.6%         14.6%        None
+extra_card_free_referees                   L Probert            0.6%          5.5%        None
+         extra_comebacks                      Wolves            0.6%         17.1%        None
+        pens_club_counts      Norwich, conceded home            0.6%         32.5%        None
+ pens_referee_club_pairs      Leicester / A Marriner            0.7%         83.9%        None
+extra_card_free_referees                    A Madley            0.7%         10.9%        None
+            booked_pairs         Man City / A Madley            0.8%         80.7%        None
+          bogey_referees          Watford / C Pawson            0.8%         98.3%        None
+        pens_club_counts           Burnley, won home            0.8%         68.8%        None
+        fouls_per_yellow         Leicester / 2014/15            0.8%         78.1%        None
+            booked_pairs      Liverpool / C Kavanagh            0.8%         93.7%        None
+ pens_referee_club_pairs      Bournemouth / P Bankes            0.9%         80.6%        None
+         extra_comebacks                   Tottenham            1.0%         35.0%        None
+         extra_comebacks                  Sunderland            1.1%         40.1%        None
+            booked_pairs            Stoke / R Madley            1.1%         88.5%        None
+          bogey_referees      Aston Villa / J Brooks            1.1%         96.4%        None
+        fouls_per_yellow           Arsenal / 2019/20            1.3%         95.0%        None
+      red_droughts_clubs                     Burnley            1.3%         28.9%       False
+ pens_referee_club_pairs        West Brom / M Oliver            1.3%         94.7%        None
+           pens_droughts         Tottenham, won away            1.3%         86.7%        True
+            booked_pairs           Man City / J Moss            1.4%         97.1%        None
+        pens_club_counts          Brighton, won home            1.4%         90.9%        None
+
+SURVIVORS IN PART 3 (Chance_anyone < 5%):
+  extra_collapses: Southampton  (Chance_anyone 3.7%)

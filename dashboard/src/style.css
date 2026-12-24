@@ -587,3 +587,55 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .odd-foot { max-width: 75ch; }
 .odd-how { max-width: 62ch; color: #4B5563; font-size: 0.98rem; line-height: 1.55; border-left: 3px solid var(--coral); padding-left: 14px; }
 @media (prefers-reduced-motion: reduce) { .odd-inner, .odd-card, .odd-dots i, .odd-open, .odd-open::before { transition: none !important; animation: none !important; } .odd-card { opacity: 1; transform: none; } }
+/* v2 card layout: key stat, then period; back = odds on a rarity scale */
+.odd-front .odd-big { margin-top: 2px; }
+.odd-stat { font-size: 1.12rem; line-height: 1.38; font-weight: 700; letter-spacing: -0.01em; margin-top: 8px; }
+.odd-when { margin-top: 10px; font-size: 0.8rem; font-weight: 600; color: #6B7280; letter-spacing: 0.01em; }
+.odd-front .odd-usual { margin-top: 10px; padding-top: 10px; border-top: 1px solid #EEF0F3; }
+.odd-back .odd-lab { font-size: 0.82rem; color: #9CA3AF; margin: 0 0 4px; }
+.odd-back .odd-fig { font-size: clamp(2.6rem, 6vw, 3.2rem); line-height: 1; margin: 0; color: #fff; }
+.odd-scale { margin-top: 20px; }
+.odd-track { position: relative; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); }
+.odd-fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, rgba(255,122,89,0.15), #FF7A59);
+  transition: width 1.1s cubic-bezier(.2,.8,.2,1) 0.35s; }
+.odd-mark { position: absolute; top: 50%; left: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 4px rgba(255,122,89,0.35), 0 4px 10px rgba(0,0,0,0.4); transition: left 1.1s cubic-bezier(.2,.8,.2,1) 0.35s; }
+.odd-card.flipped .odd-fill { width: calc(var(--pos) * 100%); }
+.odd-card.flipped .odd-mark { left: calc(var(--pos) * 100%); }
+.odd-ticks { position: relative; height: 16px; margin-top: 8px; font-size: 0.68rem; color: #6B7280; }
+.odd-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.odd-ticks span:nth-child(1) { left: 25%; } .odd-ticks span:nth-child(2) { left: 50%; } .odd-ticks span:nth-child(3) { left: 75%; }
+.odd-ticks span:nth-child(4) { left: 100%; transform: translateX(-100%); }
+.odd-coin { margin: 14px 0 0; font-size: 0.92rem; line-height: 1.45; color: #D1D5DB; }
+.odd-coin b { color: #fff; }
+.odd-any { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.88rem; color: #9CA3AF; }
+.odd-any b { font-size: 1.05rem; color: #fff; }
+.odd-back .odd-note { color: #9CA3AF; font-size: 0.86rem; margin: 10px 0 16px; }
+.odd-again { margin-top: 18px; background: none !important; padding: 0 !important; color: #9CA3AF !important; font-size: 0.85rem; text-decoration: underline; text-underline-offset: 3px; }
+/* v3: coral key number, sentence with its period, scoreboard + dots on the back */
+.odd-front .odd-count { color: var(--coral); }
+.odd-front .odd-stat { margin-top: 10px; }
+.odd-board { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 8px 0 18px; }
+.odd-board .flap { position: relative; display: inline-grid; place-items: center; min-width: 0.78em; height: 1.22em; padding: 0 0.08em;
+  font-family: "Archivo", var(--sans-serif); font-stretch: 112%; font-weight: 900; font-size: clamp(2.2rem, 5vw, 2.7rem); line-height: 1; color: #fff;
+  background: linear-gradient(#2A3242 0 50%, #232A38 50% 100%); border-radius: 8px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 6px 14px -6px rgba(0,0,0,0.6);
+  font-variant-numeric: tabular-nums; overflow: hidden; }
+.odd-board .flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,0.55); }
+.odd-board .flap.word { background: none; box-shadow: none; font-size: clamp(1.2rem, 2.6vw, 1.45rem); color: #9CA3AF; min-width: 0; padding: 0 2px; }
+.odd-board .flap.word::after { display: none; }
+.odd-board .gap { width: 4px; }
+.odd-board .flap.ticking { animation: odd-tick 70ms linear; }
+.odd-board .flap.land { animation: odd-land 0.35s cubic-bezier(.34,1.56,.64,1); color: #FF7A59; }
+@keyframes odd-tick { from { transform: scaleY(0.82); filter: brightness(0.8); } }
+@keyframes odd-land { from { transform: scaleY(0.6); } }
+.odd-dots { display: flex; flex-wrap: wrap; gap: 3px; }
+.odd-dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.18); }
+.odd-dots i.on { background: #FF7A59; }
+.odd-card.flipped .odd-dots i { animation: odd-wave 0.35s ease-out both; }
+.odd-card.flipped .odd-dots i.on { animation: odd-pulse 1.6s ease-out 1.8s infinite both; }
+@keyframes odd-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,122,89,0.7); transform: scale(1.6); } 70% { box-shadow: 0 0 0 9px rgba(255,122,89,0); transform: scale(1.6); } 100% { box-shadow: 0 0 0 0 rgba(255,122,89,0); transform: scale(1.6); } }
+.odd-dots-lab { margin-top: 8px; font-size: 0.72rem; color: #6B7280; }
+.odd-back p.odd-any { display: block; margin-top: 16px; padding-top: 12px; font-size: 0.9rem; line-height: 1.5; color: #D1D5DB; }
+.odd-back p.odd-any b { font-size: 0.95rem; }
+.odd-board .flap.sep { background: none; box-shadow: none; min-width: 0; padding: 0; color: #fff; }
+.odd-board .flap.sep::after { display: none; }

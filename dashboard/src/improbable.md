@@ -54,7 +54,7 @@ const oddsText = (p) => p >= 0.5 ? `${Math.round(p * 10)} in 10` : `1 in ${oneIn
 
 # Improbable Premier League stats
 
-<p class="lede">A collection of unlikely stats between 2014/15 and 2025/26, and how unlikely they really were. Tap a card to see the odds.</p>
+<p class="lede">To round off the project, here's a collection of unusual stats from 2014/15 to 2025/26. <span class="on-hover">Click</span><span class="on-touch">Tap</span> a card to see the odds of it happening by chance.</p>
 
 <p class="odd-how">How we know: a computer replayed all twelve seasons 5,000 times, with every club and referee keeping its normal habits, so only luck changed. The odds on each card are how often the replays matched the stat.</p>
 

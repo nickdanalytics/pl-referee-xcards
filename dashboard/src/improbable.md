@@ -3,7 +3,8 @@ title: Improbable Premier League stats
 ---
 
 ```js
-// Improbable Premier League stats: nine findings (Nick dropped Jon Moss's late goals).
+// Improbable Premier League stats (Nick dropped Jon Moss's late goals, then Southampton's half-time collapses on 25 Dec:
+// they're no longer a Premier League club and the stat repeated the Spurs one).
 // Sources: results/oddities/{extra_collapses, late_goals_referees, pens_droughts, pens_referee_club_pairs,
 // pens_club_counts, bogey_referees, extra_comebacks, one_way_reds}.csv. 5,000 replays each.
 // p = chance luck alone does it to this club/referee; any = chance it happens to at least one of them.
@@ -16,10 +17,6 @@ const cards = [
    usual: "A typical club wins an away penalty about every 9 games.",
    ctx: "Spurs went through four managers and won their first trophy in 17 years, the 2025 Europa League, in the middle of it.",
    who: "Spurs", p: 0.0132, any: 0.8674, pool: "club"},
-  {big: "102", key: "points thrown away from winning positions at half time by Southampton", when: "over their 10 seasons, 2014/15 to 2024/25",
-   usual: "They led at the break 105 times. Given those scores and the betting odds, about 68 dropped points would be expected.",
-   ctx: "That's more points than Man City's record 100-point season.",
-   who: "Southampton", p: 0.0016, any: 0.0370, pool: "club"},
   {big: "19 of 23", key: "red cards shown by Stuart Attwell went to the away side", when: "200 games, 2014/15 to 2025/26",
    usual: "League-wide, it's a little over half.",
    ctx: "He sent off four home players in twelve seasons, about one every three years.",
@@ -28,10 +25,6 @@ const cards = [
    usual: "About 19 would be normal for those games.",
    ctx: "A penalty about every five away games, when you'd expect one every ten.",
    who: "Leicester", p: 0.0012, any: 0.1180, pool: "club"},
-  {big: "93", key: "points thrown away from winning positions at half time by Spurs", when: "2014/15 to 2025/26",
-   usual: "They led at the break 174 times. Given those scores and the betting odds, about 62 dropped points would be expected. They also won 83 from losing positions, where about 58 would be expected.",
-   ctx: "That's more than their best ever Premier League season (86 in 2016/17).",
-   who: "Spurs", p: 0.0058, any: 0.1456, pool: "club"},
   {big: "54", key: "points won from losing positions at half time by Wolves", when: "2018/19 to 2025/26",
    usual: "They trailed at the break 113 times. Given those scores and the betting odds, about 33 points would be expected.",
    ctx: "That's more than they managed in any whole season from 2020/21 on.",
@@ -40,6 +33,10 @@ const cards = [
    usual: "About 1.6 would be normal for those games.",
    ctx: "Palace got a penalty about every three games with him, against one every twelve normally.",
    who: "Palace with Madley", p: 0.0008, any: 0.2895, pool: "club and referee pairing"},
+  {big: "93", key: "points thrown away from winning positions at half time by Spurs", when: "2014/15 to 2025/26",
+   usual: "They led at the break 174 times. Given those scores and the betting odds, about 62 dropped points would be expected. They also won 83 from losing positions, where about 58 would be expected.",
+   ctx: "That's more than their best ever Premier League season (86 in 2016/17).",
+   who: "Spurs", p: 0.0058, any: 0.1456, pool: "club"},
   {big: "1.71", key: "points a game for Burnley when Martin Atkinson refereed", when: "21 games, 2014/15 to 2021/22",
    usual: "The betting odds suggested about 0.96. With other referees, Burnley took about 0.97 a game, right in line with the odds.",
    ctx: "1.71 a game is a 65-point season, more than Burnley's best Premier League season (54 in 2017/18).",

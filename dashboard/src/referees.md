@@ -42,9 +42,11 @@ animate(Plot.plot({
 }), {mode: "rows", last: TEAL})
 ```
 
-## When it comes to cards, most referees are close to average. Only three of 32 stand out.
+## Referees are more consistent on cards than you might expect
 
-<p class="caption">Cards each referee gives compared with what the fixture would normally produce (0 % = exactly as expected). Coral bars are stricter and teal bars more lenient, and the stronger the colour, the bigger the gap. The thin line is the 95 % range. A dark outline marks the three referees who stay clearly different even after allowing for testing 32 referees at once. Referees with 30+ Premier League games, 2015/16 to 2025/26.</p>
+<p class="caption">It can feel like certain referees are a bit more card-happy, or that certain games are refereed differently. There's some truth in both, but the gaps between referees are small. Over ten games, most show only a card or two more or fewer than average, and even Mike Dean, the strictest of the 32, showed about four more. The fixture tends to matter more: big derbies see around 15% more cards, whoever is in charge.</p>
+
+<p class="small">Cards each referee gives compared with what the fixture would normally produce. Referees with 30+ Premier League games, 2015/16 to 2025/26.</p>
 
 ```js
 const currentOnly = view(Inputs.toggle({label: "Only referees active in 2025/26"}));
@@ -52,16 +54,19 @@ const currentOnly = view(Inputs.toggle({label: "Only referees active in 2025/26"
 
 ```js
 const shown = currentOnly ? refs.filter((d) => new Date(d.Last) >= new Date("2025-08-01")) : refs;
+// The two referees who stay clearly different after allowing for 32 tests and a decent sample
+const standout = new Map([["Mike Dean", "Clearly stricter"], ["Graham Scott", "Clearly more lenient"]]);
 display(animate(optaBars(shown, {y: "Referee", x: "pct", lo: "lo", hi: "hi", n: "Matches", domain: [-24, 24], width, rowH: 28,
-  xLabel: "Cards vs expected (%)", ring: (d) => d.q_value < 0.05,
-  tip: (d) => `${d.Referee} (${d.Matches} matches)\n${d.pct >= 0 ? "+" : ""}${d.pct.toFixed(1)} % cards vs expected\n95 % range ${d.lo.toFixed(1)} to ${d.hi.toFixed(1)} %\n${d.q_value < 0.05 ? "Clearly different, even after allowing for 32 tests" : "Not clearly different from average on its own"}`}), {mode: "rows"}));
+  xLabel: "Cards vs expected (%)", highlight: (d) => standout.has(d.Referee), note: width < 560 ? null : (d) => standout.get(d.Referee),
+  refLine: {x: 15, label: "Derby: +15%"}, ends: width < 560 ? ["Fewer", "More"] : ["Fewer cards", "More cards"],
+  tip: (d) => `${d.Referee} (${d.Matches} matches)\n${d.pct >= 0 ? "+" : ""}${d.pct.toFixed(1)} % cards vs expected\n95 % range ${d.lo.toFixed(1)} to ${d.hi.toFixed(1)} %\n${standout.has(d.Referee) ? "Clearly different, even after allowing for 32 tests" : d.q_value < 0.05 ? `Came out lenient, but over only ${d.Matches} games` : "Not clearly different from average on its own"}`}), {mode: "rows"}));
 ```
 
-<div class="small">${currentOnly
-  ? "Among the referees still working in 2025/26, none stands out clearly. Stuart Attwell is the strictest (+6 %) and Andy Madley the most lenient (−6 %), both within the normal range. Mike Dean, Graham Scott and Lee Probert, the three clear cases, have all left the Premier League list."
-  : "Read it like this: Mike Dean (+11 %), Graham Scott (−9 %) and Lee Probert (−9 %, only 36 games) are the clear cases. But the spread in between is real too. David Coote (+7 %) and Martin Atkinson (−7 %) are each not quite clear of average on their own, yet compared with each other Coote gave about 15 % more cards in a like-for-like fixture."}</div>
+${currentOnly ? html`<div class="small">Among the referees still working in 2025/26, none stands out clearly. Stuart Attwell is the strictest (+6 %) and Andy Madley the most lenient (−6 %), both within the normal range. Mike Dean, Graham Scott and Lee Probert, the three clear cases, have all left the Premier League list.</div>` : ""}
 
 <details class="table-view"><summary>Show the numbers</summary>
+
+<p class="small">The thin line on each bar is the 95 % range: where a referee's true figure probably sits, given how many games they've refereed. Mike Dean (+11 %) and Graham Scott (−9 %) are highlighted because they stay clearly different from average even after allowing for testing 32 referees at once. Lee Probert also came out lenient (−9 %), but over only 36 games, so he's left in grey. The derby line is for local, regional and historic derbies, such as the North London derby or Liverpool v Everton. Counting every London pairing as a derby, Brentford v Fulham included, brings the figure down to +2 %.</p>
 
 ```js
 Inputs.table(refs.map((d) => ({Referee: d.Referee, Matches: d.Matches, "Cards vs expected (%)": d.pct.toFixed(1), "95 % range": `${d.lo.toFixed(1)} to ${d.hi.toFixed(1)}`, Verdict: d.verdict})), {select: false})

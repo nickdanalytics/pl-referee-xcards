@@ -5,7 +5,7 @@ title: Improbable Premier League stats
 ```js
 // Improbable Premier League stats (Nick dropped Jon Moss's late goals, then Southampton's half-time collapses on 25 Dec:
 // they're no longer a Premier League club and the stat repeated the Spurs one).
-// Sources: results/oddities/{extra_collapses, late_goals_referees, pens_droughts, pens_referee_club_pairs,
+// Sources: results/oddities/{season_pens_conceded, extra_collapses, late_goals_referees, pens_droughts, pens_referee_club_pairs,
 // pens_club_counts, bogey_referees, extra_comebacks, one_way_reds}.csv. 5,000 replays each.
 // p = chance luck alone does it to this club/referee; any = chance it happens to at least one of them.
 const cards = [
@@ -40,7 +40,12 @@ const cards = [
   {big: "1.71", key: "points a game for Burnley when Martin Atkinson refereed", when: "21 games, 2014/15 to 2021/22",
    usual: "The betting odds suggested about 0.96. With other referees, Burnley took about 0.97 a game, right in line with the odds.",
    ctx: "1.71 a game is a 65-point season, more than Burnley's best Premier League season (54 in 2017/18).",
-   who: "Burnley with Atkinson", p: 0.0022, any: 0.5389, pool: "club and referee pairing"}
+   who: "Burnley with Atkinson", p: 0.0022, any: 0.5389, pool: "club and referee pairing"},
+  // results/oddities/season_pens_conceded.csv (src/analysis/oddities_season_pens.py, post hoc, 25 Dec 2026)
+  {big: "0", key: "penalties conceded by Arsenal in the whole of 2025/26", when: "38 games, the season they won the league",
+   usual: "About 3 would be normal for those games.",
+   ctx: "Liverpool did the same in 2021/22, and so did Crystal Palace in 2019/20.",
+   who: "Arsenal", p: 0.0369, any: 0.9648, pool: "club"}
 ];
 // "1 in 625" (nearest 5 above 100); "9 in 10" for likely events
 const oneIn = (p) => { const n = 1 / p; return n < 100 ? Math.round(n) : Math.round(n / 5) * 5; };

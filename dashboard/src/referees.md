@@ -66,7 +66,7 @@ ${currentOnly ? html`<div class="small">Among the referees still working in 2025
 
 <details class="table-view"><summary>Show the numbers</summary>
 
-<p class="small">The thin line on each bar is the 95 % range: where a referee's true figure probably sits, given how many games they've refereed. Mike Dean (+11 %) and Graham Scott (−9 %) are highlighted because they stay clearly different from average even after allowing for testing 32 referees at once. Lee Probert also came out lenient (−9 %), but over only 36 games, so he's left in grey. The derby line is for local, regional and historic derbies, such as the North London derby or Liverpool v Everton. Counting every London pairing as a derby, Brentford v Fulham included, brings the figure down to +2 %.</p>
+<p class="small">The thin line on each bar is the 95 % range: where a referee's true figure probably sits, given how many games they've refereed. Mike Dean (+11 %) and Graham Scott (−9 %) are outlined and labelled because they stay clearly different from average even after allowing for testing 32 referees at once. Lee Probert also came out lenient (−9 %), but over only 36 games, so he isn't singled out. The derby line is for local, regional and historic derbies, such as the North London derby or Liverpool v Everton. Counting every London pairing as a derby, Brentford v Fulham included, brings the figure down to +2 %.</p>
 
 ```js
 Inputs.table(refs.map((d) => ({Referee: d.Referee, Matches: d.Matches, "Cards vs expected (%)": d.pct.toFixed(1), "95 % range": `${d.lo.toFixed(1)} to ${d.hi.toFixed(1)}`, Verdict: d.verdict})), {select: false})

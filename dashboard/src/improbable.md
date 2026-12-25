@@ -44,7 +44,7 @@ const cards = [
   // results/oddities/season_pens_conceded.csv (src/analysis/oddities_season_pens.py, post hoc, 25 Dec 2026)
   {big: "0", key: "penalties conceded by Arsenal in the whole of 2025/26", when: "38 games, the season they won the league",
    usual: "About 3 would be normal for those games.",
-   ctx: "Interestingly, Liverpool did the same in the 2021/22 season.",
+   ctx: "Interestingly, Liverpool did the same in 2021/22. Unlike Arsenal, it didn't bring them the title: they finished a point behind Man City.",
    who: "Arsenal", p: 0.0369, any: 0.9648, pool: "club"}
 ];
 // "1 in 625" (nearest 5 above 100); "9 in 10" for likely events

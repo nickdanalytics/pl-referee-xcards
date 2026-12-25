@@ -57,7 +57,8 @@ const shown = currentOnly ? refs.filter((d) => new Date(d.Last) >= new Date("202
 // The two referees who stay clearly different after allowing for 32 tests and a decent sample
 const standout = new Map([["Mike Dean", "Clearly stricter"], ["Graham Scott", "Clearly more lenient"]]);
 display(animate(optaBars(shown, {y: "Referee", x: "pct", lo: "lo", hi: "hi", n: "Matches", domain: [-24, 24], width, rowH: 28,
-  xLabel: "Cards vs expected (%)", highlight: (d) => standout.has(d.Referee), note: width < 560 ? null : (d) => standout.get(d.Referee),
+  xLabel: "Cards vs expected (%)", // With only 2025/26 referees there are no stand-outs, so the bars keep their usual coral/teal shading
+  highlight: currentOnly ? null : (d) => standout.has(d.Referee), note: currentOnly || width < 560 ? null : (d) => standout.get(d.Referee),
   refLine: {x: 15, label: "Derby: +15%"}, ends: width < 560 ? ["Fewer", "More"] : ["Fewer cards", "More cards"],
   tip: (d) => `${d.Referee} (${d.Matches} matches)\n${d.pct >= 0 ? "+" : ""}${d.pct.toFixed(1)} % cards vs expected\n95 % range ${d.lo.toFixed(1)} to ${d.hi.toFixed(1)} %\n${standout.has(d.Referee) ? "Clearly different, even after allowing for 32 tests" : d.q_value < 0.05 ? `Came out lenient, but over only ${d.Matches} games` : "Not clearly different from average on its own"}`}), {mode: "rows"}));
 ```

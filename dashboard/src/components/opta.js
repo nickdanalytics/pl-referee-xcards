@@ -3,19 +3,21 @@
 // strength fading with its size, a bold value label and the sample size in grey brackets.
 // The likely range stays on as a thin line, so a big bar on few games still looks shaky.
 import * as Plot from "npm:@observablehq/plot";
-import {CORAL, TEAL, INK, GREY} from "./common.js";
+import {CORAL, TEAL, INK} from "./common.js";
 
 const sign = (x) => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(0) + "%";
 
 export function optaBars(rows, {y, x, lo, hi, n, nLabel = "games", domain, xLabel, xLabelShort, width, tip, ring, rowH = 34,
                           highlight, note, refLine, ends}) {
-  // highlight: rows that keep full colour (everyone else goes grey); note: short label beside a highlighted bar;
+  // highlight: rows to single out (bold name, dark outline); note: short label beside a highlighted bar;
   // refLine: {x, label} dotted reference line; ends: [left, right] words at the two ends of the axis
   // Phones: narrower name column, value only on the right (games are in the tooltip and table)
   const narrow = width < 560;
   const max = Math.max(...rows.map((d) => Math.abs(d[x])), 1);
-  const strength = (d) => (highlight ? (highlight(d) ? 1 : 0.6) : 0.35 + 0.65 * Math.min(1, Math.abs(d[x]) / max));
-  const fill = (d) => (highlight && !highlight(d) ? GREY : d[x] >= 0 ? CORAL : TEAL);
+  // Every bar keeps the coral/teal shading by size; highlighted rows add a bold name, a dark outline and a label
+  const strength = (d) => 0.35 + 0.65 * Math.min(1, Math.abs(d[x]) / max);
+  const fill = (d) => (d[x] >= 0 ? CORAL : TEAL);
+  if (highlight) ring = highlight;
   const top = refLine ? 30 : 10;
   const [x0, x1] = domain;
   return Plot.plot({

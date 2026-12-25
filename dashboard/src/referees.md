@@ -42,7 +42,7 @@ animate(Plot.plot({
 }), {mode: "rows", last: TEAL})
 ```
 
-## Referees are more consistent on cards than it can feel
+## Referees are more consistent on cards than you might expect
 
 <p class="caption">It can feel like certain referees are a bit more card-happy, or that certain games are refereed differently. There's some truth in both, but the gaps between referees are small. Over ten games, most show only a card or two more or fewer than average, and even Mike Dean, the strictest of the 32, showed about four more. The fixture tends to matter more: big derbies see around 15% more cards, whoever is in charge.</p>
 

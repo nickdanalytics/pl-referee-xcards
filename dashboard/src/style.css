@@ -71,8 +71,8 @@ details.table-view summary { cursor: pointer; color: #4B5563; font-size: 0.9rem;
 .hero-about { grid-area: intro; margin-top: 64px; }
 .landing .hero-about h2 { margin: 0 0 16px; }
 .hero-top .hero-intro { font-size: 1.125rem; line-height: 1.6; max-width: 62ch; margin: 0; }
-/* Laptop order: referees, 90th minute / away teams, longer matches (phones keep the list order) */
-.findings li:nth-child(2) { order: 1; } .findings li:nth-child(4) { order: 2; } .findings li:nth-child(1) { order: 3; } .findings li:nth-child(3) { order: 4; }
+/* Laptop order, rows matched by length: away teams + 90th minute on top, referees + longer matches below (phones keep the list order) */
+.findings li:nth-child(1) { order: 1; } .findings li:nth-child(4) { order: 2; } .findings li:nth-child(2) { order: 3; } .findings li:nth-child(3) { order: 4; }
 /* Option B: heading in the left column, paragraph in the right, on the findings grid */
 .hero-about.split { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; align-items: start; }
 .hero-about.split .hero-intro { max-width: none; }

@@ -19,13 +19,13 @@ const gap = (await FileAttachment("data/season_cards.csv").csv({typed: true}))
 const verdictColour = {domain: ["Stricter than expected", "Within the normal range", "More lenient than expected"], range: [CORAL, GREY, TEAL]};
 ```
 
-# The fans matter more than the referee
+# Are referees consistent?
 
-<p class="lede">Every card judged against what those two teams normally pick up (the xCards baseline). Referees do differ a little, but the clearest effect in the data is the crowd. Want to see how your club is treated by referees? Try <a href="./clubs">how your club is refereed</a>.</p>
+<p class="lede">I compared the cards in every match with what those two teams would normally get (their expected cards, or xCards). Referees turn out to be fairly consistent with each other, but away teams do tend to get more cards than home teams. I've also looked at VAR mistakes, and which clubs they helped or hurt.</p>
 
 ## Away teams get more cards, except behind closed doors
 
-<p class="caption">How many more cards the away side got than the home side, per match. During Covid, when matches were played behind closed doors, the gap all but vanished. That suggests referees are more influenced by the crowd than they perhaps should be.</p>
+<p class="caption">How many more cards the away side got than the home side, per match. During Covid, when matches were played behind closed doors, the gap all but vanished. Could this be concrete evidence of the crowd influencing referees? Possibly, although home teams also lost their usual goal advantage that season, which suggests other factors may have played a part.</p>
 
 ```js
 animate(Plot.plot({
@@ -94,5 +94,7 @@ animate(Plot.plot({
   ]
 }), {mode: "rows"})
 ```
+
+<p class="caption">Want to see how your club is treated by referees? Try <a href="./clubs">how your club is refereed</a>.</p>
 
 <p class="small">Sources: ESPN (2024/25 full list) and GiveMeSport (2025/26 club table), both reporting the KMI panel's verdicts. 2023/24 is left out because its list is behind a paywall. Referee results: negative binomial models against the xCards baseline, shrunk towards average, Benjamini-Hochberg corrected. Full method on <a href="https://github.com/nickdanalytics/pl-referee-xcards">GitHub</a>.</p>

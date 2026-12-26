@@ -8,9 +8,22 @@ pager: null
 <div class="landing">
 
 <div class="hero">
+  <div class="hero-top">
+  <div class="hero-head">
   <h1 class="hero-title">Premier League refereeing, <span>measured</span></h1>
   <div class="kicker"><span class="nw">12 Premier League seasons</span> · <span class="nw">4,560 matches</span></div>
-  <p class="hero-intro">Player and team data is everywhere now, and it's been covered from just about every angle. Referees, from what I can tell, haven't had quite the same treatment, even though their decisions, and VAR's, come up in almost every conversation about the game. With each place in the table worth around £3.8 million in 2025/26, those decisions also carry real financial weight for clubs, so it's crucial that officials make the correct ones. I wanted to look at refereeing properly, partly because it feels slightly overlooked, but mostly because a lot of what we believe about it isn't tested nearly as often. This project uses twelve seasons of Premier League matches to do that, and to get a clearer picture of the impact refereeing and rule changes are having on the game.</p>
+  </div>
+  <ul class="findings">
+    <li><strong>Away teams' higher card count disappeared during Covid</strong><span>They're usually shown about 8% more cards than their record suggests. In empty stadiums, there was no difference.</span></li>
+    <li><strong>Referees don't seem to single out clubs, even if it feels that way</strong><span>I compared how 32 referees have carded the clubs they've regularly taken charge of. A few looked harsh on one club, but no more than you'd get by chance.</span></li>
+    <li><strong>Matches are longer, but VAR isn't the main reason</strong><span>A VAR review adds about half a minute. The bigger change came in 2023/24, when referees started adding on the time actually lost, and second-half stoppage time went up by about two minutes.</span></li>
+    <li><strong>More matches are being decided after the 90th minute</strong><span>Before 2023/24, a stoppage-time goal changed the result in about 23 games a season. Since then, it's been about 43.</span></li>
+  </ul>
+  <div class="hero-about">
+  <h2>About the project</h2>
+  <p class="hero-intro">Players and teams are analysed in great detail, but referees receive far less attention. With each place in the table worth around £3.8 million in 2025/26, their decisions can have a direct impact on a club's finances. This project uses twelve seasons of Premier League data to look at how consistent referees are, whether clubs are treated differently, and how VAR and recent rule changes have affected the game.</p>
+  </div>
+  </div>
 </div>
 
 

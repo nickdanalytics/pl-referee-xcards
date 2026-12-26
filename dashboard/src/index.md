@@ -19,8 +19,11 @@ pager: null
     <li><strong>Matches are longer, but VAR isn't the main reason</strong><span>A VAR review adds about half a minute. The bigger change came in 2023/24, when referees started adding on the time actually lost, and second-half stoppage time went up by about two minutes.</span></li>
     <li><strong>More matches are being decided after the 90th minute</strong><span>Before 2023/24, a stoppage-time goal changed the result in about 23 games a season. Since then, it's been about 43.</span></li>
   </ul>
-  </div>
+  <div class="hero-about">
+  <h2>About the project</h2>
   <p class="hero-intro">Players and teams are analysed in great detail, but referees receive far less attention. With each place in the table worth around £3.8 million in 2025/26, their decisions can have a direct impact on a club's finances. This project uses twelve seasons of Premier League data to look at how consistent referees are, whether clubs are treated differently, and how VAR and recent rule changes have affected the game.</p>
+  </div>
+  </div>
 </div>
 
 

@@ -1,6 +1,6 @@
 // Landing page menu: an orange icon button, top right, that opens a small list of pages.
 // Injected into every page's <head> by observablehq.config.js (the sidebar is switched off).
-// On the landing page it fades in once you scroll past the intro; elsewhere it fades in as the page opens.
+// On the landing page it fades in once you scroll past the intro (on phones, as you reach the last finding); elsewhere it fades in as the page opens.
 (() => {
   const PAGES = [["Home", "./"], ["Referees and clubs", "./referees"], ["How your club is refereed", "./clubs"], ["Referee map: home towns", "./map"], ["VAR and stoppage time", "./var"], ["Improbable Premier League stats", "./improbable"]];
   function build() {
@@ -25,6 +25,13 @@
     const watchHero = () => {
       const hero = document.querySelector(".hero");
       if (!hero) return false;
+      // Phones (findings stacked under the title): show it as the last finding scrolls up into the top half of the screen
+      const last = hero.querySelector(".findings li:last-child");
+      if (last && matchMedia("(max-width: 860px)").matches) {
+        const check = () => show(last.getBoundingClientRect().top < innerHeight * 0.45);
+        addEventListener("scroll", check, {passive: true}); check();
+        return true;
+      }
       new IntersectionObserver(([e]) => show(!e.isIntersecting && e.boundingClientRect.top < 0)).observe(hero);
       return true;
     };

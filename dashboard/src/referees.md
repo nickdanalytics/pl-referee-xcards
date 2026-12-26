@@ -19,7 +19,7 @@ const gap = (await FileAttachment("data/season_cards.csv").csv({typed: true}))
 const verdictColour = {domain: ["Stricter than expected", "Within the normal range", "More lenient than expected"], range: [CORAL, GREY, TEAL]};
 ```
 
-# Are referees consistent?
+# Referees differ little from one another on cards, and VAR's mistakes don't seem to favour any club
 
 <p class="lede">I compared the cards in every match with what those two teams would normally get (their expected cards, or xCards). Referees turn out to be fairly consistent with each other, but away teams do tend to get more cards than home teams. I've also looked at VAR mistakes, and which clubs they helped or hurt.</p>
 

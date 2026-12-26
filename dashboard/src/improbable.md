@@ -27,7 +27,7 @@ const cards = [
    who: "Leicester", p: 0.0012, any: 0.1180, pool: "club"},
   {big: "54", key: "points won from losing positions at half time by Wolves", when: "2018/19 to 2025/26",
    usual: "They trailed at the break 113 times. Given those scores and the betting odds, about 33 points would be expected.",
-   ctx: "That's more than they managed in any whole season from 2020/21 on.",
+   ctx: "That's more points than Wolves won in any whole season between 2020/21 and 2025/26.",
    who: "Wolves", p: 0.0064, any: 0.1710, pool: "club"},
   {big: "7", key: "penalties for Crystal Palace in 19 games refereed by Andy Madley", when: "2014/15 to 2025/26",
    usual: "About 1.6 would be normal for those games.",

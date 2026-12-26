@@ -686,3 +686,28 @@ body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-are
 .odd-face { transition: visibility 0s linear 0.1s; }
 .odd-open, .odd-open * { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .odd-card.flipped .odd-front, .odd-card:not(.flipped) .odd-back { visibility: hidden; pointer-events: none; }
+
+/* ---------- Spacing system (all pages) ----------
+   Steps: 8 / 16 / 24 / 32 / 48. 8 under a heading, 16 between text and its chart,
+   48 before a new section. Two text styles: .lede (opening paragraph) and body. */
+#observablehq-main h2 { margin-top: 48px; margin-bottom: 0; }
+#observablehq-main h2 + p, #observablehq-main h2 + .caption, #observablehq-main h2 + .section-intro,
+.landing .hero-about h2 { margin-top: 8px; }
+.landing .hero-about h2 { margin-bottom: 8px; }
+#observablehq-main h1 + .lede { margin-top: 16px; }
+/* body text: one size, line height and colour */
+.caption, .section-intro, .hero-top .hero-intro, .fan-note p { font-size: 1.0625rem; line-height: 1.6; color: #374151; }
+/* opening paragraph: the home intro now matches the other pages' openers */
+.lede, .hero-top .hero-intro { font-size: 1.15rem; line-height: 1.6; color: #374151; }
+#observablehq-main p.caption, #observablehq-main p.section-intro, #observablehq-main p.lede { margin-bottom: 16px; }
+#observablehq-main p + p.caption, #observablehq-main p.caption + p.small, #observablehq-main .section-intro + .section-cta { margin-top: 16px; }
+details.table-view { margin: 16px 0 0; }
+.tiles, .fan-note { margin: 24px 0; }
+/* pitch drawings: no extra space around them */
+.tactics { margin: 32px 0 0; }
+.landing .hero { padding-bottom: 0; }
+.landing .hero-top { margin-bottom: 0; }
+.tactics { margin: 24px 0 0; }
+#observablehq-main div:has(> svg.tactics) + h2 { margin-top: 24px; }
+#observablehq-main details.table-view + p.small { margin-top: 24px; }
+#observablehq-main .hero-about h2 { margin-top: 0; }

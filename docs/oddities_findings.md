@@ -11,7 +11,7 @@ Almost everything failed. Two oddities survived:
 1. **Chelsea went 100 home league games without conceding a penalty** (May 2016 to September 2021), more than five seasons at Stamford Bridge. Even allowing for how good Chelsea were in that spell, luck gives *any* club a run that long only about **2 %** of the time.
 2. **Jon Moss's matches were unusually late-goal heavy.** 52 of the 599 goals in his 216 games came after the 90th minute (8.7 %, against about 6 % for the league in the same seasons). Luck gives some referee a share that high only about **3 %** of the time. The natural suspicion is that he added more stoppage time, but this data does not record added time, so that is a hypothesis, not a finding.
 
-Even these two need a caveat. I ran about a dozen separate scans, each allowed a 5 % false-alarm rate, so one survivor among them could be a fluke. Chelsea's run should be checked against a second source before it goes anywhere public.
+Even these two need a caveat. I ran about a dozen separate scans, each allowed a 5 % false-alarm rate, so one survivor among them could be a fluke. Chelsea's run has since been checked against [FBref](https://fbref.com/en/squads/cff3d9bb/Chelsea-Stats)'s match logs (penalties conceded in each season from 2016/17 to 2021/22).
 
 ## How the luck test works
 

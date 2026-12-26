@@ -8,7 +8,7 @@ Players and teams are analysed in great detail, but referees receive far less at
 
 ## Key findings
 
-- **Away teams' higher card count disappeared during Covid.** Away teams are normally shown more cards than home teams, even in evenly matched games. When matches were played behind closed doors, the difference all but vanished.
+- **Away teams' higher card count disappeared during Covid.** Away teams are normally shown more cards than home teams, even when the sides are evenly matched. When matches were played behind closed doors, the difference all but vanished.
 - **Referees don't seem to single out clubs, even if it feels that way.** I compared how 32 referees have carded the clubs they've regularly taken charge of. A few looked harsh on one club, but no more than you'd get by chance.
 - **Matches are longer, but VAR isn't the main reason.** A VAR review adds about half a minute. The bigger change came in 2023/24, when referees started adding on the time actually lost, and second-half stoppage time went up by about two minutes.
 - **More matches are being decided after the 90th minute.** Before 2023/24, a stoppage-time goal changed who got the points in about 23 matches a season. Now it's around 43. However, longer added time doesn't tell the whole story.

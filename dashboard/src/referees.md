@@ -1,5 +1,5 @@
 ---
-title: Referees and clubs
+title: Are referees consistent?
 ---
 
 ```js

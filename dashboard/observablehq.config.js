@@ -9,7 +9,7 @@ const menuScript = readFileSync(new URL("./menu.js", import.meta.url), "utf8");
 export default {
   title: "Premier League refereeing, measured",
   pages: [
-    {name: "Referees and clubs", path: "/referees"},
+    {name: "Are referees consistent?", path: "/referees"},
     {name: "How your club is refereed", path: "/clubs"},
     {name: "Referee map: home towns", path: "/map"},
     {name: "VAR and stoppage time", path: "/var"},

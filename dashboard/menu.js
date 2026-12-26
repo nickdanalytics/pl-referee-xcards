@@ -2,7 +2,7 @@
 // Injected into every page's <head> by observablehq.config.js (the sidebar is switched off).
 // On the landing page it fades in once you scroll past the intro (on phones, as you reach the last finding); elsewhere it fades in as the page opens.
 (() => {
-  const PAGES = [["Home", "./"], ["Referees and clubs", "./referees"], ["How your club is refereed", "./clubs"], ["Referee map: home towns", "./map"], ["VAR and stoppage time", "./var"], ["Improbable Premier League stats", "./improbable"]];
+  const PAGES = [["Home", "./"], ["Are referees consistent?", "./referees"], ["How your club is refereed", "./clubs"], ["Referee map: home towns", "./map"], ["VAR and stoppage time", "./var"], ["Improbable Premier League stats", "./improbable"]];
   function build() {
     if (document.querySelector(".lp-menu")) return;
     const here = location.pathname.replace(/\/$/, "/index").split("/").pop().replace(/\.html$/, "") || "index";

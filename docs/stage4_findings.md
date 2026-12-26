@@ -49,4 +49,4 @@ The panel (three ex-players or coaches, one Premier League and one PGMOL represe
 
 ## Part D: second dashboard
 
-Two pages built with Observable Framework and Observable Plot, published free on GitHub Pages: "VAR and stoppage time" and "Referees and clubs". The data loaders read the committed results, so the dashboard always matches the analysis. The Tableau dashboard from Stage 1 stays.
+Two pages built with Observable Framework and Observable Plot, published free on GitHub Pages: "VAR and stoppage time" and "Are referees consistent?". The data loaders read the committed results, so the dashboard always matches the analysis. The Tableau dashboard from Stage 1 stays.

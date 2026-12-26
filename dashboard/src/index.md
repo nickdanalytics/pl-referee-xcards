@@ -14,10 +14,10 @@ pager: null
   <div class="kicker"><span class="nw">12 Premier League seasons</span> · <span class="nw">4,560 matches</span></div>
   </div>
   <ul class="findings">
-    <li><strong>Away teams' higher card count disappeared during Covid</strong><span>They're usually shown about 8% more cards than their record suggests. In empty stadiums, there was no difference.</span></li>
+    <li><strong>Away teams' higher card count disappeared during Covid</strong><span>Away teams are normally shown more cards than home teams, even in evenly matched games. When matches were played behind closed doors, the difference all but vanished.</span></li>
     <li><strong>Referees don't seem to single out clubs, even if it feels that way</strong><span>I compared how 32 referees have carded the clubs they've regularly taken charge of. A few looked harsh on one club, but no more than you'd get by chance.</span></li>
     <li><strong>Matches are longer, but VAR isn't the main reason</strong><span>A VAR review adds about half a minute. The bigger change came in 2023/24, when referees started adding on the time actually lost, and second-half stoppage time went up by about two minutes.</span></li>
-    <li><strong>More matches are being decided after the 90th minute</strong><span>Before 2023/24, a stoppage-time goal changed the result in about 23 games a season. Since then, it's been about 43.</span></li>
+    <li><strong>More matches are being decided after the 90th minute</strong><span>Before 2023/24, a stoppage-time goal changed who got the points in about 23 matches a season. Now it's around 43. However, longer added time doesn't tell the whole story.</span></li>
   </ul>
   <div class="hero-about">
   <h2>About the project</h2>

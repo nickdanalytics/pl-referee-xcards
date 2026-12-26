@@ -58,6 +58,13 @@ details.table-view summary { cursor: pointer; color: #4B5563; font-size: 0.9rem;
 .kicker { margin-bottom: 1.1rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7280; }
 .hero-title { font-size: clamp(2.3rem, 6vw, 4.2rem); line-height: 1.02; letter-spacing: -0.03em; font-weight: 800; color: #1F2937; margin: 0.2rem 0 0.7rem; max-width: 14ch; }
 .hero-title span { color: var(--coral); }
+.hero-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; align-items: start; margin-bottom: 2rem; }
+.findings { list-style: none; margin: 0.6rem 0 0; padding: 0; max-width: none; }
+.findings li { padding: 0.85rem 0; border-top: 1px solid #E5E7EB; margin: 0; max-width: none; }
+.findings li:last-child { border-bottom: 1px solid #E5E7EB; }
+.findings strong { display: block; font-size: 1.02rem; line-height: 1.3; color: #1F2937; margin-bottom: 0.25rem; }
+.findings span { display: block; font-size: 0.92rem; line-height: 1.5; color: #4B5563; }
+@media (max-width: 860px) { .hero-top { grid-template-columns: 1fr; gap: 0.6rem; margin-bottom: 1.6rem; } }
 .hero-intro { font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.55; color: #374151; max-width: 62ch; }
 .landing h2 { font-size: 1.6rem; letter-spacing: -0.01em; margin-top: 2.6rem; }
 .section-intro { color: #4B5563; max-width: 62ch; margin-top: 0.2rem; }

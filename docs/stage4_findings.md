@@ -38,7 +38,7 @@ The panel (three ex-players or coaches, one Premier League and one PGMOL represe
 - **"VAR luck" by club is luck.** Chelsea came out best (4 for, 0 against) and Crystal Palace worst (0 for, 4 against). Luck alone makes some club at least that lopsided 86 % of the time.
 - **Big Six:** 14 VAR errors in their favour, 8 against (p = 0.29). On-field referee errors in 2025/26: 17 for, 15 against.
 - **Home vs away (2024/25):** 8 errors helped the home side and 10 the away side.
-- **Referees:** about 12 % of key incidents were judged wrong. Oliver, Taylor and Hooper were around 5 %, and others nearer 18 %, but with about 40 decisions each the spread is within luck (p = 0.15). Our Stage 1 "strict" referees are not clearly more error-prone (Spearman ρ = +0.28, p = 0.28).
+- **Referees:** about 12 % of key incidents were judged wrong. Oliver, Taylor and Hooper were around 5 %, and others nearer 18 %, but with about 40 decisions each the spread is within luck (p = 0.15). The "strict" referees from Stage 1 are not clearly more error-prone (Spearman ρ = +0.28, p = 0.28).
 
 **Caveats.** Two seasons, 43 VAR errors: this can only rule out big effects. 2023/24 (31 errors) is behind a paywall. The panel judges key incidents only (no ordinary yellows), and it is still a judgement.
 

@@ -4,18 +4,18 @@ Run on the real data on 21 December 2026 (parts 1 and 2) and 23 December 2026 (p
 
 ## The short version
 
-Every fanbase has a stat that "proves" something: a bogey referee, a penalty drought, a ref who always books your captain. We scanned twelve seasons for the most extreme of these and asked of each one: **would luck alone produce something this odd, for some club or referee, if nothing strange were going on?**
+Every fanbase has a stat that "proves" something: a referee who always seems to beat your club, a penalty drought, a ref who always books your captain. I scanned twelve seasons for the most extreme of these and asked of each one: **would luck alone produce something this odd, for some club or referee, if nothing strange were going on?**
 
 Almost everything failed. Two oddities survived:
 
 1. **Chelsea went 100 home league games without conceding a penalty** (May 2016 to September 2021), more than five seasons at Stamford Bridge. Even allowing for how good Chelsea were in that spell, luck gives *any* club a run that long only about **2 %** of the time.
 2. **Jon Moss's matches were unusually late-goal heavy.** 52 of the 599 goals in his 216 games came after the 90th minute (8.7 %, against about 6 % for the league in the same seasons). Luck gives some referee a share that high only about **3 %** of the time. The natural suspicion is that he added more stoppage time, but this data does not record added time, so that is a hypothesis, not a finding.
 
-Even these two need a caveat. We ran about a dozen separate scans, each allowed a 5 % false-alarm rate, so one survivor among them could be a fluke. Chelsea's run should be checked against a second source before it goes anywhere public.
+Even these two need a caveat. I ran about a dozen separate scans, each allowed a 5 % false-alarm rate, so one survivor among them could be a fluke. Chelsea's run should be checked against a second source before it goes anywhere public.
 
 ## How the luck test works
 
-For each kind of oddity, the season is replayed **5,000 times in a computer** where nothing odd happens: every club has the league's normal red-card rate that season, every result happens with the probability the betting odds gave it, every side's chance of a penalty depends only on how strong the bookies thought it was, whether it was at home, and the season. Then we count how often those fake histories throw up something as extreme as the real one.
+For each kind of oddity, the season is replayed **5,000 times in a computer** where nothing odd happens: every club has the league's normal red-card rate that season, every result happens with the probability the betting odds gave it, every side's chance of a penalty depends only on how strong the bookies thought it was, whether it was at home, and the season. The final step is to count how often those fake histories throw up something as extreme as the real one.
 
 Two numbers come out:
 
@@ -41,7 +41,7 @@ On the Spurs drought, the viral version says five seasons. In this data it is th
 
 ## What found nothing at all
 
-- **Bogey referees** (results against the odds, 460 club-referee pairs): luck explains every one.
+- **Referees with a poor record against one club** (results against the odds, 460 club-referee pairs): luck explains every one.
 - **Always-booked or never-booked clubs** under one referee (415 pairs): nothing.
 - **Referees' penalty rates and home/away penalty split** (32 referees): nothing. Anthony Taylor gives the most penalties against expectation (+23 %), but luck covers that.
 - **Club-referee penalty pairs** (e.g. West Ham have had 0 penalties in 35 games under Anthony Taylor, against 4.5 expected): striking, but luck explains all of them.

@@ -250,7 +250,7 @@ const wrap = html`<div style="position:relative;width:fit-content;max-width:100%
 display(wrap);
 ```
 
-<p class="caption">Each dot is a referee. Bigger dots have refereed more Premier League games. Coral means they give more cards than expected and teal fewer, and the stronger the colour, the bigger the gap. A solid white edge means we know where they grew up; a dotted edge means we only know where they were born. Pick a referee and the others drop away, and every club's ground appears with a line back to where that referee grew up. Hover over a club to see how they've refereed it. Use + and − to zoom in a little, then drag to move around. Grounds shown are the 20 clubs from 2025/26, the last full season in our data. That's why West Ham, Burnley and Wolves are included and this season's promoted clubs aren't.</p>
+<p class="caption">Each dot is a referee. Bigger dots have refereed more Premier League games. Coral means they give more cards than expected and teal fewer, and the stronger the colour, the bigger the gap. A solid white edge marks where they grew up; a dotted edge means only their birthplace is known. Pick a referee and the others drop away, and every club's ground appears with a line back to where that referee grew up. Hover over a club to see how they've refereed it. Use + and − to zoom in a little, then drag to move around. Grounds shown are the 20 clubs from 2025/26, the last full season in the data. That's why West Ham, Burnley and Wolves are included and this season's promoted clubs aren't.</p>
 
 ```js
 if (ref) {

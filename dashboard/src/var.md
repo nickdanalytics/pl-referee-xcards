@@ -38,7 +38,7 @@ function ruleMarks(yTop) {
 
 <div class="fan-note"><p><b>What changed in 2023/24:</b> referees used to add a set allowance for each stoppage, about 30 seconds for a substitution, while time lost to goal celebrations usually wasn't added at all. Since 2023/24 they add the actual time lost to every goal celebration, substitution, injury, penalty, red card and VAR check.</p></div>
 
-<p class="caption">VAR checks are now timed too, so VAR is part of the two minutes, but by our estimate only a small part. Most of it is goals, substitutions and injuries being timed properly.</p>
+<p class="caption">VAR checks are now timed too, so VAR is part of the two minutes, but probably only a small part. Most of it is goals, substitutions and injuries being timed properly.</p>
 
 <div class="tiles">
   <div class="tile teal"><div class="eyebrow">VAR</div><div class="big">${countUp(`+${Math.round(perReview.estimate * 60)} s`)}</div><div class="what">extra stoppage time for each VAR review. Total stoppage then jumped from 2023 onwards (see next tile).</div></div>
@@ -106,7 +106,7 @@ Inputs.table(bip.map((d) => ({Season: d.season, "Ball in play": d.ball_in_play_m
 
 ## Since 2023, about twice as many results change after the 90th minute.
 
-<p class="caption">Goals after the 90th minute, per match. Longer stoppage time explains just over half of the rise. The rest probably comes from teams scoring more often in each minute of stoppage, and that holds whether a game is level, one goal in it or more at 90 minutes. Between 37 and 52 matches a season have now changed result in stoppage time, against about 23 before 2023/24.</p>
+<p class="caption">Goals after the 90th minute, per match. It could be as simple as teams having more minutes to attack in, which would explain just over half of the rise. The data can't say what's behind the rest. Defenders may be tiring in longer matches, especially as they're substituted less often than other players, or some of it could simply be chance. Between 37 and 52 matches a season have now changed result in stoppage time, against about 23 before 2023/24.</p>
 
 ```js
 animate(Plot.plot({
@@ -180,4 +180,4 @@ Inputs.table(seasons.map((d) => ({Season: d.Season, "Penalties": d.Pens.toFixed(
 
 </details>
 
-<p class="small">Method: interrupted time series with separate steps for VAR (Aug 2019), empty stadiums (Jun 2020 to May 2021) and the 2023/24 changes (the stoppage-time change and the dissent crackdown), each checked against the jumps across seven ordinary summers. Seasons run August to May; 2019/20 combines the with-crowds and empty-stadium parts. The VAR estimate uses 2019/20 and 2020/21, the only seasons where our match feed logs every VAR review. Full write-up and code on <a href="https://github.com/nickdanalytics/pl-referee-xcards">GitHub</a>.</p>
+<p class="small">Method: interrupted time series with separate steps for VAR (Aug 2019), empty stadiums (Jun 2020 to May 2021) and the 2023/24 changes (the stoppage-time change and the dissent crackdown), each checked against the jumps across seven ordinary summers. Seasons run August to May; 2019/20 combines the with-crowds and empty-stadium parts. The VAR estimate uses 2019/20 and 2020/21, the only seasons where the match feed logs every VAR review. The point about defenders being substituted less often comes from <a href="https://www.premierleague.com/en/news/4437338/opta-analysis-of-why-more-late-goals-are-being-scored-in-2025-26-premier-league-season">Opta's analysis on premierleague.com</a>. Full write-up and code on <a href="https://github.com/nickdanalytics/pl-referee-xcards">GitHub</a>.</p>

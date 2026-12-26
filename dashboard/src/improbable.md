@@ -58,7 +58,7 @@ const oddsText = (p) => p >= 0.5 ? `${Math.round(p * 10)} in 10` : `1 in ${oneIn
 
 <p class="lede">To round off the project, here's a collection of unusual stats from 2014/15 to 2025/26. <span class="on-hover">Click</span><span class="on-touch">Tap</span> a card to see the odds of it happening by chance.</p>
 
-<p class="odd-how">How we know: a computer replayed all twelve seasons 5,000 times, with every club and referee keeping its normal habits, so only luck changed. The odds on each card are how often the replays matched the stat.</p>
+<p class="odd-how">How it works: I used a Python program that replays all twelve seasons 5,000 times, a bit like rolling dice for every match. The chances of a penalty, a red card or a comeback are set by things like the betting odds and league averages, so only luck changes each time. The odds on each card show how often the replays came up with something at least as unusual.</p>
 
 </div>
 
@@ -193,4 +193,4 @@ setTimeout(reveal, 400);
 invalidation.then(() => removeEventListener("scroll", reveal));
 ```
 
-<p class="small odd-foot">We checked 2,331 stats in total. About 23 of those would look rarer than 1 in 100 by luck alone, and 31 did. So a few long shots like these were always going to turn up somewhere, and none of this points to bias.</p>
+<p class="small odd-foot">I checked 2,331 stats in total. About 23 of those would look rarer than 1 in 100 by luck alone, and 31 did. So a few long shots like these were always going to turn up somewhere, and none of this points to bias.</p>

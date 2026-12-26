@@ -23,6 +23,8 @@ Are Premier League referees biased? Rather than counting cards, this project com
 
 **Tools:** Alteryx Designer and KNIME (ETL) · Python (pandas, statsmodels, scikit-learn, SHAP, SciPy, pytest) · Tableau Public · Observable Framework and Plot (GitHub Pages, GitHub Actions) · GitHub Codespaces
 
+**How I used AI:** I used Claude throughout this project. It wrote the Python and dashboard code and suggested statistical methods. I decided what to investigate, built the Alteryx, KNIME and Tableau work with its guidance, questioned the results and made the final calls on what to include.
+
 ## Contents
 
 - [Key findings](#key-findings)

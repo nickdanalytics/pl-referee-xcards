@@ -1,6 +1,6 @@
 # Premier League Referee Discipline: xCards, Club Bias and VAR
 
-Are Premier League referees biased? Rather than counting cards, this project compares every match from **2015/16 to 2025/26** with the cards those two teams would normally pick up, then asks who and what pushes a game above or below that.
+Players and teams are analysed in great detail, but referees receive far less attention. With each place in the table worth around £3.8 million in 2025/26, their decisions can have a direct impact on a club's finances. This project uses twelve seasons of Premier League data to look at how consistent referees are, whether clubs are treated differently, and how VAR and recent rule changes have affected the game.
 
 [![The dashboard home page: a tactics board showing how the project was built, step by step](https://nickdanalytics.github.io/pl-referee-xcards/readme-hero.png)](https://nickdanalytics.github.io/pl-referee-xcards/)
 

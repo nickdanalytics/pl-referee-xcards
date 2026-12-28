@@ -209,14 +209,13 @@ function pick(d, user, clicked) {
   const prev = reached;
   if (user) reached = d.n;
   if (reached < 6) scored = false;
-  if (clicked && d.n === 6 && prev >= 5) goal();   // the goal is a reward for clicking 6, not hovering
+  if (clicked && d.n === 6 && prev >= 5) goal();   // the goal is a reward for clicking 6 after 5
   render(d.n);
   // Every step sits in the same grid cell, so the card is always as tall as the longest step and nothing below it jumps
   if (!note.childElementCount) note.replaceChildren(...STEPS.map((s) => html`<div class="board-slide" data-n=${s.n}><div class="board-step">Step ${s.n} of 6</div><div class="board-head">${s.head}</div><p>${s.text}</p></div>`));
   for (const el of note.children) el.classList.toggle("on", +el.dataset.n === d.n);
 }
 players.on("click", (e, d) => pick(d, true, true)).on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(d, true, true); } });
-if (!phone) players.on("mouseenter focus", (e, d) => pick(d, true));
 pick(STEPS[0], false);
 display(html`<div class="board-wrap">${phone ? [note, board] : [board, note]}</div>`);
 ```
